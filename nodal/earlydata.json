@@ -1,6 +1,6 @@
 {
- "built_at": "2026-11-29T04:01:00Z",
- "proof_built_at": "2026-11-29T03:56:17Z",
+ "built_at": "2026-11-29T04:31:04Z",
+ "proof_built_at": "2026-11-29T04:27:49Z",
  "borrows": {
   "lifetime": {
    "PEER": 0,
@@ -22,16 +22,16 @@
    "PEER": "A borrow from the other engines \u2014 counted on the record like every borrow."
   }
  },
- "last_graded_window": "2026-11-29T03:35:00Z",
+ "last_graded_window": "2026-11-29T03:55:00Z",
  "counters": {
-  "plays": 1868,
+  "plays": 1869,
   "plays_won": 1471,
   "win_rate": 78.7,
   "score": 1476,
-  "streak_points": 5,
+  "streak_points": 0,
   "best_streak_points": 35,
   "double_wins": 5,
-  "form": "WLWLLWWLLWWWWW",
+  "form": "LWLLWWLLWWWWWL",
   "calls_made": 1879,
   "values": 660,
   "flips": 67
@@ -57,27 +57,35 @@
    ],
    "value": null,
    "flip": null,
-   "grade": null,
+   "grade": {
+    "result": "down",
+    "correct": false,
+    "outcome": "LOSS",
+    "points": 0,
+    "brier": 0.4402,
+    "early_correct": false,
+    "settle_px": 59212.25
+   },
    "playback": [
     {
-     "t": 1795924544,
+     "chance_up": 0.5,
+     "drift": 0.0,
      "elapsed": 44,
      "px": 59234.885,
-     "drift": 0.0,
-     "chance_up": 0.5
+     "t": 1795924544
     },
     {
-     "t": 1795924628,
+     "chance_up": 0.6635,
+     "drift": 13.72,
      "elapsed": 128,
      "px": 59248.61,
-     "drift": 13.72,
-     "chance_up": 0.6635
+     "t": 1795924628
     }
    ],
    "seq": 60138,
    "sealed_at": "2026-11-29T03:57:17+0000",
-   "grade_seq": null,
-   "plan": "THE PLAN, as sealed: TAKE VALUE if the read reaches the 88% line \u00b7 ONE FLIP armed if the wave turns (a flip after value, or a save flip) \u00b7 otherwise HOLD to settlement",
+   "grade_seq": 60237,
+   "plan": "THE PLAN, as sealed: TAKE VALUE if the read reaches the 88% line \u00b7 ONE FLIP armed if the wave turns (a flip after value, or a save flip) \u00b7 otherwise HOLD to settlement \u00b7 neither fired \u2014 held to settlement",
    "final_answer": {
     "side": "up",
     "locked_seq": 60138,
@@ -86,7 +94,7 @@
    },
    "money": null,
    "money_note": "UNPRICED \u2014 the REAL watch sealed no ask for this window; no money line is invented",
-   "lesson": null
+   "lesson": "A clean miss on the early read, no flip offered. Logged with its playback so the miss can be re-watched tick by tick \u2014 the desk does not edit its losses out."
   },
   {
    "window": "2026-11-29T03:35:00Z",
@@ -1579,6 +1587,65 @@
  ],
  "lessons": [
   {
+   "window": "2026-11-29T03:55:00Z",
+   "side": "up",
+   "chance": 0.6635,
+   "at_elapsed_s": 128,
+   "seconds_left": 171,
+   "open_px": 59234.885,
+   "index_px": 59248.61,
+   "move_usd": 13.72,
+   "why_call": "BTC rose $14 from the window open with 171s left \u2014 the model put UP at 66%. Early read at 128s in, 30s before the plain desk's span opens.",
+   "telegraph": [
+    {
+     "chance": 0.6635,
+     "elapsed": 128,
+     "side": "up",
+     "t": 1795924628
+    }
+   ],
+   "value": null,
+   "flip": null,
+   "grade": {
+    "result": "down",
+    "correct": false,
+    "outcome": "LOSS",
+    "points": 0,
+    "brier": 0.4402,
+    "early_correct": false,
+    "settle_px": 59212.25
+   },
+   "playback": [
+    {
+     "chance_up": 0.5,
+     "drift": 0.0,
+     "elapsed": 44,
+     "px": 59234.885,
+     "t": 1795924544
+    },
+    {
+     "chance_up": 0.6635,
+     "drift": 13.72,
+     "elapsed": 128,
+     "px": 59248.61,
+     "t": 1795924628
+    }
+   ],
+   "seq": 60138,
+   "sealed_at": "2026-11-29T03:57:17+0000",
+   "grade_seq": 60237,
+   "plan": "THE PLAN, as sealed: TAKE VALUE if the read reaches the 88% line \u00b7 ONE FLIP armed if the wave turns (a flip after value, or a save flip) \u00b7 otherwise HOLD to settlement \u00b7 neither fired \u2014 held to settlement",
+   "final_answer": {
+    "side": "up",
+    "locked_seq": 60138,
+    "locked_at": "2026-11-29T03:57:17+0000",
+    "via": "the sealed early call \u2014 no flip sealed, so the call stood as the final answer"
+   },
+   "money": null,
+   "money_note": "UNPRICED \u2014 the REAL watch sealed no ask for this window; no money line is invented",
+   "lesson": "A clean miss on the early read, no flip offered. Logged with its playback so the miss can be re-watched tick by tick \u2014 the desk does not edit its losses out."
+  },
+  {
    "window": "2026-11-29T03:35:00Z",
    "side": "up",
    "chance": 0.9098,
@@ -2102,146 +2169,48 @@
    },
    "money_note": "the $5.00 bet algorithm (THE PROOF RECORD): stake sized by the banking law on the joint timeline, in at the sealed ask, fees in on BOTH legs where an exit trades (the 88\u00a2 value exit pays its fee too); the flip leg is never priced by invention \u2014 a directional win that loses money shows as a money LOSS",
    "lesson": "A clean miss on the early read, no flip offered. Logged with its playback so the miss can be re-watched tick by tick \u2014 the desk does not edit its losses out."
-  },
-  {
-   "window": "2026-11-29T02:20:00Z",
-   "side": "up",
-   "chance": 0.7895,
-   "at_elapsed_s": 121,
-   "seconds_left": 178,
-   "open_px": 59247.854999999996,
-   "index_px": 59277.03,
-   "move_usd": 29.18,
-   "why_call": "BTC rose $29 from the window open with 178s left \u2014 the model put UP at 79%. Early read at 121s in, 30s before the plain desk's span opens.",
-   "telegraph": [
-    {
-     "chance": 0.5,
-     "elapsed": 45,
-     "side": "up",
-     "t": 1795918845
-    },
-    {
-     "chance": 0.7895,
-     "elapsed": 121,
-     "side": "up",
-     "t": 1795918921
-    }
-   ],
-   "value": {
-    "chance": 0.9867,
-    "at_elapsed_s": 231,
-    "why": "Early UP ran to 99% ($+50 from the open) at 231s \u2014 value taken, the early read is banked whatever happens next."
-   },
-   "flip": null,
-   "grade": {
-    "result": "up",
-    "correct": true,
-    "outcome": "WIN",
-    "points": 1,
-    "brier": 0.0443,
-    "early_correct": true,
-    "settle_px": 59281.34
-   },
-   "playback": [
-    {
-     "chance_up": 0.5,
-     "drift": 0.0,
-     "elapsed": 45,
-     "px": 59247.854999999996,
-     "t": 1795918845
-    },
-    {
-     "chance_up": 0.7895,
-     "drift": 29.18,
-     "elapsed": 121,
-     "px": 59277.03,
-     "t": 1795918921
-    },
-    {
-     "chance_up": 0.9867,
-     "drift": 49.88,
-     "elapsed": 231,
-     "px": 59297.729999999996,
-     "t": 1795919031
-    }
-   ],
-   "seq": 59862,
-   "sealed_at": "2026-11-29T02:22:10+0000",
-   "grade_seq": 59982,
-   "plan": "THE PLAN, as sealed: TAKE VALUE if the read reaches the 88% line \u00b7 ONE FLIP armed if the wave turns (a flip after value, or a save flip) \u00b7 otherwise HOLD to settlement \u00b7 value TAKEN at 231s (sealed seq 59873)",
-   "final_answer": {
-    "side": "up",
-    "locked_seq": 59862,
-    "locked_at": "2026-11-29T02:22:10+0000",
-    "via": "the sealed early call \u2014 no flip sealed, so the call stood as the final answer"
-   },
-   "money": {
-    "ask": 0.42,
-    "stake": 14368655.5,
-    "pnl": 14906816.39,
-    "bank_after": 143107354.69,
-    "run": 1,
-    "borrowed": false,
-    "self_borrowed": false,
-    "borrow_source": null,
-    "borrow_count": null,
-    "borrow_from": null,
-    "how": "value exit at the 88\u00a2 line \u2014 profit to savings"
-   },
-   "money_note": "the $5.00 bet algorithm (THE PROOF RECORD): stake sized by the banking law on the joint timeline, in at the sealed ask, fees in on BOTH legs where an exit trades (the 88\u00a2 value exit pays its fee too); the flip leg is never priced by invention \u2014 a directional win that loses money shows as a money LOSS",
-   "lesson": "A clean early read that never needed the second move. The early span's whole edge is deciding 30 seconds sooner with the same model \u2014 this window, sooner was right."
   }
  ],
  "live_window": {
-  "window": "2026-11-29T03:55:00Z",
-  "open_px": 59234.885,
+  "window": "2026-11-29T04:30:00Z",
+  "open_px": 59266.96,
   "lean": {
-   "side": "up",
-   "chance": 0.6635,
-   "at": 1795924628
+   "side": "down",
+   "chance": 0.5205,
+   "at": 1795926661
   },
   "telegraph": [
    {
-    "t": 1795924628,
-    "elapsed": 128,
-    "side": "up",
-    "chance": 0.6635
+    "t": 1795926661,
+    "elapsed": 61,
+    "side": "down",
+    "chance": 0.5205
    }
   ],
-  "call": {
-   "side": "up",
-   "chance": 0.6635,
-   "at": 1795924628,
-   "at_elapsed_s": 128,
-   "why": "BTC rose $14 from the window open with 171s left \u2014 the model put UP at 66%. Early read at 128s in, 30s before the plain desk's span opens."
-  },
+  "call": null,
   "value": null,
   "flip": null,
   "abstain": null,
   "grade": null,
   "samples": [
    {
-    "t": 1795924544,
-    "elapsed": 44,
-    "px": 59234.885,
+    "t": 1795926611,
+    "elapsed": 11,
+    "px": 59266.96,
     "drift": 0.0,
     "chance_up": 0.5
    },
    {
-    "t": 1795924628,
-    "elapsed": 128,
-    "px": 59248.61,
-    "drift": 13.72,
-    "chance_up": 0.6635
+    "t": 1795926661,
+    "elapsed": 61,
+    "px": 59265.34,
+    "drift": -1.62,
+    "chance_up": 0.4795
    }
   ],
   "plain": {
    "call": null,
-   "abstain": {
-    "why": "model chance 0.5971 < 0.6",
-    "chance": 0.5971,
-    "at": 1795924619
-   }
+   "abstain": null
   }
  },
  "rule": {
