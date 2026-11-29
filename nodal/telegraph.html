@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📡 THE TELEGRAPH — last · live · next, called before it happens · NODAL DESK</title>
+<style>
+  :root{--bg:#0b0e14;--card:#141a26;--line:#26314a;--txt:#e8ecf4;--dim:#93a0b8;--gold:#f5c542;--teal:#37d0b0;--up:#2ecc71;--dn:#e74c3c;--btc:#f7931a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:16px 12px 60px}
+  a{color:var(--teal)}
+  h1{font-size:27px;margin:4px 0 2px;letter-spacing:1px}
+  h2{font-size:19px;margin:26px 0 6px;color:var(--gold);letter-spacing:.5px}
+  .sub{color:var(--dim);font-size:14px;line-height:1.5}
+  .small{font-size:12.5px;color:var(--dim);line-height:1.5}
+  .strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+  @media (max-width:760px){.strip{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .box b.t{display:block;font-size:13px;letter-spacing:1.5px;color:var(--dim);margin-bottom:4px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .on{background:var(--up)} .off{background:var(--dn)} .warn{background:var(--gold)}
+  .potbar{height:16px;background:#0d1119;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 2px}
+  .potbar i{display:block;height:100%;background:var(--gold)}
+  .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+  .slide{flex:0 0 86%;max-width:430px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  @media (min-width:900px){.slide{flex-basis:31.5%}}
+  .slide.last{border-top:5px solid var(--dim)}
+  .slide.live{border:2px solid var(--btc)}
+  .slide.next{border-top:5px solid var(--teal)}
+  .tag{font-size:12px;letter-spacing:2px;color:var(--dim);font-weight:700}
+  .slide.live .tag{color:var(--btc)} .slide.next .tag{color:var(--teal)}
+  .dir{font-size:40px;font-weight:800;letter-spacing:1px;margin:4px 0 0}
+  .up{color:var(--up)} .dn{color:var(--dn)} .flat{color:var(--gold)}
+  .win{font-size:14px;color:var(--dim)}
+  .rowline{font-size:15px;line-height:1.55;margin:7px 0}
+  .basis{background:#0d1119;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.55;margin:9px 0}
+  .basis b{color:var(--teal)}
+  .goals{border:1px dashed var(--gold);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.6;margin:9px 0}
+  .goals b{color:var(--gold)}
+  .badge{display:inline-block;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:800;letter-spacing:.5px}
+  .b-win{background:#14532d;color:#bbf7d0}.b-loss{background:#7f1d1d;color:#fecaca}.b-wait{background:#3a3a22;color:#fde68a}.b-uni{background:#14532d;color:#bbf7d0}.b-not{background:#7f1d1d;color:#fecaca}
+  .vote{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .vchip{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13.5px;background:#0d1119}
+  .count{font-size:34px;font-weight:800;color:var(--btc)}
+  .rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .play{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.55;background:#0d1119}
+  .foot{margin-top:30px;color:var(--dim);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="small"><a href="btc.html">← ₿ BTC — EVERYTHING</a> · <a href="portal.html">THE LIVE PORTAL</a> · <a href="cheatsheet.html">THE CHEAT SHEET</a> · <a href="index.html">🎾 NODAL tennis desk</a></div>
+  <h1>📡 THE TELEGRAPH</h1>
+  <div class="sub">Every play, telegraphed before it happens and graded after it lands. <b>LAST</b> — what the desk just called and whether it was right. <b>LIVE</b> — the round running right now, its lean, its price, and whether the house vote is <b>unanimous</b>. <b>NEXT</b> — the desk's read on the round after this one, the cheat-sheet sign behind it, and the exact goals of the play. Money only moves on a unanimous vote, and only out of the session pot. All times ET.</div>
+
+  <div class="strip">
+    <div class="box"><b class="t">₿ BTC 5-MIN ENGINE</b><div id="btcStatus" style="font-size:16px;line-height:1.5">…</div></div>
+    <div class="box"><b class="t">🎾 TENNIS ENGINE</b><div id="tenStatus" style="font-size:16px;line-height:1.5">…</div></div>
+    <div class="box"><b class="t">🪙 SESSION POT — $0.50, THEN IT'S DONE</b>
+      <div style="font-size:16px">Used <b id="potUsed">$—</b> · Left <b id="potLeft" style="color:var(--gold)">$—</b></div>
+      <div class="potbar"><i id="potBar" style="width:100%"></i></div>
+      <div class="small" id="potNote">Counted from today's sealed real fills in the desk feeds — nothing is estimated.</div>
+    </div>
+  </div>
+
+  <h2>₿ BITCOIN — 5-MINUTE ROUNDS</h2>
+  <div class="car" id="btcCar">
+    <div class="slide last"><div class="tag">◀ LAST ROUND — GRADED</div><div id="btcLast">…</div></div>
+    <div class="slide live"><div class="tag">● LIVE ROUND — RUNNING NOW</div><div id="btcLive">…</div></div>
+    <div class="slide next"><div class="tag">NEXT ROUND — THE TELEGRAPH ▶</div><div id="btcNext">…</div></div>
+  </div>
+
+  <h2>🎾 TENNIS — THE CURRENT MATCH PLAY</h2>
+  <div class="car" id="tenCar">
+    <div class="slide last"><div class="tag">◀ LAST PLAY — SETTLED</div><div id="tenLast">…</div></div>
+    <div class="slide live"><div class="tag">● LIVE — ON COURT NOW</div><div id="tenLive">…</div></div>
+    <div class="slide next"><div class="tag">NEXT MATCH — THE TELEGRAPH ▶</div><div id="tenNext">…</div></div>
+  </div>
+
+  <h2>🏆 THE RECORD — WHAT THE TELEGRAPH GOT RIGHT</h2>
+  <div class="box" id="recStrip" style="margin-bottom:10px">…</div>
+  <div class="small" style="margin-bottom:6px">THE CORRECT PLAYS — the scope of what landed, newest first:</div>
+  <div class="rec" id="recList"></div>
+
+  <div class="foot">HOW TO READ THIS PAGE — a play only counts when it was sealed <i>before</i> its window settled; grading is against the venue settlement, and timestamps are law. The NEXT card is a <b>telegraph</b>: the desk's read, built from the live round's shape and the cheat sheet's graded past-data patterns — it is not a sealed call, and it says so. The house fires real money only on a <b>unanimous</b> vote (every seated engine the same side; one dissent or one PASS and the round is a no-fire), only while the session pot lasts. Feeds: btcportal.json · earlydata.json · callsdata.json · snapshot_findings.json · arenadata.json · gamesdata.json · tennisrealdata.json — the same live state the rest of the desk reads. A feed that goes quiet shows its age instead of inventing numbers.</div>
+</div>
+<script>
+const ET = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true});
+const ETD = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+const $ = id => document.getElementById(id);
+const money = x => (x<0?'−$':'$')+Math.abs(x||0).toFixed(2);
+const pct = x => x==null?'—':Math.round(x*100)+'%';
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function etOf(iso){ try{ return ET.format(new Date(iso)); }catch(e){ return '—'; } }
+function etdOf(iso){ try{ return ETD.format(new Date(iso)); }catch(e){ return '—'; } }
+function winLabel(iso){ try{ const d=new Date(iso); return ET.format(d)+'–'+ET.format(new Date(d.getTime()+300000))+' ET'; }catch(e){ return '—'; } }
+function ageMin(iso){ return (Date.now()-new Date(iso).getTime())/60000; }
+function dirHTML(side, big){ if(!side) return '<span class="dir flat">—</span>'; const up=side==='up'; return '<span class="dir '+(up?'up':'dn')+'">'+(up?'⬆ UP':'⬇ DOWN')+'</span>'; }
+function sideWord(side){ return side==='up'?'UP':side==='down'?'DOWN':(side||'—'); }
+
+let D = {};   // btcportal, early, calls, findings, arena, games, tennisreal
+async function get(name, url){ try{ const r=await fetch(url+'?_='+Date.now()); D[name]=await r.json(); }catch(e){} }
+
+// ---------- session pot: today's sealed real fills, from the feeds ----------
+function potUsed(){
+  let used=0, n=0; const todayET = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const dayOf = iso => { try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso)); }catch(e){ return ''; } };
+  const P=D.portal&&D.portal.real;
+  if(P){ for(const eng of ['plain','early']){ for(const f of (P[eng].fills||[])){ const t=f.filled_at||f.at||f.window; if(t&&dayOf(t)===todayET){ used+=(f.stake||f.cost||0); n++; } } } }
+  const T=D.tennisreal;
+  if(T){ for(const eng of ['plain','tape']){ for(const f of (T[eng].fills||[])){ const t=f.filled_at||f.at; if(t&&dayOf(t)===todayET){ used+=(f.cost||0); n++; } } } }
+  return {used, n};
+}
+
+// ---------- top strip ----------
+function renderStrip(){
+  const P=D.portal;
+  if(P){
+    const fresh = P.built_at && ageMin(P.built_at)<12;
+    const L=(typeof liveWindowData==='function')?liveWindowData():null;
+    const lw=(L&&L.w)||(P.live&&P.live.early&&P.live.early.window)||{};
+    $('btcStatus').innerHTML='<span class="dot '+(fresh?'on':'warn')+'"></span><b>'+(fresh?'RUNNING':'FEED QUIET')+'</b> · window '+(lw.window?etOf(lw.window)+' ET':'—')
+      +'<br><span class="small">PLAIN bank '+money(P.real.plain.bank.cash)+' · EARLY bank '+money(P.real.early.bank.cash)+' (real lanes) · feed built '+(P.built_at?etdOf(P.built_at):'—')+' ET</span>';
+  }
+  const T=D.tennisreal, A=D.arena;
+  if(T){
+    const rs=String(T.run_status||'');
+    const live=rs.indexOf('LIVE')===0;
+    $('tenStatus').innerHTML='<span class="dot '+(live?'on':'warn')+'"></span><b>'+(live?'RUNNING':'ON THE BOARD')+'</b> · real lane PLAIN '+money(T.plain.bank&&T.plain.bank.cash)+' / TAPE '+money(T.tape.bank&&T.tape.bank.cash)
+      +'<br><span class="small">Arena (SIM): '+(A?esc(A.phase||'').split('—')[0].trim():'—')+' · last real settle: '+lastTennisSettleLabel()+'</span>';
+  }
+  const pot=potUsed(), left=Math.max(0, 0.50-pot.used);
+  $('potUsed').textContent=money(pot.used); $('potLeft').textContent=money(left);
+  $('potBar').style.width=(left/0.50*100)+'%';
+  $('potNote').textContent = pot.n? ('Counted from '+pot.n+' sealed real fill(s) in today\'s desk feeds.') : 'No real fills sealed today in the desk feeds — the pot is untouched so far.';
+}
+function lastTennisSettleLabel(){
+  const T=D.tennisreal; if(!T) return '—';
+  let best=null;
+  for(const eng of ['plain','tape']){ for(const s of (T[eng].settles||[])){ if(!best||(s.seq||0)>(best.seq||0)) best=s; } }
+  return best? esc(best.match||'')+' ('+(best.pnl>=0?'won ':'lost ')+money(best.pnl)+')' : 'none on the board';
+}
+</script>
+<script>
+// ================= BTC CAROUSEL =================
+let LIVE_PX=null;   // live median tick (Coinbase+Kraken), portal-style mirror
+async function tickPx(){
+  try{
+    const [cb,kr]=await Promise.all([
+      fetch('https://api.exchange.coinbase.com/products/BTC-USD/ticker').then(r=>r.json()),
+      fetch('https://api.kraken.com/0/public/Ticker?pair=XBTUSD').then(r=>r.json())]);
+    const a=parseFloat(cb.price), b=parseFloat(kr.result.XXBTZUSD.c[0]);
+    if(a>0&&b>0) LIVE_PX=(a+b)/2;
+  }catch(e){}
+}
+function liveWindowData(){
+  // freshest window across the feeds: EARLY's live window carries samples + telegraph; PLAIN's call may ride along
+  const cands=[];
+  if(D.early&&D.early.live_window) cands.push({src:'early', w:D.early.live_window});
+  if(D.portal&&D.portal.live&&D.portal.live.early&&D.portal.live.early.window) cands.push({src:'portalEarly', w:D.portal.live.early.window});
+  if(!cands.length) return null;
+  cands.sort((a,b)=> new Date(b.w.window)-new Date(a.w.window));
+  const top=cands[0].w;
+  // PLAIN's vote for this same window, wherever it is published
+  let plainCall=null, plainAbstain=null;
+  if(top.plain&&top.plain.call) plainCall=top.plain.call;
+  if(D.calls&&D.calls.live_window&&D.calls.live_window.window===top.window){ plainCall=D.calls.live_window.call||plainCall; plainAbstain=D.calls.live_window.abstain; }
+  if(D.portal&&D.portal.live&&D.portal.live.plain&&D.portal.live.plain.window&&D.portal.live.plain.window.window===top.window){ plainCall=D.portal.live.plain.window.call||plainCall; plainAbstain=D.portal.live.plain.window.abstain||plainAbstain; }
+  const earlyCall=top.call||null, lean=top.lean||(earlyCall?{side:earlyCall.side,chance:earlyCall.chance}:null);
+  const samples=top.samples||[];
+  const lastS=samples.length?samples[samples.length-1]:null;
+  return {w:top, plainCall, plainAbstain, earlyCall, lean, lastS, samples};
+}
+function voteState(L){
+  // every seated engine's vote on the live window: PLAIN + EARLY (FINAL only fires off their agreement)
+  const votes=[];
+  votes.push({name:'PLAIN', side:L.plainCall?L.plainCall.side:(L.plainAbstain?'pass':null), chance:L.plainCall?L.plainCall.chance:null});
+  votes.push({name:'EARLY', side:L.earlyCall?L.earlyCall.side:(L.w.abstain?'pass':(L.lean?L.lean.side:null)), chance:L.earlyCall?L.earlyCall.chance:(L.lean?L.lean.chance:null), leanOnly:!L.earlyCall&&!!L.lean});
+  const called=votes.filter(v=>v.side&&v.side!=='pass');
+  let state='forming', side=null;
+  if(called.length===votes.length && called.every(v=>v.side===called[0].side)){ state='unanimous'; side=called[0].side; }
+  else if(votes.some(v=>v.side==='pass') || (called.length>1 && !called.every(v=>v.side===called[0].side))){ state='blocked'; }
+  else if(called.length){ state='leaning'; side=called[0].side; }
+  return {votes, state, side};
+}
+function renderBtcLast(){
+  const P=D.portal, el=$('btcLast'); if(!P||!P.live) return;
+  const rc=(P.live.plain&&P.live.plain.recent_calls)||[];
+  const g=rc.find(c=>c.correct!==null&&c.correct!==undefined);
+  const ec=(D.early&&D.early.recent_plays)||[];
+  const eg=ec.find(p=>p.grade&&(p.grade.correct!==null&&p.grade.correct!==undefined));
+  if(!g){ el.innerHTML='<div class="rowline">No graded round on the feed yet.</div>'; return; }
+  const up=g.side==='up';
+  let h='<div class="win">WINDOW '+winLabel(g.window)+'</div>'+dirHTML(g.side)
+    +'<div class="rowline">PLAIN called <b>'+sideWord(g.side)+' at '+pct(g.chance)+'</b>, sealed '+g.at_elapsed_s+'s in · the window settled <b>'+sideWord(g.result)+'</b> &nbsp;<span class="badge '+(g.correct?'b-win':'b-loss')+'">'+(g.correct?'✓ CORRECT':'✗ NOT THIS ONE')+'</span></div>'
+    +'<div class="basis"><b>Cheat sheet:</b> '+esc(g.why||'')+' The sign: price '+(up?'held above':'held below')+' the price-to-beat line — follow the structure, the first sign on the sheet.</div>'
+    +'<div class="goals"><b>The play\'s goals were:</b> '+(g.plan?esc(g.plan):'hold the call to settlement')+'</div>';
+  if(eg){
+    const gr=eg.grade;
+    h+='<div class="rowline" style="border-top:1px solid var(--line);padding-top:8px">EARLY\'s last graded play: called <b>'+sideWord(eg.side)+' at '+pct(eg.chance)+'</b> ('+winLabel(eg.window)+') · settled <b>'+sideWord(gr.result||gr.venue_result||'')+'</b> &nbsp;<span class="badge '+(gr.correct?'b-win':'b-loss')+'">'+(gr.correct?'✓ CORRECT':'✗ NOT THIS ONE')+'</span></div>';
+  }
+  const c=P.live.plain.counters||{};
+  h+='<div class="small">PLAIN\'s running record on the sealed tape: '+(c.wins||0)+' right of '+(c.graded||0)+' graded ('+(c.win_rate||0)+'%) · current streak '+(c.streak_type||'')+(c.streak_n||'')+' · last-12 form: '+esc(c.last12||'')+'</div>';
+  el.innerHTML=h;
+}
+function renderBtcLive(){
+  const el=$('btcLive'); const L=liveWindowData();
+  if(!L){ el.innerHTML='<div class="rowline">The live feed has not published a running window yet.</div>'; return; }
+  const w=L.w, start=new Date(w.window).getTime(), left=Math.max(0,Math.round((start+300000-Date.now())/1000));
+  const cd=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  const open=w.open_px;
+  const feedPx=L.lastS?L.lastS.px:null;
+  const px=LIVE_PX||feedPx;
+  const gap=(px!=null&&open)?(px-open):(L.lastS?L.lastS.drift:null);
+  const V=voteState(L);
+  const leanSide=L.lean?L.lean.side:(gap!=null?(gap>=0?'up':'down'):null);
+  let h='<div class="win">WINDOW '+winLabel(w.window)+' · CLOSES IN <span class="count" style="font-size:22px">'+cd+'</span></div>'
+    +(leanSide?dirHTML(leanSide):'<div class="dir flat">READING…</div>')
+    +'<div class="rowline">Live lean: <b>'+(L.lean?sideWord(L.lean.side)+' at '+pct(L.lean.chance):'forming')+'</b>'+(L.earlyCall?' · EARLY has sealed its call':' · EARLY is still telegraphing')+'</div>'
+    +'<div class="rowline">BTC price <b>'+(px!=null?'$'+Math.round(px).toLocaleString('en-US'):'—')+'</b> · price to beat <b>'+(open?'$'+Math.round(open).toLocaleString('en-US'):'—')+'</b> · gap <b class="'+(gap>=0?'up':'dn')+'">'+(gap==null?'—':(gap>=0?'+$':'−$')+Math.abs(gap).toFixed(0))+'</b>'+(LIVE_PX?' <span class="small">(live mirror tick)</span>':' <span class="small">(desk feed sample)</span>')+'</div>'
+    +'<div class="small" style="letter-spacing:1.5px;margin-top:8px">THE HOUSE VOTE — EVERY SEAT, SAME SIDE, OR NO FIRE</div><div class="vote">'
+    +V.votes.map(v=>'<span class="vchip">'+v.name+': <b class="'+(v.side==='up'?'up':v.side==='down'?'dn':'flat')+'">'+(v.side?sideWord(v.side):'···')+'</b>'+(v.chance?' '+pct(v.chance):'')+(v.leanOnly?' (lean)':'')+'</span>').join('')
+    +'</div>'
+    +(V.state==='unanimous'?'<span class="badge b-uni">✓ UNANIMOUS — '+sideWord(V.side)+' · THE PLAY MAY FIRE</span>'
+      :V.state==='blocked'?'<span class="badge b-not">✗ NOT UNANIMOUS — A SEAT PASSED OR DISSENTS · NO FIRE</span>'
+      :'<span class="badge b-wait">… VOTE STILL FORMING — NO FIRE UNTIL IT IS UNANIMOUS</span>')
+    +'<div class="basis"><b>Cheat sheet:</b> the whole game is one line — the price to beat. '+(gap==null?'Waiting on the first samples.':((gap===0?'Price sits right on the line':('Price sits '+(gap>0?'above':'below')+' it by $'+Math.abs(gap).toFixed(0)))+' with '+cd+' left. '+(left>60?'There is still time for a wrong move to come back — the read can still change.':'After the four-minute mark, beware: late moves are traps more often than gifts (sign 5).')))+'</div>'
+    +'<div class="goals"><b>If the vote lands unanimous, the play\'s goals:</b> enter only at the model\'s price or better (PLAIN\'s real relay needs the call at ≥70% and the ask ≥3¢ under the model) · target: bank the win at a <b>95¢ bid</b> (PLAIN) — the cheat sheet\'s take-profit line is 89¢, EARLY banks value at 88% · exit: hold to settlement if the target never comes; a flipped unanimous vote means sell first, then flip. Stake comes out of the session pot only.</div>';
+  el.innerHTML=h;
+}
+function familyFor(L){
+  // past-data pattern from snapshot_findings.json, matched to the live window's shape
+  const F=D.findings&&D.findings.families; if(!F||!L) return null;
+  const tg=(L.w.telegraph)||[];
+  let flips=0; for(let i=1;i<tg.length;i++) if(tg[i].side!==tg[i-1].side) flips++;
+  const drift=L.lastS?Math.abs(L.lastS.drift||0):0;
+  if(flips>=2&&F.CHOP) return {key:'CHOP', f:F.CHOP, why:'the telegraph has already changed sides '+flips+' times this window'};
+  if(flips===1&&F.FLIP) return {key:'FLIP', f:F.FLIP, why:'the lead has flipped once already this window'};
+  if(drift>=25&&F.CLEAN) return {key:'CLEAN', f:F.CLEAN, why:'one side has dominated from early, with a $'+Math.round(drift)+' gap and few crossings'};
+  if(F.MIXED) return {key:'MIXED', f:F.MIXED, why:'no single pattern owns this window yet'};
+  return null;
+}
+function renderBtcNext(){
+  const el=$('btcNext'); const L=liveWindowData();
+  if(!L){ el.innerHTML='<div class="rowline">No telegraph until a live window is running.</div>'; return; }
+  const nextIso=new Date(new Date(L.w.window).getTime()+300000).toISOString();
+  const fam=familyFor(L);
+  const V=voteState(L);
+  const carry=V.side||(L.lean?L.lean.side:null)||(L.lastS?(L.lastS.drift>=0?'up':'down'):null);
+  let pred=carry, predNote='';
+  if(fam&&fam.key==='FLIP'){ predNote='FLIP windows are the trap family — the telegraph leans with the live side but at LOW trust; the desk\'s default here is to demand a stronger seal or sit out.'; }
+  if(fam&&fam.key==='CHOP'){ predNote='CHOP windows punish conviction — the telegraph follows the live lean, but the sheet says many crossings = every sign means less.'; }
+  let h='<div class="win">WINDOW '+winLabel(nextIso)+' · OPENS WHEN THE LIVE ONE CLOSES</div>'
+    +(pred?dirHTML(pred):'<div class="dir flat">NO READ YET</div>')
+    +'<div class="rowline">Telegraphed direction: <b>'+(pred?sideWord(pred):'—')+'</b> — carried from the live round\'s shape. <b>This is a read, not a sealed call</b>: the engines seal the real call inside the window, and the vote must be unanimous before any money moves.</div>';
+  if(fam){
+    h+='<div class="basis"><b>Cheat sheet:</b> this window is shaping up as a <b>'+fam.key+'</b> window — '+fam.why+'. Past data, graded on the desk\'s own snapshot library: in '+fam.f.n+' '+fam.key+' windows, PLAIN\'s sealed calls landed <b>'+Math.round(fam.f.plain_hit*100)+'%</b> of the time and EARLY\'s '+Math.round(fam.f.early_hit*100)+'%. '+(predNote||'That is the pattern the next round\'s read stands on.')+'</div>';
+  } else {
+    h+='<div class="basis"><b>Cheat sheet:</b> follow the structure — name the live window\'s shape (climbing, falling, or chopping) before anything else; the next round inherits it until a break of structure says otherwise.</div>';
+  }
+  const bands=(D.portal&&D.portal.live&&D.portal.live.plain&&D.portal.live.plain.bands)||[];
+  const b= bands.find(x=>x.band==='80–90%')||bands[bands.length-1];
+  if(b) h+='<div class="rowline">Why the desk trusts a strong read: when PLAIN\'s model has said <b>'+esc(b.band)+'</b>, the call actually landed <b>'+b.actual+'%</b> across '+b.n+' graded windows (the model only claimed '+b.stated+'%).</div>';
+  h+='<div class="goals"><b>The next play\'s exact goals:</b> ENTRY — only on a <b>unanimous</b> house vote inside the window, PLAIN\'s call at ≥70%, ask ≥3¢ under the model, stake out of the session pot (never more than what is left of it). TARGET — bank at a <b>95¢ bid</b>; EARLY banks value at 88% and may flip once if the vote flips with it. EXIT — if the target never comes, ride to settlement; if the vote changes mid-window, the rule is sell first, then flip — never hold both sides.</div>';
+  el.innerHTML=h;
+}
+</script>
+<script>
+// ================= TENNIS BLOCK =================
+function gameByTitle(title){
+  const G=D.games&&D.games.games; if(!G||!title) return null;
+  const core=String(title).split(':').pop().trim().toLowerCase();
+  return G.find(g=>String(g.title||'').toLowerCase().indexOf(core)>=0)||G.find(g=>core.indexOf(String(g.names&&g.names[0]||'').toLowerCase())>=0)||null;
+}
+function matchOf(text){
+  const groups=[...String(text||'').matchAll(/\(([^)]+)\)/g)].map(m=>m[1]);
+  if(!groups.length) return null;
+  return groups.find(g=>g.indexOf(' vs ')>=0)||groups[groups.length-1];
+}
+function playerOf(text){
+  const m=/(?:BUY|SELL)\s+(.+?)\s+at\s+\d+¢/.exec(text||'');
+  return m?m[1]:null;
+}
+function renderTennis(){
+  const A=D.arena, tape=(A&&A.tape)||[];
+  // tape is newest-first in the feed
+  const done=tape.find(t=>t.kind==='EXIT'||t.kind==='SETTLE');
+  const openEntry=tape.find(t=>t.kind==='ENTRY' && !tape.slice(0,tape.indexOf(t)).some(x=>(x.kind==='EXIT'||x.kind==='SETTLE')&&matchOf(x.text)===matchOf(t.text)&&playerOf(x.text)===playerOf(t.text)));
+  // ---- LAST ----
+  const elL=$('tenLast');
+  if(done){
+    const pnl=/P&L\s+([+-]?[0-9.]+)/.exec(done.text||''); const pv=pnl?parseFloat(pnl[1]):null;
+    const won=pv!=null?pv>0:/won at resolution/i.test(done.text||'');
+    elL.innerHTML='<div class="win">'+esc(matchOf(done.text)||'tennis')+' · '+esc(done.at||'')+'</div>'
+      +'<div class="rowline" style="font-size:19px"><b>'+esc(playerOf(done.text)||done.who||'')+'</b> — '+esc(done.kind)+'</div>'
+      +'<div class="rowline">'+esc(done.who||'')+' closed the play '+(pv!=null?'with P&amp;L <b class="'+(pv>=0?'up':'dn')+'">'+money(pv)+'</b>':'')+' &nbsp;<span class="badge '+(won?'b-win':'b-loss')+'">'+(won?'✓ PROFIT BANKED':'✗ DID NOT PAY')+'</span></div>'
+      +'<div class="basis"><b>Cheat sheet (arena law):</b> it does not matter who wins the match — what matters is what was profited. The exit reason, in the desk\'s own words: '+esc(done.text||'')+'</div>'
+      +'<div class="goals"><b>The play\'s goals were:</b> enter only on a confirmed wave or a clear sign · exit into profit on the retrace, or out when the wave dies — every entry ships with its exits already placed.</div>';
+  } else elL.innerHTML='<div class="rowline">No settled arena play on the tape yet.</div>';
+  // ---- LIVE ----
+  const elV=$('tenLive');
+  if(openEntry){
+    const match=matchOf(openEntry.text), player=playerOf(openEntry.text);
+    const g=gameByTitle(match);
+    let book='';
+    if(g&&g.books&&g.books.POLY&&g.books.POLY.mid){
+      book='<div class="rowline">Live book now: '+g.names.map((n,i)=>'<b>'+esc(n)+'</b> '+Math.round(g.books.POLY.mid[i]*100)+'¢').join(' · ')+'</div>';
+    }
+    elV.innerHTML='<div class="win">'+esc(match||'tennis')+'</div>'
+      +'<div class="rowline" style="font-size:19px">Backing <b>'+esc(player||'')+'</b></div>'
+      +'<div class="rowline">'+esc(openEntry.who||'')+' entered at '+esc(openEntry.at||'')+' — the play is open and being ridden now.</div>'+book
+      +'<div class="basis"><b>Cheat sheet:</b> '+esc(openEntry.text||'')+'</div>'
+      +'<div class="goals"><b>The play\'s goals:</b> TARGET — bank the retrace into profit (the arena\'s v2 rule: profit-only exits), and on the real lane the 88–95¢ zone is banked, not held. EXIT — if the wave dies, out at the desk\'s stop (the last exit on this tape cut at 15¢ under entry) rather than riding a dead wave to zero.</div>';
+  } else if (done){
+    elV.innerHTML='<div class="rowline">No arena play is open right now — the last one closed ('+esc(done.at||'')+'). The desk is watching the board for the next confirmed wave.</div>';
+  } else elV.innerHTML='<div class="rowline">The arena tape is quiet.</div>';
+  // ---- NEXT ----
+  const elN=$('tenNext');
+  const G=(D.games&&D.games.games)||[];
+  const now=Date.now();
+  const parseStart=s=>{ let x=String(s||'').replace(' ','T'); if(/[+-]\d{2}$/.test(x)) x+=':00'; const t=new Date(x).getTime(); return isNaN(t)?0:t; };
+  const upcoming=G.filter(g=>parseStart(g.start)>now)
+                  .sort((a,b)=>parseStart(a.start)-parseStart(b.start))[0];
+  const T=D.tennisreal;
+  if(upcoming){
+    const mid=upcoming.books&&upcoming.books.POLY&&upcoming.books.POLY.mid;
+    const fav=mid?(mid[0]>=mid[1]?0:1):null;
+    elN.innerHTML='<div class="win">'+esc(upcoming.title||'')+' · starts '+etdOf(new Date(parseStart(upcoming.start)).toISOString())+' ET</div>'
+      +(fav!=null?'<div class="rowline" style="font-size:19px">Market\'s modal path: <b>'+esc(upcoming.names[fav])+'</b> at '+Math.round(mid[fav]*100)+'¢</div>':'<div class="rowline">No book yet.</div>')
+      +'<div class="basis"><b>Cheat sheet:</b> the desk\'s Clear-Sign Law — a play exists only on an obvious zone (about 88% or better forward) or a dip of 15¢ or more under fair value <i>with the modal path intact</i>. Everything else is NO CLEAR SIGN, and no clear sign means no play, however loud the crowd gets.</div>'
+      +'<div class="goals"><b>The next play\'s exact goals:</b> ENTRY — only a Clear Sign, limit orders only, stake out of the session pot. TARGET — the 88–95¢ cash-out zone is banked, not held. EXIT — exits are pre-placed as resting limits when the entry ships (Law 1); a wave that dies is cut, not ridden.</div>'
+      +(T?'<div class="small">Real lane standing by: PLAIN '+esc(T.plain.status||'')+' · TAPE '+esc(T.tape.status||'')+'.</div>':'');
+  } else elN.innerHTML='<div class="rowline">No upcoming match on the games feed right now.</div>';
+}
+// ================= RECORD STRIP =================
+function renderRecord(){
+  const P=D.portal, C=D.calls;
+  let h='';
+  const lane=C&&C.lane;
+  if(lane) h+='<div class="rowline" style="font-size:17px">₿ PLAIN (the desk caller): <b>'+lane.correct+' correct of '+lane.graded+' graded</b> — '+lane.accuracy+'% · streak now W'+(lane.streak_now||0)+' · status '+esc(lane.status||'')+'</div>';
+  const F=P&&P.final;
+  if(F) h+='<div class="rowline" style="font-size:17px">₿ THE FINAL CALL (money-graded): <b>'+F.money_wins+' won / '+F.money_losses+' lost</b> of '+F.graded+' decided · settle P&amp;L '+money(F.pnl_settle)+'</div>';
+  const ps=D.games&&D.games.prediction_score;
+  if(ps&&ps.WAVE) h+='<div class="rowline" style="font-size:17px">🎾 ARENA — WAVE RIDER predictions: <b>'+ps.WAVE.correct+' correct of '+ps.WAVE.graded+' graded</b> ('+Math.round(ps.WAVE.acc*100)+'%) · the profit score, not the pick, is the arena\'s law</div>';
+  $('recStrip').innerHTML=h||'Record feeds are loading…';
+  // the correct plays, newest first
+  const plays=[];
+  const rc=(P&&P.live&&P.live.plain&&P.live.plain.recent_calls)||[];
+  for(const c of rc){ if(c.correct){ plays.push({t:c.window, html:'<b>₿ '+winLabel(c.window)+'</b><br>PLAIN called <b class="'+(c.side==='up'?'up':'dn')+'">'+sideWord(c.side)+' '+pct(c.chance)+'</b> · settled '+sideWord(c.result)+' ✓<br><span class="small">'+esc(c.why||'')+'</span>'}); } }
+  const tape=(D.arena&&D.arena.tape)||[];
+  for(const t of tape){ const pnl=/P&L\s+\+([0-9.]+)/.exec(t.text||''); if((t.kind==='EXIT'||t.kind==='SETTLE')&&(pnl||/won at resolution/i.test(t.text||''))){ plays.push({t:null, html:'<b>🎾 '+esc(matchOf(t.text)||'tennis')+'</b> · '+esc(t.at||'')+'<br>'+esc(t.who||'')+' · <b>'+esc(playerOf(t.text)||'')+'</b> ✓ '+(pnl?'banked +$'+pnl[1]:'won at resolution')+'<br><span class="small">'+esc(t.text||'')+'</span>'}); } }
+  $('recList').innerHTML=plays.length?plays.map(p=>'<div class="play">'+p.html+'</div>').join(''):'<div class="play">No correct plays on the current feeds yet — the list fills as plays grade.</div>';
+}
+// ================= LOADERS =================
+function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); renderTennis(); renderRecord(); }
+async function loadAll(){
+  await Promise.all([
+    get('portal','btcportal.json'), get('early','earlydata.json'), get('calls','callsdata.json'),
+    get('findings','snapshot_findings.json'), get('arena','arenadata.json'), get('games','gamesdata.json'),
+    get('tennisreal','tennisrealdata.json')
+  ]);
+  renderAll();
+}
+loadAll(); setInterval(loadAll, 20000);
+tickPx(); setInterval(tickPx, 5000);
+setInterval(()=>{ renderBtcLive(); renderBtcNext(); }, 1000);  // countdown + live gap tick on the freshest data held
+</script>
+</body>
+</html>
