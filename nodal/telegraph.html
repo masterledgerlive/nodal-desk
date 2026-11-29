@@ -700,6 +700,8 @@ function renderOdds(){
   s+='<table class="mtable"><thead><tr><th>BANK</th><th>SIM BANK</th><th>W–L</th><th>PLAYED</th><th>SAT OUT</th><th>LAST STAKE</th><th>MAX DRAWDOWN</th><th>STATUS</th></tr></thead><tbody>';
   s+=X.banks.map(b=>'<tr><td><b>'+esc(b.name)+'</b><br><span class="small">'+esc(b.label||'')+'</span></td><td><b style="color:var(--gold)">'+money(b.bank)+'</b></td><td>'+b.w+'W–'+b.l+'L</td><td>'+b.played+'</td><td>'+b.sit_outs+'</td><td>'+(b.last_stake==null?'—':money(b.last_stake))+'</td><td>'+money(b.max_drawdown)+'</td><td>'+(b.busted?'<span class="badge b-loss">BUST</span>':'<span class="badge b-win">ALIVE</span>')+'</td></tr>').join('');
   s+='</tbody></table>';
+  s+=X.banks.map(b=>{ const fp=(b.flow||{}).pdf||{}, fr=(b.flow||{}).roll||{};
+    return '<div class="rowline">💸 <b>'+esc(b.name)+'</b> money flow — PDF split: banked to main <b style="color:var(--gold)">'+money(fp.main_banked||0)+'</b> · reserve '+money(fp.reserve||0)+' · rollover '+money(fp.rollover||0)+' | rollover-phase: banked <b style="color:var(--gold)">'+money(fr.main_banked||0)+'</b> ('+(fr.banked_events||0)+' chunks) · reserve '+money(fr.reserve||0)+' · rollover '+money(fr.rollover||0)+'</div>'; }).join('');
   const E=X.estimator||{}, T=E.transitions||{}, base=T.base||{}, pll=T.p_loss_given_loss||{}, plw=T.p_loss_given_win||{}, sk=E.streaks||{};
   s+='<div class="rowline" style="margin-top:8px">📐 <b>THE ESTIMATOR</b> — band win rates (Laplace-smoothed, the estimate each model saw <i>before</i> its round):</div>';
   s+='<table class="mtable"><thead><tr><th>ENTRY PRICE BAND</th><th>N</th><th>W–L</th><th>WIN RATE</th></tr></thead><tbody>';
@@ -711,6 +713,8 @@ function renderOdds(){
   const chasers=(G.table||[]).filter(m=>m.name!==C.name).slice(0,3);
   s+=chasers.map(m=>'<div class="rowline">chasers: <b>'+esc(m.name)+'</b> <span class="small">['+esc(m.family)+']</span> · bank <b>'+money(m.bank)+'</b> · '+m.w+'W–'+m.l+'L · max DD '+money(m.max_drawdown)+' · '+esc(m.status)+'</div>').join('');
   s+='<div class="small">'+esc(G.split_test||'')+'</div>';
+  const DU=X.due||{}, DS=DU.streak||{}, DC=DU.champion||{};
+  s+='<div class="rowline">🎯 <b>DUE TICKER</b> — live streak: <b>'+(DS.count||0)+'x '+(DS.type||'—')+'</b> · P(loss | prev loss) <b class="dn">'+pc(DU.p_loss_given_loss?DU.p_loss_given_loss.rate:null)+'</b> vs base '+pc(DU.base_loss_rate)+' · longest '+ (DU.longest_win||0) +'W/'+(DU.longest_loss||0)+'L · champion '+esc(DC.name||'—')+': '+esc(DC.state||'')+'</div>';
   s+='<div class="small">'+esc(X.method||'')+'</div>';
   $('oddsBoard').innerHTML=s;
 }

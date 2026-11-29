@@ -1,6 +1,6 @@
 {
- "built_at": "2026-11-29T15:37:47Z",
- "updated_at": "2026-11-29T15:37:47Z",
+ "built_at": "2026-11-29T15:45:10Z",
+ "updated_at": "2026-11-29T15:45:10Z",
  "scope": "SIM ONLY \u2014 nothing armed, no real money. Four staking banks and a league of challenger models replay the micro lane's settled rounds on paper ($10.00 sim seed each). The live lane still bets its flat $0.35; this board changes nothing \u2014 it measures which staking rule the math favours.",
  "seed": 10.0,
  "graded_rounds": 100,
@@ -81,6 +81,20 @@
    "busted": false,
    "bust_window": null,
    "second_half_bank": null,
+   "flow": {
+    "pdf": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 1.5704,
+     "banked_events": 0
+    },
+    "roll": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 0.7,
+     "banked_events": 2
+    }
+   },
    "label": "FLAT $0.35 \u2014 the control (mirrors the live lane)"
   },
   {
@@ -100,6 +114,20 @@
    "busted": false,
    "bust_window": null,
    "second_half_bank": null,
+   "flow": {
+    "pdf": {
+     "reserve": 0.106,
+     "rollover": 0.053,
+     "main_banked": 0.292,
+     "banked_events": 0
+    },
+    "roll": {
+     "reserve": 0.106,
+     "rollover": 0.106,
+     "main_banked": 0.35,
+     "banked_events": 1
+    }
+   },
    "label": "EDGE \u2014 half-Kelly on the band estimate, sits out with no edge"
   },
   {
@@ -119,6 +147,20 @@
    "busted": true,
    "bust_window": "2026-11-29T14:20:00Z",
    "second_half_bank": null,
+   "flow": {
+    "pdf": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 3.5038,
+     "banked_events": 0
+    },
+    "roll": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 9.1,
+     "banked_events": 26
+    }
+   },
    "label": "ALLIN \u2014 David's double-up: whole bank when estimated P(loss) < 10%, else $0.35"
   },
   {
@@ -139,9 +181,174 @@
    "busted": false,
    "bust_window": null,
    "second_half_bank": null,
+   "flow": {
+    "pdf": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 1.988,
+     "banked_events": 0
+    },
+    "roll": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 2.1,
+     "banked_events": 6
+    }
+   },
    "label": "STREAK \u2014 the \"due for one\" test: 2x after a loss, 3x after two, win resets"
   }
  ],
+ "due": {
+  "streak": {
+   "type": "LOSS",
+   "count": 2
+  },
+  "base_loss_rate": 0.2353,
+  "p_loss_given_loss": {
+   "n": 22,
+   "rate": 0.2917
+  },
+  "p_loss_given_win": {
+   "n": 77,
+   "rate": 0.2278
+  },
+  "longest_win": 11,
+  "longest_loss": 2,
+  "note": "After a loss, the next round lost 29.2% vs a 23.5% base rate \u2014 losses have been clustering more than base rate, the opposite of 'due'.",
+  "champion": {
+   "name": "TARGET-1",
+   "family": "target",
+   "params": {
+    "target_frac": 0.01
+   },
+   "last_action": "aimed +$0.11 \u2014 stake solved $0.29 at price 0.73",
+   "last_stake": 0.2902,
+   "state": "last round: aimed +$0.11 \u2014 stake solved $0.29 at price 0.73"
+  }
+ },
+ "why": [
+  {
+   "window": "2026-11-29T14:00:00Z",
+   "entry_price": 0.61,
+   "result": "LOSS",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "bet $0.35 base \u2014 P(loss) 54% above the 10% double-up trigger",
+    "TARGET-1": "aimed +$0.12 \u2014 stake solved $0.18 at price 0.61"
+   }
+  },
+  {
+   "window": "2026-11-29T14:05:00Z",
+   "entry_price": 0.81,
+   "result": "WIN",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "bet $0.35 base \u2014 P(loss) 17% above the 10% double-up trigger",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.49 at price 0.81"
+   }
+  },
+  {
+   "window": "2026-11-29T14:10:00Z",
+   "entry_price": 0.9,
+   "result": "WIN",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "bet $15.63 \u2014 P(loss) 7% under the 10% trigger: whole bank in",
+    "TARGET-1": "aimed +$0.12 \u2014 stake solved $1.04 at price 0.90"
+   }
+  },
+  {
+   "window": "2026-11-29T14:15:00Z",
+   "entry_price": 0.75,
+   "result": "LOSS",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "bet $0.35 base \u2014 P(loss) 28% above the 10% double-up trigger",
+    "TARGET-1": "aimed +$0.12 \u2014 stake solved $0.35 at price 0.75"
+   }
+  },
+  {
+   "window": "2026-11-29T14:20:00Z",
+   "entry_price": 0.88,
+   "result": "LOSS",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "bet $17.02 \u2014 P(loss) 7% under the 10% trigger: whole bank in",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.83 at price 0.88"
+   }
+  },
+  {
+   "window": "2026-11-29T14:55:00Z",
+   "entry_price": 0.82,
+   "result": "WIN",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "busted at 2026-11-29T14:20:00Z \u2014 bank frozen",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.48 at price 0.82"
+   }
+  },
+  {
+   "window": "2026-11-29T15:00:00Z",
+   "entry_price": 0.87,
+   "result": "WIN",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "busted at 2026-11-29T14:20:00Z \u2014 bank frozen",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.71 at price 0.87"
+   }
+  },
+  {
+   "window": "2026-11-29T15:05:00Z",
+   "entry_price": 0.82,
+   "result": "WIN",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "busted at 2026-11-29T14:20:00Z \u2014 bank frozen",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.49 at price 0.82"
+   }
+  },
+  {
+   "window": "2026-11-29T15:10:00Z",
+   "entry_price": 0.73,
+   "result": "WIN",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "busted at 2026-11-29T14:20:00Z \u2014 bank frozen",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.29 at price 0.73"
+   }
+  },
+  {
+   "window": "2026-11-29T15:15:00Z",
+   "entry_price": 0.67,
+   "result": "WIN",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "busted at 2026-11-29T14:20:00Z \u2014 bank frozen",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.22 at price 0.67"
+   }
+  },
+  {
+   "window": "2026-11-29T15:20:00Z",
+   "entry_price": 0.75,
+   "result": "LOSS",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "busted at 2026-11-29T14:20:00Z \u2014 bank frozen",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.33 at price 0.75"
+   }
+  },
+  {
+   "window": "2026-11-29T15:25:00Z",
+   "entry_price": 0.73,
+   "result": "LOSS",
+   "reasons": {
+    "FLAT35": "bet $0.35 \u2014 flat stake every round",
+    "ALLIN": "busted at 2026-11-29T14:20:00Z \u2014 bank frozen",
+    "TARGET-1": "aimed +$0.11 \u2014 stake solved $0.29 at price 0.73"
+   }
+  }
+ ],
+ "flow_note": "Money flow per model (overlay on its profit stream, mirroring micro_lane.py): win profit splits reserve/main/rollover under two profiles \u2014 pdf = 50/25/25, roll = 50/0/50 plus the bank-a-chunk rule (while reserve+rollover >= $0.70, a $0.35 chunk moves to main, rollover-first, counted in banked_events). Losses draw reserve-first, then rollover. flow.pdf / flow.roll on each model give current reserve + rollover and the total banked to main.",
  "league": {
   "champion": {
    "name": "TARGET-1",
@@ -160,6 +367,20 @@
    "busted": false,
    "bust_window": null,
    "second_half_bank": 9.729,
+   "flow": {
+    "pdf": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 2.0388,
+     "banked_events": 0
+    },
+    "roll": {
+     "reserve": 0.0,
+     "rollover": 0.0,
+     "main_banked": 2.8,
+     "banked_events": 8
+    }
+   },
    "crowned_at_round": 100
   },
   "table": [
@@ -179,7 +400,21 @@
     "max_drawdown": 1.5631,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": 9.729
+    "second_half_bank": 9.729,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 2.0388,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 2.8,
+      "banked_events": 8
+     }
+    }
    },
    {
     "name": "ZERO-02",
@@ -197,7 +432,21 @@
     "max_drawdown": 0.0,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 0.0,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 0.0,
+      "banked_events": 0
+     }
+    }
    },
    {
     "name": "ZERO-05",
@@ -215,7 +464,21 @@
     "max_drawdown": 0.0,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 0.0,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 0.0,
+      "banked_events": 0
+     }
+    }
    },
    {
     "name": "TARGET-25",
@@ -233,7 +496,21 @@
     "max_drawdown": 4.1383,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 4.7878,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 11.55,
+      "banked_events": 33
+     }
+    }
    },
    {
     "name": "KELLY-Q",
@@ -251,7 +528,21 @@
     "max_drawdown": 1.7586,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0654,
+      "rollover": 0.0327,
+      "main_banked": 0.1673,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0654,
+      "rollover": 0.0654,
+      "main_banked": 0.0,
+      "banked_events": 0
+     }
+    }
    },
    {
     "name": "STREAK-4X",
@@ -270,7 +561,21 @@
     "max_drawdown": 2.0444,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 2.1068,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 2.8,
+      "banked_events": 8
+     }
+    }
    },
    {
     "name": "ALLIN-05",
@@ -288,7 +593,21 @@
     "max_drawdown": 1.9482,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 1.5704,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 0.7,
+      "banked_events": 2
+     }
+    }
    },
    {
     "name": "FLAT35",
@@ -304,7 +623,21 @@
     "max_drawdown": 1.9482,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 1.5704,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 0.7,
+      "banked_events": 2
+     }
+    }
    },
    {
     "name": "PRICE-FADE",
@@ -320,7 +653,21 @@
     "max_drawdown": 2.0276,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 1.3922,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 0.7,
+      "banked_events": 2
+     }
+    }
    },
    {
     "name": "STREAK-15",
@@ -339,7 +686,21 @@
     "max_drawdown": 2.0439,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 1.8089,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 1.4,
+      "banked_events": 4
+     }
+    }
    },
    {
     "name": "BAND-ONLY",
@@ -357,7 +718,21 @@
     "max_drawdown": 2.2806,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.044,
+      "rollover": 0.0221,
+      "main_banked": 0.1169,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.044,
+      "rollover": 0.044,
+      "main_banked": 0.0,
+      "banked_events": 0
+     }
+    }
    },
    {
     "name": "STREAK",
@@ -376,7 +751,21 @@
     "max_drawdown": 2.3769,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 1.988,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 2.1,
+      "banked_events": 6
+     }
+    }
    },
    {
     "name": "EDGE",
@@ -394,7 +783,21 @@
     "max_drawdown": 3.3392,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.106,
+      "rollover": 0.053,
+      "main_banked": 0.292,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.106,
+      "rollover": 0.106,
+      "main_banked": 0.35,
+      "banked_events": 1
+     }
+    }
    },
    {
     "name": "PCT-25",
@@ -412,7 +815,21 @@
     "max_drawdown": 4.9395,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.2404,
+      "rollover": 0.1202,
+      "main_banked": 0.9101,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.2404,
+      "rollover": 0.2404,
+      "main_banked": 1.75,
+      "banked_events": 5
+     }
+    }
    },
    {
     "name": "KELLY-F",
@@ -430,7 +847,21 @@
     "max_drawdown": 6.0621,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.1264,
+      "rollover": 0.0632,
+      "main_banked": 0.4226,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.1264,
+      "rollover": 0.1264,
+      "main_banked": 0.7,
+      "banked_events": 2
+     }
+    }
    },
    {
     "name": "TARGET-5",
@@ -448,7 +879,21 @@
     "max_drawdown": 7.5447,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 5.0556,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 12.95,
+      "banked_events": 37
+     }
+    }
    },
    {
     "name": "PCT-50",
@@ -466,7 +911,21 @@
     "max_drawdown": 8.1845,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.1764,
+      "rollover": 0.0882,
+      "main_banked": 1.1145,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.1764,
+      "rollover": 0.1764,
+      "main_banked": 2.8,
+      "banked_events": 8
+     }
+    }
    },
    {
     "name": "PCT-100",
@@ -484,7 +943,21 @@
     "max_drawdown": 9.9427,
     "busted": false,
     "bust_window": null,
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0111,
+      "rollover": 0.0055,
+      "main_banked": 0.4259,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0111,
+      "rollover": 0.0111,
+      "main_banked": 1.05,
+      "banked_events": 3
+     }
+    }
    },
    {
     "name": "ALLIN-15",
@@ -502,7 +975,21 @@
     "max_drawdown": 15.2115,
     "busted": true,
     "bust_window": "2026-11-29T12:45:00Z",
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 2.6286,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 5.95,
+      "banked_events": 17
+     }
+    }
    },
    {
     "name": "ALLIN",
@@ -520,7 +1007,21 @@
     "max_drawdown": 17.3652,
     "busted": true,
     "bust_window": "2026-11-29T14:20:00Z",
-    "second_half_bank": null
+    "second_half_bank": null,
+    "flow": {
+     "pdf": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 3.5038,
+      "banked_events": 0
+     },
+     "roll": {
+      "reserve": 0.0,
+      "rollover": 0.0,
+      "main_banked": 9.1,
+      "banked_events": 26
+     }
+    }
    }
   ],
   "champions": [
