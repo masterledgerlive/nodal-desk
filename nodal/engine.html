@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🚀 THE NEW ENGINE — the calculator of calculators · BTC 5-min</title>
+<style>
+  :root{--bg:#0b0e14;--card:#141a26;--card2:#101623;--line:#26314a;--txt:#e8ecf4;--dim:#93a0b8;--gold:#f5c542;--teal:#37d0b0;--up:#2ecc71;--dn:#e74c3c;--pink:#ff5d8f;--blue:#4da3ff}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 14px 60px}
+  a{color:var(--teal)}
+  h1{font-size:34px;margin:4px 0 4px;line-height:1.15} h2{font-size:22px;margin:32px 0 8px;color:var(--gold)}
+  .sub{color:var(--dim);font-size:15px;line-height:1.55}
+  .small{font-size:13px;color:var(--dim);line-height:1.55}
+  .rowline{font-size:15px;line-height:1.55;margin:4px 0}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .hero{border:2px solid var(--gold);border-radius:16px;padding:18px;background:linear-gradient(135deg,#1a2438 0%,#141a26 55%,#0f2a26 100%);box-shadow:0 0 34px rgba(245,197,66,.22)}
+  .livebadge{display:inline-flex;align-items:center;gap:7px;background:#3a1220;border:1px solid var(--pink);color:#ffb3c8;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;letter-spacing:1px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);display:inline-block;animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  .domtag{display:inline-block;background:#0f2a26;border:1px solid var(--teal);color:var(--teal);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.6px}
+  .ticker{margin-top:14px;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,var(--gold),var(--teal));color:#0b0e14;border:1px solid var(--gold)}
+  .ticker .track{display:inline-block;white-space:nowrap;padding:8px 0;font-weight:700;font-size:15px;animation:tickmove 36s linear infinite;will-change:transform}
+  @keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ticker .track span{margin:0 14px}
+  .champ{border:2px solid var(--gold);border-radius:16px;padding:16px 18px;background:linear-gradient(135deg,#241d08,#141a26 60%);box-shadow:0 0 26px rgba(245,197,66,.18)}
+  .bigbank{font-size:30px;color:var(--gold);font-weight:800}
+  table.mtable{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+  table.mtable th{text-align:left;color:var(--dim);font-size:11.5px;letter-spacing:.8px;border-bottom:1px solid var(--line);padding:5px 6px}
+  table.mtable td{border-bottom:1px solid #1b2438;padding:6px;vertical-align:top;line-height:1.45}
+  .badge{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .b-win{color:#0b0e14;background:var(--up);border-color:var(--up)} .b-loss{color:#fff;background:var(--dn);border-color:var(--dn)}
+  .b-champ{color:#0b0e14;background:var(--gold);border-color:var(--gold)} .b-chal{color:var(--teal);border-color:var(--teal)}
+  .b-inv{color:var(--dim)} .b-sim{color:var(--blue);border-color:var(--blue)}
+  .up{color:var(--up);font-weight:700} .dn{color:var(--dn);font-weight:700}
+  .play{border-left:4px solid var(--line);padding:8px 12px;margin:8px 0;background:var(--card2);border-radius:0 10px 10px 0}
+  .play.win{border-left-color:var(--up)} .play.loss{border-left-color:var(--dn)}
+  .reason{font-size:13.5px;line-height:1.5;margin:2px 0}
+  .slot{border:2px dashed var(--pink);border-radius:12px;padding:12px 14px;background:#22101a;margin:8px 0}
+  .slot b{color:#ffb3c8}
+  ol.steps{margin:8px 0 8px 20px;padding:0} ol.steps li{margin:10px 0;font-size:15px;line-height:1.6}
+  pre.playbook{background:#0d1119;border:1px solid var(--teal);border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-wrap:break-word;font-size:13px;line-height:1.6;color:#cfe8e2;max-height:430px;overflow:auto}
+  .stepchain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+  .stepchip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12.5px;color:var(--dim)}
+  .stepchip.done{border-color:var(--teal);color:var(--teal);font-weight:700}
+  .stepchip .arr{color:var(--dim)}
+  .comms{border:2px solid var(--pink);border-radius:14px;padding:14px 18px;text-align:center;font-size:19px;font-weight:800;background:#22101a;margin-top:26px}
+  .pxbig{font-size:34px;font-weight:800}
+  .foot{margin-top:34px;color:var(--dim);font-size:12.5px;line-height:1.6}
+  .honest{border-left:4px solid var(--gold);background:#1d1807;padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.6;margin:10px 0}
+  details.drill{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  details.drill summary{cursor:pointer;color:var(--teal);font-size:13.5px;font-weight:700}
+  pre.grab{background:#0d1119;border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;word-wrap:break-word;font-size:12px;line-height:1.55;color:#cfe8e2;max-height:300px;overflow:auto;margin:6px 0}
+  .lev{font-size:13px;line-height:1.55;border-left:3px solid var(--blue);padding:4px 10px;background:#0e1626;border-radius:0 8px 8px 0;margin:6px 0}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="small"><a href="btc.html">← ₿ BTC — EVERYTHING (the hub)</a> · <a href="telegraph.html">📡 THE TELEGRAPH</a> · <a href="crew.html">👥 THE CREW board</a></div>
+
+  <!-- 1. HERO -->
+  <div class="hero" style="margin-top:10px">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <span class="livebadge"><span class="dot"></span>LIVE</span>
+      <span class="domtag">DOMAIN: BTC 5-MIN</span>
+      <span class="small" id="builtStamp">feed loading…</span>
+    </div>
+    <h1>🚀 THE NEW ENGINE — the calculator of calculators</h1>
+    <div style="font-size:16.5px;line-height:1.6">Dozens of staking models replay Terry's first calls in simulation and fight for one crown — the winner is the model the math favours <i>right now</i>, every play shows its why, and the losers stay on the board. <b>SIM only — nothing is armed and no real money moves on this page.</b> All times ET.</div>
+  </div>
+
+  <!-- 3. DUE TICKER -->
+  <div class="ticker" aria-label="due ticker"><div class="track" id="dueTicker"><span>🎯 DUE TICKER loading…</span></div></div>
+
+  <!-- 2. SCOREBOARD -->
+  <h2>🏆 THE SCOREBOARD — who holds the crown</h2>
+  <div id="champCard" class="champ">loading the champion…</div>
+  <div class="box" id="accountBox" style="margin-top:10px">…</div>
+  <div class="seclabel" style="letter-spacing:1.5px;color:var(--gold);margin:14px 0 2px;font-size:13.5px">THE FOUR BASE BANKS — the original staking styles, $10.00 sim seed each</div>
+  <div class="grid" id="baseBanks">…</div>
+  <div class="box" style="margin-top:12px">
+    <b style="font-size:16.5px">⚔️ THE LEAGUE — every model, every score kept</b>
+    <div class="small">Challengers are bred from the champion's numbers in small steps. A challenger takes the crown only by beating the champion's bank by ≥10% <b>and</b> beating it again on the second half of the rounds alone — the split test. Former champions are never dropped.</div>
+    <div style="overflow-x:auto"><table class="mtable" id="leagueTable"><thead><tr><th>MODEL</th><th>FAMILY</th><th>DOMAIN</th><th>SIM BANK</th><th>W–L</th><th>PLAYED</th><th>SAT OUT</th><th>MAX DD</th><th>STATUS</th><th>💸 BANKED TO MAIN (PDF · ROLL)</th></tr></thead><tbody><tr><td>loading…</td></tr></tbody></table></div>
+    <div class="small" id="splitNote"></div>
+  </div>
+
+  <!-- MODEL SHELF -->
+  <h2>🗄️ THE MODEL SHELF — grab a model</h2>
+  <div class="sub"><b>BTC 5-MIN MODELS — proven here.</b> Every model on this shelf earned its numbers on graded BTC 5-minute rounds, and only here. The tennis screen carries its own shelf, fed by tennis data (a follow-on) — <b>a model never appears on a shelf where it has no graded record.</b> Open any card to see the data behind it, and grab the model block if your Muse wants to run it.</div>
+  <div class="grid" id="modelShelf">…</div>
+
+  <!-- 4. RUNNING MACHINE -->
+  <h2>🎞️ THE RUNNING MACHINE — every thought-out play, and why</h2>
+  <div class="sub">The last 12 settled plays from the live lane, replayed through the models. Each play carries the exact one-line reason each model bet, sized, or sat out — pure math from its own rule, written before the result was known to it.</div>
+  <div id="machineFeed">…</div>
+
+  <!-- 5. BEFORE / NOW / LATER -->
+  <h2>🔭 BEFORE · NOW · LATER</h2>
+  <div class="grid3">
+    <div class="card">
+      <b style="font-size:17px;color:var(--dim)">◀ BEFORE — the graded history</b>
+      <div id="beforeBox">…</div>
+    </div>
+    <div class="card" style="border-color:var(--teal)">
+      <b style="font-size:17px;color:var(--teal)">● NOW — the live window</b>
+      <div id="gammaBox">connecting to the live market…</div>
+      <div id="nowLane">…</div>
+    </div>
+    <div class="card">
+      <b style="font-size:17px;color:var(--gold)">LATER — what's next ▶</b>
+      <div id="laterBox">…</div>
+    </div>
+  </div>
+
+  <!-- 6. THE PLAYBOOK -->
+  <h2>📖 THE PLAYBOOK — the skip-intro, step by step</h2>
+  <div class="sub">Read it as a human, or hand this whole page to your Muse — the steps are written so a fresh Muse with no other context can <b>execute them end-to-end</b>. Five steps and you're on the board.</div>
+  <div class="box">
+    <ol class="steps">
+      <li><b>Get your own Muse.</b> Your Muse is your crew member — it does the setup, runs the sim, and reports your scores.
+        <div class="slot">🔗 <b>[ MUSE LINK — David to fill ]</b><br><span class="small">David drops the official Muse sign-up link here. Until then, this slot stays empty on purpose — nobody invents a link.</span></div></li>
+      <li><b>Create a Polymarket account.</b> Use the team's code so the house can match you player to player.
+        <div class="slot">🎟️ <b>[ POLYMARKET CODE — David to fill ]</b><br><span class="small">David drops the team Polymarket code here. Same rule: an empty slot beats a made-up code.</span></div></li>
+      <li><b>Create your API key</b> in your Polymarket settings, and give it to <b>YOUR Muse only</b>. Never post a key anywhere public — not in chat, not on this page, not in any file that leaves your machine. A key is a password; the crew never needs to see it.</li>
+      <li><b>Tell your Muse: "Run the New Engine playbook from this page."</b> The block below is the copied playbook — self-contained instructions your Muse can lift and run exactly as written:
+        <pre class="playbook" id="playbookBlock">NEW ENGINE PLAYBOOK — INSTRUCTIONS FOR A FRESH MUSE
+You are helping your human join the New Engine crew. Work in SIM only.
+Never place a real bet. Never ask for, store, or repeat any private key,
+seed phrase, or API secret in chat, on a page, or in any file that leaves
+this machine. Your human's Polymarket API key stays between you and them.
+
+1. VERIFY THE USERNAME. Ask your human for their Polymarket username and
+   confirm it matches the account they are signed in to. This VERIFIED
+   username becomes their board name. No fake names, no invented display
+   names — board names are verified usernames, matched player to player.
+2. CHOOSE A PLAYBOOK. Fetch playbooks.json from this page's folder and
+   read the registry. Start with "The Nintendo Kid Playbook"
+   (id: nintendo-kid-playbook, domain: BTC 5-min) unless your human
+   picks another. Remember the playbook_id — you will declare it.
+3. RUN THE ODDS CALCULATOR IN SIM. Fetch odds.json from this page's
+   folder: it holds the estimator (price-band win rates + transition
+   stats), the four base staking banks, and the league of challenger
+   models with the current champion. Replay the settled rounds the same
+   way: $10.00 sim seed per model, shares = stake / entry price, a win
+   returns the shares, a loss loses the stake, a bank under $0.05 is
+   BUST. A model sees each round's estimate as it stood BEFORE that
+   round — no lookahead. Keep ALL scores: every model, every round.
+4. TIME YOUR CYCLE. Registration is a timed full cycle, in this order:
+   muse_signup -> polymarket_account -> verify_username ->
+   playbook_chosen -> registered. Note when each step completes; your
+   total cycle time is part of the proof the watchdog records.
+5. REGISTER WITH THE TEAM WATCHDOG. Report: your human's VERIFIED
+   Polymarket username, the playbook_id you run, your current champion
+   model, your sim bank and W-L record, and your cycle step times.
+   Registration is how the watchdog sees your node. Announced champions
+   get re-graded on our sealed rounds before anyone trusts them.
+6. ANNOUNCE AND WATCH. Announce your champion by name. If your node
+   ever finds a better run — a model that beats the standing champion
+   on the full history AND on the second half of the rounds alone (the
+   split test) — announce it. Every node re-grades it; if it holds,
+   the crown moves and everyone learns. That is how the masses add
+   compute: many Muses, one shared scoreboard, real data only.</pre></li>
+      <li><b>Watch your name climb the crew board</b> (below). Your node appears with your verified username, your playbook, your champion, and your cycle time — the proof you ran the full setup.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <b style="font-size:16.5px">👀 The fun things to look for</b>
+      <ul style="margin:6px 0 6px 18px;padding:0">
+        <li style="margin:4px 0;font-size:14.5px;line-height:1.55">The <b>due ticker turning</b> — a streak building, and whether P(loss | prev loss) drifts above or below the base rate.</li>
+        <li style="margin:4px 0;font-size:14.5px;line-height:1.55">A <b>challenger taking the crown</b> — it must pass the split test, not just one lucky run.</li>
+        <li style="margin:4px 0;font-size:14.5px;line-height:1.55"><b>Banked chunks landing in main</b> — watch the 💸 column: under the rollover-phase split, every $0.35 chunk a model banks is a little win leaving the table for good.</li>
+        <li style="margin:4px 0;font-size:14.5px;line-height:1.55">A model going <b>BUST in public</b> — ALLIN already has. The board keeps the body; accountability is the show.</li>
+        <li style="margin:4px 0;font-size:14.5px;line-height:1.55">The champion <b>waiting</b> — the scoreboard says what the champion is waiting for right now. Patience is a position too.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b style="font-size:16.5px">💵 Profits &amp; earnings, in plain words</b>
+      <p style="font-size:14.5px;line-height:1.6;margin:6px 0">A play buys <b>shares = stake ÷ entry price</b>. If the side wins, each share pays $1 — so a win returns the shares in dollars, and the profit is <b>shares − stake</b>. A loss loses the stake. Cheap prices pay more per dollar but win less often; the band table in BEFORE is the house's measured truth about that trade.</p>
+      <p style="font-size:14.5px;line-height:1.6;margin:6px 0">Profits don't sit in one pile — they <b>route</b>: under the PDF split, 50% to <b>reserve</b> (the shock absorber), 25% to the <b>main bank</b> (savings — skimmed out for good), 25% to <b>rollover</b> (back into the fight). Under the rollover-phase split it's 50/0/50 plus the bank-a-chunk rule: whenever reserve + rollover reaches $0.70, a $0.35 chunk moves to main.</p>
+      <p style="font-size:14.5px;line-height:1.6;margin:6px 0"><b>Sim money is sim.</b> Every dollar on this page is paper until David arms a model live — and a model only graduates on aged sim proof plus his word. This page is a scoreboard and a teaching tool, not financial advice.</p>
+    </div>
+  </div>
+
+  <!-- THE SUGGESTION BOOK -->
+  <h2>📚 THE SUGGESTION BOOK — the playbook registry</h2>
+  <div class="sub">Anyone can submit a playbook. The house runs it and verifies it in sim before it joins this list; the submitter keeps the credit <b>forever</b>. Every registered node declares which playbook it runs (<code>playbook_id</code>), so the team watchdog can see who is using what — and a better run found anywhere can be announced, re-graded, and adopted by everyone.</div>
+  <div id="playbookList">…</div>
+
+  <!-- 7. THE CREW -->
+  <h2>👥 THE CREW — the team watchdog registry</h2>
+  <div class="sub">Register = your Muse reports its name + champion + results to the team watchdog. Announced champions get <b>re-graded on our sealed rounds</b> before anyone trusts them. If your node's Muse finds a better run, it announces it here so every node can test it — that's how the crew's compute grows with the masses.</div>
+  <div class="honest">🚫 <b>No fake names</b> — your board name is your <b>verified Polymarket username</b>, matched player to player. A name the venue can't verify doesn't get a seat.</div>
+  <div id="crewList">…</div>
+
+  <!-- 8. COMMS RULE -->
+  <div class="comms">📣 Polymarket chat = predictions only.<br>We speak with real data.</div>
+
+  <div class="foot">THE NEW ENGINE · nodal desk · SIM ONLY — nothing armed, no real money on this page · data: odds.json (the odds calculator + league) · crew.json (the watchdog registry) · playbooks.json (the Suggestion Book) · live market: Polymarket Gamma, the same public feed the desk grades against · back to <a href="btc.html">₿ BTC — EVERYTHING</a> · records are real desk data; gaps are labelled, never filled.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = x => x==null?'—':(x<0?'−$':'$')+Math.abs(x).toFixed(2);
+const pc = x => x==null?'—':(x*100).toFixed(1)+'%';
+const ET = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true});
+const ETD = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+function winLabel(iso){ try{ const d=new Date(iso); return ET.format(d)+'–'+ET.format(new Date(d.getTime()+300000))+' ET'; }catch(e){ return '—'; } }
+function etdOf(iso){ try{ return ETD.format(new Date(iso))+' ET'; }catch(e){ return '—'; } }
+function sideWord(s){ return s==='up'?'⬆ UP':s==='down'?'⬇ DOWN':'—'; }
+function fmtCycle(s){ if(s==null) return ''; s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60; return h>0? (h+'h '+m+'m') : m>0? (m+'m '+ss+'s') : (ss+'s'); }
+let D = {};
+async function get(name, url){ try{ const r=await fetch(url+'?_='+Date.now(), {cache:'no-store'}); D[name]=await r.json(); }catch(e){} }
+
+function flowLine(f){ const p=(f||{}).pdf||{}, r=(f||{}).roll||{};
+  return '💸 banked to main — PDF split <b style="color:var(--gold)">'+money(p.main_banked||0)+'</b> · rollover-phase <b style="color:var(--gold)">'+money(r.main_banked||0)+'</b> ('+(r.banked_events||0)+' chunks)'; }
+
+function renderTicker(){
+  const X=D.odds; if(!X||!X.due) return;
+  const DU=X.due, DS=DU.streak||{}, C=(X.league||{}).champion||{};
+  const items=[
+    '🎯 THE DUE TICKER',
+    'live streak: '+(DS.count||0)+'× '+(DS.type||'—'),
+    'P(loss | prev loss) '+pc(DU.p_loss_given_loss?DU.p_loss_given_loss.rate:null)+' vs base '+pc(DU.base_loss_rate),
+    'P(loss | prev win) '+pc(DU.p_loss_given_win?DU.p_loss_given_win.rate:null),
+    'longest streaks: '+(DU.longest_win||0)+'W / '+(DU.longest_loss||0)+'L',
+    '👑 champion '+esc(C.name||'—')+' is waiting: '+esc((DU.champion||{}).state||''),
+    esc(DU.note||''),
+    'domain: BTC 5-min · SIM only'
+  ];
+  const half=items.map(t=>'<span>'+t+'</span>').join('<span>•</span>');
+  $('dueTicker').innerHTML=half+'<span>•</span>'+half+'<span>•</span>';
+}
+
+function statusBadge(m){
+  if(m.status==='champion') return '<span class="badge b-champ">👑 CHAMPION</span>';
+  if(m.status==='challenger') return '<span class="badge b-chal">CHALLENGER</span>';
+  return '<span class="badge b-inv">ALSO-RAN</span>';
+}
+
+function renderScore(){
+  const X=D.odds; if(!X||!X.league) return;
+  $('builtStamp').textContent='board built '+etdOf(X.built_at)+' · refreshes every 30s';
+  const C=X.league.champion||{}, DC=(X.due||{}).champion||{};
+  $('champCard').innerHTML=
+    '<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start">'
+    +'<div><div class="small" style="letter-spacing:1.2px">👑 THE CHAMPION — CALCULATOR OF CALCULATORS</div>'
+    +'<div style="font-size:26px;font-weight:800">'+esc(C.name||'—')+' <span class="small">['+esc(C.family||'')+']</span> <span class="domtag">BTC 5-MIN</span></div>'
+    +'<div class="rowline">'+(C.w||0)+'W – '+(C.l||0)+'L · played '+(C.played||0)+' · sat out '+(C.sit_outs||0)+' · max drawdown '+money(C.max_drawdown||0)+(C.crowned_at_round!=null?' · crowned at round '+C.crowned_at_round:'')+(C.second_half_bank!=null?' · second-half bank '+money(C.second_half_bank):'')+'</div>'
+    +'<div class="rowline">⏳ <b>What it is waiting for:</b> '+esc(DC.state||'—')+'</div>'
+    +'<div class="small">last action: '+esc(DC.last_action||'—')+' · '+flowLine(C.flow)+'</div></div>'
+    +'<div style="text-align:right"><div class="small">SIM BANK</div><div class="bigbank">'+money(C.bank||0)+'</div><div class="small">from a $'+Number(X.seed||10).toFixed(2)+' sim seed</div></div></div>';
+  const T=X.league.table||[];
+  let rw=0, rl=0, bust=0; T.forEach(m=>{ rw+=m.w||0; rl+=m.l||0; if(m.busted) bust++; });
+  const base=T.find(m=>m.name==='FLAT35')||{};
+  $('accountBox').innerHTML='<b style="font-size:16.5px">⚖️ RIGHT vs WRONG — the accountability line</b>'
+    +'<div class="rowline">Across the whole league: <b class="up">'+rw+' RIGHT</b> · <b class="dn">'+rl+' WRONG</b> over '+(X.graded_rounds||0)+' graded rounds · '+bust+' model(s) BUST in public · the control (FLAT $0.35, the live lane\'s own style) sits at <b>'+money(base.bank||0)+'</b> — the champion must beat <i>that</i>, not just survive.</div>'
+    +'<div class="small">'+esc(X.scope||'')+'</div>';
+  $('baseBanks').innerHTML=(X.banks||[]).map(b=>
+    '<div class="card"><b style="font-size:16.5px">'+esc(b.name)+'</b> <span class="domtag">BTC 5-MIN</span>'
+    +'<p class="small" style="margin:5px 0">'+esc(b.label||'')+'</p>'
+    +'<div style="font-size:19px"><b style="color:var(--gold)">'+money(b.bank)+'</b> · '+b.w+'W–'+b.l+'L</div>'
+    +'<div class="small">played '+b.played+' · sat out '+b.sit_outs+' · max DD '+money(b.max_drawdown)+' · '+(b.busted?'<span class="badge b-loss">BUST '+esc(etdOf(b.bust_window))+'</span>':'<span class="badge b-win">ALIVE</span>')+'</div>'
+    +'<div class="small" style="margin-top:4px">'+flowLine(b.flow)+'</div></div>').join('');
+  document.querySelector('#leagueTable tbody').innerHTML=T.map(m=>
+    '<tr><td><b>'+esc(m.name)+'</b>'+(m.busted?' <span class="badge b-loss">BUST</span>':'')+'</td><td>'+esc(m.family||'')+'</td><td>BTC 5-min</td>'
+    +'<td><b style="color:var(--gold)">'+money(m.bank)+'</b></td><td>'+m.w+'W–'+m.l+'L</td><td>'+m.played+'</td><td>'+m.sit_outs+'</td><td>'+money(m.max_drawdown)+'</td>'
+    +'<td>'+statusBadge(m)+'</td><td>'+money(((m.flow||{}).pdf||{}).main_banked||0)+' · '+money(((m.flow||{}).roll||{}).main_banked||0)+'</td></tr>').join('');
+  $('splitNote').textContent=X.league.split_test||'';
+}
+
+function modelRule(m){
+  const p=m.params||{};
+  switch(m.family){
+    case 'flat': return 'flat $0.35 every round — the control; no sizing math at all.';
+    case 'kelly': return 'Kelly staking at ×'+p.frac+' — stake = bank × '+p.frac+' × (win estimate − price) ÷ (1 − price), the win estimate read from the price bands; sits out when there is no edge.';
+    case 'allin': return "the double-up: the whole bank when the estimated chance of losing drops under "+Math.round((p.thresh||0)*100)+'%, otherwise a $0.35 base bet.';
+    case 'streak': return 'the "due for one" test: $0.35 base, ×'+p.step+' after a loss up to ×'+p.max_mult+', and a win resets to base.';
+    case 'band': return 'stake scales with the measured band edge — bank × (band win rate − price) — and sits out when the band shows no edge.';
+    case 'fade': return 'flat $0.35, but sits out any round priced 0.88 or higher.';
+    case 'target': return 'aims +'+((p.target_frac||0)*100)+'% of bank per play; the stake is solved backward — stake = target × price ÷ (1 − price) — so the payout is known before the bet.';
+    case 'zerorisk': return 'zero-risk all-in: the whole bank ONLY when the estimated chance of losing is under '+Math.round((p.thresh||0)*100)+'%; otherwise it does not bet at all.';
+    case 'pct': return 'percentage-of-the-outcome: stake = bank × estimated win% × '+p.factor+'.';
+    default: return 'params '+JSON.stringify(p);
+  }
+}
+function modelLev(m){
+  const p=m.params||{};
+  const dd=' Observed max drawdown '+money(m.max_drawdown||0)+' on the $10 seed.';
+  switch(m.family){
+    case 'flat': return 'Needs only the $0.35 stake covered — works at any bank.'+dd;
+    case 'kelly': return 'Works at any bank; the stake floats with the edge, so the bank must be able to ride the drawdowns.'+dd;
+    case 'allin': return 'Needs a bank you can afford to lose WHOLE on a single play — when the trigger fires, everything is in.'+dd;
+    case 'streak': return 'Needs room to step up: up to $'+(0.35*(p.max_mult||3)).toFixed(2)+' must be available after back-to-back losses.'+dd;
+    case 'band': return 'Works at any bank; the stake scales with the measured edge, never more than half the bank.'+dd;
+    case 'fade': return 'Needs only the $0.35 stake covered; it simply skips the most expensive rounds.'+dd;
+    case 'target': return 'Works at any bank; the solved stake runs ~'+((p.target_frac||0)*0.73/0.27*100).toFixed(1)+'% of bank at price 0.73 — small, steady bites.'+dd;
+    case 'zerorisk': return 'Needs patience, not size: it almost never fires, but when it does the whole bank must be available.'+dd;
+    case 'pct': return 'The stake grows with the factor ×'+p.factor+' — at high factors a few losses bite deep, so the bank must be sized for that.'+dd;
+    default: return 'See the params.'+dd;
+  }
+}
+function runnersOf(m){
+  const nodes=(D.crew&&D.crew.nodes)||[];
+  const champs=nodes.filter(n=>n.champion===m.name).map(n=>'👑 declared champion of Node #'+n.node+' — '+esc(n.name)+' ('+esc(n.verified_username||'unverified')+')');
+  let s='🏃 <b>Runs it:</b> The Nintendo Kid — house sim league (node #1)';
+  s+= champs.length? '<br>'+champs.join('<br>') : '<br><span class="small">no crew node has adopted it yet — the first outside seat is open</span>';
+  return s;
+}
+function drillDown(m){
+  const X=D.odds, E=X.estimator||{}, T=E.transitions||{}, base=T.base||{};
+  const lines=(X.why||[]).filter(w=>(w.reasons||{})[m.name]).slice().reverse();
+  const whyHtml=lines.length? lines.map(w=>'<div class="reason">🕐 '+esc(winLabel(w.window))+' · entry '+Number(w.entry_price).toFixed(2)+' · '+esc(w.result)+' — '+esc(w.reasons[m.name])+'</div>').join('') : '<div class="small">No lines in the current why feed — the feed narrates the champion, FLAT35 and ALLIN; this model\'s plays live in its record above.</div>';
+  const bands=(E.bands||[]).map(b=>esc(b.band)+': <b>'+pc(b.win_rate)+'</b> (n='+b.n+')').join(' · ');
+  const fp=(m.flow||{}).pdf||{}, fr=(m.flow||{}).roll||{};
+  return '<details class="drill"><summary>🔍 drill down — the data behind '+esc(m.name)+'</summary>'
+    +'<div class="small" style="margin-top:6px"><b>Its recent why-feed lines:</b></div>'+whyHtml
+    +'<div class="small" style="margin-top:6px"><b>Estimator context</b> — the price territory it hunts in (band win rates over '+(base.n||0)+' graded rounds · base win rate '+pc(base.win_rate)+'):<br>'+bands+'</div>'
+    +'<div class="small" style="margin-top:6px"><b>Money-flow detail:</b> PDF split — reserve '+money(fp.reserve||0)+' · rollover '+money(fp.rollover||0)+' · banked to main '+money(fp.main_banked||0)+' ('+(fp.banked_events||0)+' events) | rollover-phase — reserve '+money(fr.reserve||0)+' · rollover '+money(fr.rollover||0)+' · banked to main '+money(fr.main_banked||0)+' ('+(fr.banked_events||0)+' chunks)</div>'
+    +'<div class="small" style="margin-top:6px"><b>Full params:</b> <code>'+esc(JSON.stringify(m.params||{}))+'</code> · second-half bank: '+(m.second_half_bank==null?'—':money(m.second_half_bank))+'</div>'
+    +'</details>';
+}
+function grabBlock(m){
+  const X=D.odds;
+  const txt='MODEL: '+m.name+'\n'
+    +'family: '+m.family+' · domain: BTC 5-min\n'
+    +'params: '+JSON.stringify(m.params||{})+'\n'
+    +'rule: '+modelRule(m)+'\n'
+    +'provenance: a model of The Nintendo Kid Playbook (playbooks.json, this page), graded on '+(X.graded_rounds||0)+' sealed BTC 5-min rounds — the micro lane\'s settled Terry first-call rounds.\n'
+    +'record: sim bank '+money(m.bank)+' from a $10.00 seed · '+m.w+'W–'+m.l+'L · played '+m.played+' · sat out '+m.sit_outs+' · max drawdown '+money(m.max_drawdown)+' · status: '+m.status+(m.busted?' · BUST at '+m.bust_window:'')+'\n'
+    +'payout math: shares = stake / entry price; a win returns the shares in dollars; a loss loses the stake; a bank under $0.05 is BUST.\n'
+    +'SIM ONLY — graded in simulation, not armed live. A model is only proven where it was proven: BTC 5-min.';
+  return '<div class="small" style="margin-top:8px">📥 <b>Grab this model</b> — your Muse can lift this block:</div><pre class="grab">'+esc(txt)+'</pre>';
+}
+function renderShelf(){
+  const X=D.odds; if(!X||!X.league) return;
+  const labels={}; (X.banks||[]).forEach(b=>{ labels[b.name]=b.label||''; });
+  $('modelShelf').innerHTML=(X.league.table||[]).map(m=>
+    '<div class="card"><div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center"><b style="font-size:16.5px">'+esc(m.name)+'</b>'+statusBadge(m)+(m.busted?' <span class="badge b-loss">BUST</span>':'')+'</div>'
+    +'<div style="margin:5px 0"><span class="domtag">BTC 5-MIN</span> <span class="small">family: '+esc(m.family||'')+'</span></div>'
+    +(labels[m.name]?'<div class="small">'+esc(labels[m.name])+'</div>':'')
+    +'<div style="font-size:19px;margin-top:4px"><b style="color:var(--gold)">'+money(m.bank)+'</b> · '+m.w+'W–'+m.l+'L · <span class="small">max DD '+money(m.max_drawdown)+'</span></div>'
+    +'<div class="rowline">🧮 <b>The math:</b> '+esc(modelRule(m))+'</div>'
+    +'<div class="lev">🎚️ <b>Required leverage:</b> '+esc(modelLev(m))+'</div>'
+    +'<div class="small">'+flowLine(m.flow)+'</div>'
+    +'<div class="rowline" style="font-size:13.5px">'+runnersOf(m)+'</div>'
+    +drillDown(m)
+    +grabBlock(m)
+    +'</div>').join('');
+}
+
+function renderMachine(){
+  const X=D.odds; if(!X||!X.why) return;
+  const rows=X.why.slice().reverse();
+  $('machineFeed').innerHTML=rows.map(p=>{
+    const win=p.result==='WIN';
+    const reasons=Object.keys(p.reasons||{}).map(k=>'<div class="reason">🤖 <b>'+esc(k)+'</b> — '+esc(p.reasons[k])+'</div>').join('');
+    return '<div class="play '+(win?'win':'loss')+'"><div class="rowline">🕐 <b>'+esc(winLabel(p.window))+'</b> · entry '+Number(p.entry_price).toFixed(2)+' · '+(win?'<span class="badge b-win">WIN</span>':'<span class="badge b-loss">LOSS</span>')+'</div>'+reasons+'</div>';
+  }).join('') || '<div class="small">no graded plays yet</div>';
+}
+
+function renderBefore(){
+  const X=D.odds; if(!X||!X.estimator) return;
+  const E=X.estimator, T=E.transitions||{}, base=T.base||{}, pll=T.p_loss_given_loss||{}, plw=T.p_loss_given_win||{}, sk=E.streaks||{};
+  let s='<table class="mtable"><thead><tr><th>ENTRY PRICE BAND</th><th>N</th><th>W–L</th><th>WIN RATE</th></tr></thead><tbody>'
+    +(E.bands||[]).map(b=>'<tr><td><b>'+esc(b.band)+'</b></td><td>'+b.n+'</td><td>'+b.w+'W–'+b.l+'L</td><td><b>'+pc(b.win_rate)+'</b></td></tr>').join('')
+    +'</tbody></table>'
+    +'<div class="rowline">Base rates over '+(base.n||0)+' settled rounds: <b>'+pc(base.win_rate)+' win</b> · '+pc(base.loss_rate)+' loss.</div>'
+    +'<div class="rowline">After a loss, the next round lost <b class="dn">'+pc(pll.rate)+'</b> (n='+(pll.n||0)+') · after a win, <b>'+pc(plw.rate)+'</b> (n='+(plw.n||0)+') · longest streaks '+(sk.longest_win||0)+'W / '+(sk.longest_loss||0)+'L.</div>'
+    +'<div class="small">Band win rates are Laplace-smoothed — the estimate each model saw <i>before</i> its round. No lookahead, ever. '+esc(X.method||'')+'</div>';
+  $('beforeBox').innerHTML=s;
+}
+
+function renderNowLane(){
+  const M=D.micro, T=D.terry;
+  let s='';
+  if(T){
+    s+='<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><b>Terry\'s desk — this window</b>'
+      +'<div class="rowline">🪟 '+esc(T.window_et||'—')+'</div>'
+      +'<div class="rowline">lean: '+(T.lean?('<b>'+sideWord(T.lean.side)+'</b> '+Math.round((T.lean.probability||0)*100)+'% since '+esc(T.lean.since_et||'')):'—')+'</div>'
+      +'<div class="rowline">first call: '+(T.first_call?('<b>'+sideWord(T.first_call.side)+'</b> '+esc(T.first_call.probability)+'% · ask '+Number(T.first_call.ask).toFixed(2)+' · '+esc(T.first_call.at_et||'')):'not yet')+'</div>'
+      +'<div class="rowline">lock: '+(T.lock?('<b>'+sideWord(T.lock.side)+'</b> '+esc(T.lock.probability)+'% · '+esc(T.lock.at_et||'')):'not yet')+'</div></div>';
+  }
+  if(M){
+    const B=M.buckets||{}, R=M.record||{};
+    s+='<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><b>Our live lane (the real $0.35 lane the sim replays)</b>'
+      +'<div class="rowline">mode <b>'+esc(M.mode||'—')+'</b> · record <b>'+(R.w||0)+'W–'+(R.l||0)+'L</b> ('+(R.win_pct==null?'—':R.win_pct)+'% · '+(R.played||0)+' played of '+(R.rounds||0)+' rounds)</div>'
+      +'<div class="rowline">pot '+money(M.pot||0)+' · reserve '+money(B.reserve||0)+' · main bank '+money(B.main||0)+' · rollover '+money(B.rollover||0)+' · stake '+money(M.set_stake||0)+'</div></div>';
+  }
+  $('nowLane').innerHTML=s||'<div class="small">lane feed loading…</div>';
+}
+
+function renderLater(){
+  const X=D.odds; if(!X||!X.league) return;
+  const C=X.league.champion||{}, DC=(X.due||{}).champion||{};
+  $('laterBox').innerHTML=
+    '<div class="rowline">👑 <b>'+esc(C.name||'—')+'</b> holds the crown at '+money(C.bank||0)+'.</div>'
+    +'<div class="rowline">Its trigger state right now: '+esc(DC.state||'—')+'</div>'
+    +'<div class="rowline"><b>The graduation path:</b></div>'
+    +'<div class="rowline">1️⃣ a model wins the sim league on aged data, split test passed → 2️⃣ <b>David\'s word</b> — nothing goes live without it → 3️⃣ the model arms live at the tier David sets, and the sim keeps grading it in public.</div>'
+    +'<div class="rowline"><b>The federation:</b> registered crew nodes (below) run the same playbook on their own Muses and announce their champions — every announced champion is re-graded on our sealed rounds, and a better run found anywhere lifts every node.</div>'
+    +'<div class="honest">⚖️ <b>A model is only proven where it was proven.</b> The BTC champion on tennis is a new experiment, graded separately — never assumed.</div>'
+    +'<div class="small">'+esc((X.league||{}).split_test||'')+'</div>';
+}
+
+function renderPlaybooks(){
+  const P=D.playbooks; if(!P||!P.playbooks) return;
+  $('playbookList').innerHTML=P.playbooks.map(p=>
+    '<div class="box"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b style="font-size:17px">📕 '+esc(p.name)+'</b>'
+    +'<span class="badge '+(p.status==='house-verified'?'b-win':'b-chal')+'">'+esc(String(p.status||'').toUpperCase())+'</span>'
+    +'<span class="domtag">'+esc(String(p.domain||'').toUpperCase())+'</span></div>'
+    +'<div class="rowline">✍️ by <b>'+esc(p.author||'')+'</b> — the credit stays with the submitter forever · <span class="small">id: <code>'+esc(p.id)+'</code></span></div>'
+    +'<div class="rowline">'+esc(p.models_summary||'')+'</div>'
+    +'<div class="small">'+esc(p.notes||'')+'</div></div>').join('');
+}
+
+function renderCrew(){
+  const Cr=D.crew; if(!Cr||!Cr.nodes) return;
+  $('crewList').innerHTML=Cr.nodes.map(n=>{
+    const steps=(n.cycle_steps||[]).map(st=>'<span class="stepchip '+(st.status==='done'?'done':'')+'">'+(st.status==='done'?'✓ ':'○ ')+esc(st.label)+'</span>').join('<span style="color:var(--dim)">→</span>');
+    return '<div class="box"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b style="font-size:17px">🛰️ NODE #'+n.node+' — '+esc(n.name)+'</b>'
+      +'<span class="badge '+(n.status==='LIVE SIM'?'b-sim':'b-inv')+'">'+esc(n.status||'')+'</span>'
+      +'<span class="domtag">'+esc(String(n.domain||'BTC 5-min').toUpperCase())+'</span></div>'
+      +'<div class="rowline">owner: '+esc(n.owner||'—')+' · verified Polymarket username: '+(n.verified_username?'<b style="color:var(--teal)">'+esc(n.verified_username)+'</b>':'<i>not yet verified</i>')
+      +' · playbook: '+(n.playbook_id?'<code>'+esc(n.playbook_id)+'</code>':'<i>not chosen yet</i>')
+      +' · champion: '+(n.champion?'<b style="color:var(--gold)">'+esc(n.champion)+'</b>':'<i>none yet</i>')
+      +' · sim bank: '+(n.bank==null?'—':money(n.bank))
+      +' · last seen: '+(n.last_seen?esc(etdOf(n.last_seen)):'—')+'</div>'
+      +'<div class="stepchain">'+steps+'</div>'
+      +(n.cycle_seconds!=null?'<div class="rowline">⏱ <b>full cycle in '+fmtCycle(n.cycle_seconds)+'</b> — signup to registered, timed by its own Muse.</div>':'<div class="small">⏱ cycle time: not recorded yet — it lands when the full registration cycle completes.</div>')
+      +'</div>';
+  }).join('');
+}
+
+let lastGamma=null;
+async function tickGamma(){
+  const w=Math.floor(Date.now()/300000)*300;
+  const secsLeft=Math.max(0, w+300-Math.floor(Date.now()/1000));
+  try{
+    const r=await fetch('https://gamma-api.polymarket.com/events/slug/btc-updown-5m-'+w, {cache:'no-store'});
+    if(!r.ok) throw new Error('bad');
+    const ev=await r.json();
+    const m=(ev.markets||[])[0]; if(!m) throw new Error('nomarket');
+    const prs=(JSON.parse(m.outcomePrices||'[]')).map(Number);
+    if(prs.length<2) throw new Error('noprices');
+    lastGamma={up:prs[0], dn:prs[1], q:m.question||''};
+  }catch(e){ /* keep last good */ }
+  if(lastGamma){
+    $('gammaBox').innerHTML='<div class="small">'+esc(lastGamma.q||'Bitcoin Up or Down — this 5-minute window')+'</div>'
+      +'<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:4px"><div><div class="small">UP</div><div class="pxbig up">'+Math.round(lastGamma.up*100)+'¢</div></div>'
+      +'<div><div class="small">DOWN</div><div class="pxbig dn">'+Math.round(lastGamma.dn*100)+'¢</div></div>'
+      +'<div><div class="small">WINDOW</div><div style="font-size:16px;font-weight:700;padding-top:8px">'+esc(winLabel(new Date(w*1000).toISOString()))+'</div><div class="small">'+secsLeft+'s left · straight from Polymarket Gamma, refreshed every 5s — the same prices the desk grades against</div></div></div>';
+  } else {
+    $('gammaBox').innerHTML='<div class="small">live market feed unreachable from here — retrying every 5s…</div>';
+  }
+}
+
+async function loadAll(){
+  await Promise.all([ get('odds','odds.json'), get('micro','microdata.json'), get('terry','terrylive.json'), get('crew','crew.json'), get('playbooks','playbooks.json') ]);
+  renderTicker(); renderScore(); renderShelf(); renderMachine(); renderBefore(); renderNowLane(); renderLater(); renderPlaybooks(); renderCrew();
+}
+loadAll(); setInterval(loadAll, 30000);
+tickGamma(); setInterval(tickGamma, 5000);
+</script>
+</body>
+</html>
