@@ -44,6 +44,15 @@
   .vchip{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13.5px;background:#0d1119}
   .count{font-size:34px;font-weight:800;color:var(--btc)}
   .rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .mtable{width:100%;border-collapse:collapse;font-size:13.5px}
+  .mtable th{text-align:left;color:var(--dim);font-size:12px;letter-spacing:1px;padding:4px 8px;border-bottom:1px solid var(--line)}
+  .mtable td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top;line-height:1.5}
+  @media (max-width:760px){
+    .mtable thead{display:none}
+    .mtable,.mtable tbody,.mtable tr,.mtable td{display:block;width:100%}
+    .mtable tr{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#0d1119}
+    .mtable td{border-top:none;padding:3px 10px}
+  }
   .play{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.55;background:#0d1119}
   .foot{margin-top:30px;color:var(--dim);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
 </style>
@@ -76,6 +85,9 @@
   <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
   <div class="box" id="terrySim" style="margin-bottom:10px">…</div>
   <div class="box" id="terryLoss" style="margin-bottom:10px">…</div>
+  <div class="box" id="microPanel" style="margin-bottom:10px">…</div>
+  <div class="box" id="microSpeed" style="margin-bottom:10px">…</div>
+  <div id="microRounds" style="margin-bottom:10px"></div>
   <div id="terryRows"></div>
 
   <h2>🎾 TENNIS — THE CURRENT MATCH PLAY</h2>
@@ -90,7 +102,7 @@
   <div class="small" style="margin-bottom:6px">THE CORRECT PLAYS — the scope of what landed, newest first:</div>
   <div class="rec" id="recList"></div>
 
-  <div class="foot">HOW TO READ THIS PAGE — a play only counts when it was sealed <i>before</i> its window settled; grading is against the venue settlement, and timestamps are law. The NEXT card is a <b>telegraph</b>: the desk's read, built from the live round's shape and the cheat sheet's graded past-data patterns — it is not a sealed call, and it says so. The house fires real money only on a <b>unanimous</b> vote (every seated engine the same side; one dissent or one PASS and the round is a no-fire), only while the session pot lasts. Feeds: btcportal.json · earlydata.json · callsdata.json · snapshot_findings.json · arenadata.json · gamesdata.json · tennisrealdata.json — the same live state the rest of the desk reads. A feed that goes quiet shows its age instead of inventing numbers.</div>
+  <div class="foot">HOW TO READ THIS PAGE — a play only counts when it was sealed <i>before</i> its window settled; grading is against the venue settlement, and timestamps are law. The NEXT card is a <b>telegraph</b>: the desk's read, built from the live round's shape and the cheat sheet's graded past-data patterns — it is not a sealed call, and it says so. The house fires real money only on a <b>unanimous</b> vote (every seated engine the same side; one dissent or one PASS and the round is a no-fire), only while the session pot lasts. Feeds: btcportal.json · earlydata.json · callsdata.json · snapshot_findings.json · arenadata.json · gamesdata.json · tennisrealdata.json · terrymatch.json · microdata.json — the same live state the rest of the desk reads. A feed that goes quiet shows its age instead of inventing numbers.</div>
 </div>
 <script>
 const ET = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true});
@@ -431,13 +443,83 @@ function renderTerry(){
       +'<div>'+chip+'</div><div class="small">'+esc(w.verdict_basis||'')+'</div></div>';
   }).join('');
 }
+// ================= MICRO TEST — $1.33 LIVE RECORD =================
+const m4 = x => (x==null?'—':((x<0?'−$':'$')+Math.abs(x).toFixed(4)));
+const cents = x => (x==null?'—':(x*100).toFixed(1)+'c');
+function msig(name, s, isTerry){
+  if(!s) return name+' —';
+  const at = isTerry ? (s.seconds_in==null?'—':s.seconds_in+'s in') : (s.at_elapsed_s==null?'—':s.at_elapsed_s+'s in');
+  return name+' <b class="'+(s.side==='up'?'up':'dn')+'">'+sideWord(s.side)+' '+(s.pct==null?'—':s.pct)+'%</b> · '+at;
+}
+function renderMicro(){
+  const M=D.micro; if(!M) return;
+  const B=M.buckets||{}, R=M.record||{};
+  const live = M.mode==='LIVE';
+  $('microPanel').innerHTML =
+    '<div class="rowline" style="font-size:16.5px">🧪 MICRO TEST — $1.33 LIVE RECORD · '+(live?'<b style="color:var(--up)">LIVE MONEY</b>':'<b style="color:var(--gold)">PREVIEW</b> <span class="small">(record-only until MICRO-ARMED — would-be entries at the live ask, splits simulated)</span>')+'</div>'
+    +'<div class="rowline">Pot <b style="color:var(--gold)">'+m4(M.pot)+'</b> of '+m4(M.pot_start)+' start · stake now <b>'+m4(M.stake_now)+'</b> (pot ÷ 10) · ride to settlement — no 95c exit, no flip</div>'
+    +'<div class="rowline">Buckets, kept separate: 🏦 Reserve <b>'+m4(B.reserve)+'</b> · 🔄 Rollover <b>'+m4(B.rollover)+'</b> · 🏛️ Main bank (skimmed out of the pot) <b>'+m4(B.main)+'</b></div>'
+    +'<div class="rowline">Record: <b>'+(R.w||0)+'W–'+(R.l||0)+'L</b>'+(R.win_pct==null?'':' · win '+R.win_pct+'%')+' · played '+(R.played||0)+' · stack-only '+(R.stack_only||0)+' · no-play '+(R.no_play||0)+' · no-fill '+(R.no_fill||0)+' · rounds logged '+(R.rounds||0)+'</div>'
+    +'<div class="small">'+esc(M.rule||'')+'</div>';
+  const S=M.speed_vs_truth||{};
+  const bandLine=(label,st)=>{
+    if(!st||!st.n) return '';
+    const bands=(st.bands||[]).map(b=>esc(b.band)+' <b>'+(b.acc==null?'—':b.acc)+'%</b> ('+Number(b.n).toLocaleString('en-US')+')').join(' · ');
+    return '<div class="rowline">'+label+': <b>'+(st.acc==null?'—':st.acc)+'%</b> over '+Number(st.n).toLocaleString('en-US')+' graded · avg '+(st.avg_elapsed_s==null?'—':st.avg_elapsed_s)+'s in<br><span class="small">by chance band: '+bands+'</span></div>';
+  };
+  const tLine=(label,st)=>{
+    if(!st||!st.n) return '';
+    return '<div class="rowline">'+label+': <b>'+(st.acc==null?'—':st.acc)+'%</b> over '+Number(st.n).toLocaleString('en-US')+' graded · avg '+(st.avg_seconds_in==null?'—':st.avg_seconds_in)+'s in</div>';
+  };
+  $('microSpeed').innerHTML =
+    '<div class="rowline" style="font-size:16.5px">⚡ OUR SPEED vs TRUTH — refining our models against Terry\'s two stages</div>'
+    +bandLine('🌅 EARLY (ours)', S.early)
+    +bandLine('₿ PLAIN (ours)', S.plain)
+    +tLine('🎯 Terry CALL (his early / risky stage)', S.terry_call)
+    +tLine('🔒 Terry LOCK (the benchmark)', S.terry_lock)
+    +'<div class="rowline" style="margin-top:4px"><b>'+esc(S.learn||'')+'</b></div>';
+  const rows=M.rounds||[];
+  if(!rows.length){ $('microRounds').innerHTML='<div class="play">No micro rounds logged yet — the lane records every round from its start, played or not.</div>'; return; }
+  const badge=r=>{
+    if(r.status==='PLAYED') return r.result==='WIN'?'<span class="badge b-win">✓ WIN</span>':r.result==='LOSS'?'<span class="badge b-loss">✗ LOSS</span>':'<span class="badge b-wait">PLAYED · PENDING</span>';
+    if(r.status==='PENDING_FILL') return '<span class="badge b-wait">RESTING…</span>';
+    if(r.status==='STACK_ONLY') return '<span class="badge b-wait">STACK ONLY</span>';
+    if(r.status==='NO_FILL') return '<span class="badge b-loss">NO FILL</span>';
+    if(r.status==='POT_DONE') return '<span class="badge b-loss">POT DONE</span>';
+    return '<span class="badge b-wait">NO PLAY</span>';
+  };
+  const body=rows.map(r=>{
+    const s=r.signals||{};
+    let lockLine=msig('🔒 LOCK', s.terry_lock, true);
+    if(s.terry_lock&&s.terry_lock.created_at){ try{ lockLine+=' · at '+ETS.format(new Date(s.terry_lock.created_at)); }catch(e){} }
+    const callLine=s.terry_call?('<br><span class="small">'+msig('🎯 his CALL', s.terry_call, true)+'</span>'):'';
+    const matched=msig('🌅 EARLY', s.early, false)+'<br>'+msig('₿ PLAIN', s.plain, false)+'<br>'+lockLine+callLine
+      +(r.ballot?('<br><span class="small">house ballot: '+esc(r.ballot.result||'—')+'</span>'):'')
+      +((r.btc_open!=null)?('<br><span class="small">BTC open $'+Number(r.btc_open).toLocaleString('en-US')+' · index at entry '+(r.index_at_entry==null?'—':'$'+Number(r.index_at_entry).toLocaleString('en-US'))+' · gap '+(r.gap_at_entry==null?'—':((r.gap_at_entry>=0?'+$':'−$')+Math.abs(r.gap_at_entry)))+'</span>'):'');
+    const made=(r.call_made_et?esc(r.call_made_et):'—')+(r.agreement_elapsed_s!=null?('<br><span class="small">agreement complete '+r.agreement_elapsed_s+'s in</span>'):'');
+    const inAt=(r.entry_price==null?'—':'<b>'+cents(r.entry_price)+'</b>')+(r.fill_status?('<br><span class="small">'+esc(r.fill_status)+(r.fill_reason?(' — '+esc(r.fill_reason)):'')+'</span>'):'');
+    const won=(r.payout==null?'—':('paid '+m4(r.payout)+'<br><b class="'+(r.profit>=0?'up':'dn')+'">'+(r.profit>=0?'+':'')+m4(r.profit)+'</b>'));
+    const split=r.split?('R '+m4(r.split.reserve)+'<br>M '+m4(r.split.main)+'<br>Ro '+m4(r.split.rollover)):(r.loss_from?('<span class="small">loss from R '+m4(r.loss_from.reserve)+' / Ro '+m4(r.loss_from.rollover)+'</span>'):'—');
+    let buck='—';
+    if(r.buckets_after){
+      buck='<span class="small">R '+m4(r.buckets_after.reserve)+' · M '+m4(r.buckets_after.main)+' · Ro '+m4(r.buckets_after.rollover)+'</span>';
+      if(r.record_after) buck+='<br><span class="small">record '+r.record_after.w+'W–'+r.record_after.l+'L'+(r.record_after.win_pct==null?'':' ('+r.record_after.win_pct+'%)')+'</span>';
+    }
+    const sim=(r.sim20_pnl!=null)?('<span class="small">flat $20: <b>'+(r.sim20_pnl>=0?'+':'')+money(r.sim20_pnl)+'</b><br>bank÷10: stake '+money(r.sim10_stake)+' → '+(r.sim10_pnl>=0?'+':'')+money(r.sim10_pnl)+' (bank '+money(r.sim10_bank_after)+')</span>'):'<span class="small">—</span>';
+    return '<tr><td><b>'+esc(r.window_et||'')+'</b><br>'+badge(r)+(r.side?('<br><b class="'+(r.side==='up'?'up':'dn')+'">'+sideWord(r.side)+'</b>'):'')+(r.settlement_side?('<br><span class="small">settled '+sideWord(r.settlement_side)+'</span>'):'')+'</td>'
+      +'<td>'+made+'</td><td>'+matched+'</td><td>'+inAt+'</td><td>'+m4(r.stake)+'</td>'
+      +'<td>'+won+'</td><td>'+split+'</td><td>'+buck+'</td><td>'+sim+'</td>'
+      +'<td>'+(r.learn?esc(r.learn):'—')+'</td></tr>';
+  }).join('');
+  $('microRounds').innerHTML='<div style="overflow-x:auto"><table class="mtable"><thead><tr><th>ROUND</th><th>CALL MADE</th><th>MATCHED CALL</th><th>IN @</th><th>STAKE</th><th>WON</th><th>SPLIT → R / MAIN / RO</th><th>BUCKETS AFTER</th><th>SIMS, SAME WINDOW</th><th>LEARN</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+}
 // ================= LOADERS =================
-function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); renderTerry(); renderTennis(); renderRecord(); }
+function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
 async function loadAll(){
   await Promise.all([
     get('portal','btcportal.json'), get('early','earlydata.json'), get('calls','callsdata.json'),
     get('findings','snapshot_findings.json'), get('arena','arenadata.json'), get('games','gamesdata.json'),
-    get('tennisreal','tennisrealdata.json'), get('terry','terrymatch.json')
+    get('tennisreal','tennisrealdata.json'), get('terry','terrymatch.json'), get('micro','microdata.json')
   ]);
   renderAll();
 }
