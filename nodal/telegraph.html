@@ -458,10 +458,10 @@ function renderMicro(){
   const live = M.mode==='LIVE';
   $('microPanel').innerHTML =
     '<div class="rowline" style="font-size:16.5px">🧪 MICRO TEST — $1.33 LIVE RECORD · '+(live?'<b style="color:var(--up)">LIVE MONEY</b>':'<b style="color:var(--gold)">PREVIEW</b> <span class="small">(record-only until MICRO-ARMED — would-be entries at the live ask, splits simulated)</span>')+'</div>'
-    +'<div class="rowline">Pot <b style="color:var(--gold)">'+m4(M.pot)+'</b> of '+m4(M.pot_start)+' start · stake now <b>'+m4(M.stake_now)+'</b> (pot ÷ 10) · ride to settlement — no 95c exit, no flip</div>'
+    +'<div class="rowline">Pot <b style="color:var(--gold)">'+m4(M.pot)+'</b> of '+m4(M.pot_start)+' start · <b>SET STAKE '+(M.set_stake==null?'$0.20':m4(M.set_stake))+'</b> flat per trigger · stake now <b>'+m4(M.stake_now)+'</b> · ride to settlement — no 95c exit, no flip</div>'
     +'<div class="rowline">Buckets, kept separate: 🏦 Reserve <b>'+m4(B.reserve)+'</b> · 🔄 Rollover <b>'+m4(B.rollover)+'</b> · 🏛️ Main bank (skimmed out of the pot) <b>'+m4(B.main)+'</b></div>'
     +'<div class="rowline">Record: <b>'+(R.w||0)+'W–'+(R.l||0)+'L</b>'+(R.win_pct==null?'':' · win '+R.win_pct+'%')+' · played '+(R.played||0)+' · stack-only '+(R.stack_only||0)+' · no-play '+(R.no_play||0)+' · no-fill '+(R.no_fill||0)+' · rounds logged '+(R.rounds||0)+'</div>'
-    +'<div class="rowline">🎯 <b>TRIGGER: Terry calls → we execute (first call)</b> — the instant his FIRST CALL hits the live socket, the lane fires on his side with <b>pre-staged params</b> · no stack condition, no ceiling from our side (his call already embeds his ≤88c discipline) · his LOCK is recorded, never a gate · reaction lag measured per round below</div>'
+    +'<div class="rowline">🎯 <b>TRIGGER: Terry calls UP/DOWN → we buy/sell that side, that instant.</b> — the lane keys on the <b>earliest</b> directional call on his live feed (in practice his FIRST CALL) with <b>pre-staged params</b> · no lock wait, no agreement condition, no extra gate · his LOCK is recorded, never a gate, never a flip · lag measured per round below</div>'
     +'<div class="small">'+esc(M.rule||'')+'</div>';
   const S=M.speed_vs_truth||{};
   const bandLine=(label,st)=>{
@@ -510,8 +510,9 @@ function renderMicro(){
     const matched=msig('🌅 EARLY', s.early, false)+'<br>'+msig('₿ PLAIN', s.plain, false)+'<br>'+lockLine+callLine+pocket
       +(r.ballot?('<br><span class="small">house ballot: '+esc(r.ballot.result||'—')+'</span>'):'')
       +((r.btc_open!=null)?('<br><span class="small">BTC open $'+Number(r.btc_open).toLocaleString('en-US')+' · index at entry '+(r.index_at_entry==null?'—':'$'+Number(r.index_at_entry).toLocaleString('en-US'))+' · gap '+(r.gap_at_entry==null?'—':((r.gap_at_entry>=0?'+$':'−$')+Math.abs(r.gap_at_entry)))+'</span>'):'');
-    const rx=r.reaction?('<br><span class="small">⚡ LOCK printed '+esc(r.reaction.lock_print_et||'')+' → lane decided <b>'+(r.reaction.lag_s==null?'—':r.reaction.lag_s)+'s</b> later'+(r.prestaged?' · premade ✓':'')+'</span>'):'';
-    const made=(r.call_made_et?esc(r.call_made_et):'—')+(r.agreement_elapsed_s!=null?('<br><span class="small">agreement complete '+r.agreement_elapsed_s+'s in</span>'):'')+rx
+    const rx=r.reaction?('<br><span class="small">⚡ '+esc((r.reaction.event||'lock').replace('_',' ').toUpperCase())+' '+esc(r.reaction.lock_print_et||'')+' → lane decided <b>'+(r.reaction.lag_ms!=null?(r.reaction.lag_ms+'ms'):(r.reaction.lag_s==null?'—':r.reaction.lag_s+'s'))+'</b> later'+(r.prestaged?' · premade ✓':'')+'</span>'):'';
+    const la=r.lock_after?('<br><span class="small">lock after: '+sideWord(r.lock_after.side)+' — '+esc(r.lock_after.note||'')+'</span>'):'';
+    const made=(r.call_made_et?esc(r.call_made_et):'—')+(r.agreement_elapsed_s!=null?('<br><span class="small">agreement complete '+r.agreement_elapsed_s+'s in</span>'):'')+rx+la
       +(r.trigger_mode_used?('<br><span class="small">trigger: '+esc(r.trigger_mode_used)+'</span>'):'')
       +(r.terry_verify?('<br><span class="small">Terry lock verify: <b>'+esc(r.terry_verify)+'</b></span>'):'')
       +(r.flip?('<br><span class="small">flip: held '+esc(r.flip.held_side||'')+' → sell-first-then-flip'+(r.flip.simulated?' (simulated)':(r.flip.executed?' (executed)':''))+'</span>'):'');
