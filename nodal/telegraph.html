@@ -71,6 +71,11 @@
     <div class="slide next"><div class="tag">NEXT ROUND — THE TELEGRAPH ▶</div><div id="btcNext">…</div></div>
   </div>
 
+  <h2>🔍 DOUBLE VERIFY — TERRY MATCH — 5-MIN ONLY <span style="font-size:13px">(not his 15m or 1h desks)</span></h2>
+  <div class="sub" style="margin-bottom:8px"><b>5-minute desk only</b> — this section never mixes in Terry's 15m or 1h calls. Our call on top, <b>Terry's call directly below it</b> — timestamped, with his % and how far into the window he called it. Terry calls every 5 minutes at terrycalls.com and his LOCK record is the one to beat; when his LOCK lands on the same side as our unanimous vote, that's the double verify. His CALL line is the early/risky line and is labelled as such.</div>
+  <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
+  <div id="terryRows"></div>
+
   <h2>🎾 TENNIS — THE CURRENT MATCH PLAY</h2>
   <div class="car" id="tenCar">
     <div class="slide last"><div class="tag">◀ LAST PLAY — SETTLED</div><div id="tenLast">…</div></div>
@@ -87,6 +92,7 @@
 </div>
 <script>
 const ET = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true});
+const ETS = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
 const ETD = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
 const $ = id => document.getElementById(id);
 const money = x => (x<0?'−$':'$')+Math.abs(x||0).toFixed(2);
@@ -352,13 +358,48 @@ function renderRecord(){
   for(const t of tape){ const pnl=/P&L\s+\+([0-9.]+)/.exec(t.text||''); if((t.kind==='EXIT'||t.kind==='SETTLE')&&(pnl||/won at resolution/i.test(t.text||''))){ plays.push({t:null, html:'<b>🎾 '+esc(matchOf(t.text)||'tennis')+'</b> · '+esc(t.at||'')+'<br>'+esc(t.who||'')+' · <b>'+esc(playerOf(t.text)||'')+'</b> ✓ '+(pnl?'banked +$'+pnl[1]:'won at resolution')+'<br><span class="small">'+esc(t.text||'')+'</span>'}); } }
   $('recList').innerHTML=plays.length?plays.map(p=>'<div class="play">'+p.html+'</div>').join(''):'<div class="play">No correct plays on the current feeds yet — the list fills as plays grade.</div>';
 }
+// ================= TERRY MATCH — DOUBLE VERIFY =================
+function renderTerry(){
+  const T=D.terry; if(!T) return;
+  const tr=T.tracker20||{}, rec=T.terry_record||{}, L=rec.locks||{}, C=rec.calls||{};
+  $('terryTracker').innerHTML =
+    '<div class="rowline" style="font-size:16.5px">Terry $20 rollover (SIM, 5m locks only): bank <b style="color:var(--gold)">'+money(tr.rollover_bank)+'</b> · flat P/L <b>'+money(tr.flat_pnl)+'</b> · <b>'+(tr.w||0)+'W–'+(tr.l||0)+'L</b> · hit '+(tr.hit_pct==null?'—':tr.hit_pct)+'% · over '+(tr.plays||0)+' graded locks — math at his stated % as price; hypothetical, not a real position.</div>'
+    +'<div class="rowline">TerryCalls record — LOCKs: <b>'+(L.w||0)+'W–'+(L.l||0)+'L</b> of '+(L.graded||0)+' graded ('+(L.hit_pct==null?'—':L.hit_pct)+'% hit) · CALLs (risky line): <b>'+(C.w||0)+'W–'+(C.l||0)+'L</b> of '+(C.graded||0)+' graded ('+(C.hit_pct==null?'—':C.hit_pct)+'% hit)</div>'
+    +'<div class="small">'+esc(tr.rule||'')+'</div>';
+  const rows=T.windows||[];
+  if(!rows.length){ $('terryRows').innerHTML='<div class="play">No windows on the Terry Match feed yet.</div>'; return; }
+  $('terryRows').innerHTML = rows.map(w=>{
+    const our=[];
+    if(w.our_plain) our.push('PLAIN <b class="'+(w.our_plain.side==='up'?'up':'dn')+'">'+sideWord(w.our_plain.side)+' '+(w.our_plain.pct==null?'—':w.our_plain.pct)+'%</b>');
+    if(w.our_early) our.push('EARLY <b class="'+(w.our_early.side==='up'?'up':'dn')+'">'+sideWord(w.our_early.side)+' '+(w.our_early.pct==null?'—':w.our_early.pct)+'%</b>');
+    our.push('ballot <b>'+esc(w.ballot_result||'—')+'</b>');
+    const tp=w.terry_lock||w.terry_call, tkind=w.terry_lock?'LOCK':'CALL';
+    let terryLine;
+    if(tp){
+      let at='—'; try{ at=ETS.format(new Date(tp.at)); }catch(e){}
+      terryLine='Terry · <b>'+tkind+'</b> · <b class="'+(tp.side==='up'?'up':'dn')+'">'+sideWord(tp.side)+'</b> · his '+(tp.pct==null?'—':tp.pct)+'% · called at '+at+' ET · '+(tp.seconds_in==null?'—':tp.seconds_in)+'s into the window';
+      if(w.terry_lock&&w.terry_call) terryLine+='<br><span class="small">also his CALL: '+sideWord(w.terry_call.side)+' '+(w.terry_call.pct==null?'—':w.terry_call.pct)+'%</span>';
+    } else terryLine='Terry · no call / no lock this window';
+    let chip;
+    if(w.verdict==='MATCH') chip='<span class="badge b-win">✅ DOUBLE VERIFY — MATCH</span>';
+    else if(w.verdict==='AGAINST') chip='<span class="badge b-loss">⚠️ AGAINST</span>';
+    else if(w.verdict==='TERRY_ONLY') chip='<span class="badge b-wait">TERRY ONLY — NO MATCH TO CHECK</span>';
+    else if(w.verdict==='OURS_ONLY') chip='<span class="badge b-wait">OURS ONLY — TERRY SILENT</span>';
+    else chip='<span class="badge b-wait">NEITHER CALLED</span>';
+    const grade=w.terry_grade?(' · Terry graded <b class="'+(w.terry_grade.win?'up':'dn')+'">'+(w.terry_grade.win?'WIN ✓':'LOSS ✗')+'</b> ('+esc(w.terry_grade.category)+')'):'';
+    return '<div class="play" style="margin-bottom:10px"><b>'+winLabel(w.window)+'</b>'+grade
+      +'<div class="rowline" style="margin-bottom:2px">₿ Ours: '+(our.length?our.join(' · '):'—')+'</div>'
+      +'<div class="rowline" style="margin-top:2px">🎯 '+terryLine+'</div>'
+      +'<div>'+chip+'</div><div class="small">'+esc(w.verdict_basis||'')+'</div></div>';
+  }).join('');
+}
 // ================= LOADERS =================
-function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); renderTennis(); renderRecord(); }
+function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); renderTerry(); renderTennis(); renderRecord(); }
 async function loadAll(){
   await Promise.all([
     get('portal','btcportal.json'), get('early','earlydata.json'), get('calls','callsdata.json'),
     get('findings','snapshot_findings.json'), get('arena','arenadata.json'), get('games','gamesdata.json'),
-    get('tennisreal','tennisrealdata.json')
+    get('tennisreal','tennisrealdata.json'), get('terry','terrymatch.json')
   ]);
   renderAll();
 }
