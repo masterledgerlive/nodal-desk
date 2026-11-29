@@ -109,6 +109,7 @@
   <div class="box" id="ourSetups" style="margin-bottom:10px">…</div>
   <div class="box" id="ourCalls" style="margin-bottom:10px">…</div>
   <div class="box" id="learnerBoard" style="margin-bottom:10px">…</div>
+  <div class="box" id="oddsBoard" style="margin-bottom:10px">…</div>
   <div class="sub" style="margin-bottom:8px"><b>5-minute desk only</b> — this section never mixes in Terry's 15m or 1h calls. Our call on top, <b>Terry's call directly below it</b> — timestamped, with his % and how far into the window he called it. Terry calls every 5 minutes at terrycalls.com and his LOCK record is the one to beat; when his LOCK lands on the same side as our unanimous vote, that's the double verify. His CALL line is the early/risky line and is labelled as such.</div>
   <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
   <div class="box" id="terrySim" style="margin-bottom:10px">…</div>
@@ -689,6 +690,30 @@ function renderLearner(){
   s+='<div class="small">'+esc(X.method||'')+'</div>';
   $('learnerBoard').innerHTML=s;
 }
+// ================= THE ODDS CALCULATOR (odds.json, David 2026-11-29) =================
+function renderOdds(){
+  const X=D.odds; if(!X||!X.banks) return;
+  const pc=x=>x==null?'—':(x*100).toFixed(1)+'%';
+  let s='<b class="t">🎲 THE ODDS CALCULATOR — VARIABLE STAKING · SIM ONLY</b>';
+  s+='<div class="small" style="margin-bottom:4px">'+esc(X.scope||'')+'</div>';
+  s+='<div class="rowline">Replaying <b>'+(X.graded_rounds||0)+'</b> settled lane rounds · $'+Number(X.seed||10).toFixed(2)+' sim seed per bank · payout = lane math (shares = stake ÷ entry price)</div>';
+  s+='<table class="mtable"><thead><tr><th>BANK</th><th>SIM BANK</th><th>W–L</th><th>PLAYED</th><th>SAT OUT</th><th>LAST STAKE</th><th>MAX DRAWDOWN</th><th>STATUS</th></tr></thead><tbody>';
+  s+=X.banks.map(b=>'<tr><td><b>'+esc(b.name)+'</b><br><span class="small">'+esc(b.label||'')+'</span></td><td><b style="color:var(--gold)">'+money(b.bank)+'</b></td><td>'+b.w+'W–'+b.l+'L</td><td>'+b.played+'</td><td>'+b.sit_outs+'</td><td>'+(b.last_stake==null?'—':money(b.last_stake))+'</td><td>'+money(b.max_drawdown)+'</td><td>'+(b.busted?'<span class="badge b-loss">BUST</span>':'<span class="badge b-win">ALIVE</span>')+'</td></tr>').join('');
+  s+='</tbody></table>';
+  const E=X.estimator||{}, T=E.transitions||{}, base=T.base||{}, pll=T.p_loss_given_loss||{}, plw=T.p_loss_given_win||{}, sk=E.streaks||{};
+  s+='<div class="rowline" style="margin-top:8px">📐 <b>THE ESTIMATOR</b> — band win rates (Laplace-smoothed, the estimate each model saw <i>before</i> its round):</div>';
+  s+='<table class="mtable"><thead><tr><th>ENTRY PRICE BAND</th><th>N</th><th>W–L</th><th>WIN RATE</th></tr></thead><tbody>';
+  s+=(E.bands||[]).map(b=>'<tr><td><b>'+esc(b.band)+'</b></td><td>'+b.n+'</td><td>'+b.w+'W–'+b.l+'L</td><td><b>'+pc(b.win_rate)+'</b></td></tr>').join('');
+  s+='</tbody></table>';
+  s+='<div class="rowline">Transitions: base loss rate <b>'+pc(base.loss_rate)+'</b> · P(loss | prev loss) <b class="dn">'+pc(pll.rate)+'</b> (n='+ (pll.n||0) +') · P(loss | prev win) <b>'+pc(plw.rate)+'</b> (n='+(plw.n||0)+') · longest streaks: '+ (sk.longest_win||0) +'W / '+(sk.longest_loss||0)+'L — so far the data says a loss does <b>not</b> make the next round safer; the calculator keeps measuring.</div>';
+  const G=X.league||{}, C=G.champion||{};
+  s+='<div class="rowline" style="margin-top:8px">👑 <b>CALCULATOR OF CALCULATORS</b> — champion: <b style="color:var(--gold)">'+esc(C.name||'—')+'</b> <span class="small">['+esc(C.family||'')+']</span> · bank <b style="color:var(--gold)">'+money(C.bank||0)+'</b> · '+(C.w||0)+'W–'+(C.l||0)+'L · max DD '+money(C.max_drawdown||0)+(C.crowned_at_round!=null?' · crowned at round '+C.crowned_at_round:'')+'</div>';
+  const chasers=(G.table||[]).filter(m=>m.name!==C.name).slice(0,3);
+  s+=chasers.map(m=>'<div class="rowline">chasers: <b>'+esc(m.name)+'</b> <span class="small">['+esc(m.family)+']</span> · bank <b>'+money(m.bank)+'</b> · '+m.w+'W–'+m.l+'L · max DD '+money(m.max_drawdown)+' · '+esc(m.status)+'</div>').join('');
+  s+='<div class="small">'+esc(G.split_test||'')+'</div>';
+  s+='<div class="small">'+esc(X.method||'')+'</div>';
+  $('oddsBoard').innerHTML=s;
+}
 function renderTerry(){
   const T=D.terry; if(!T) return;
   const tr=T.tracker20||{}, rec=T.terry_record||{}, L=rec.locks||{}, C=rec.calls||{};
@@ -876,13 +901,13 @@ async function terryLivePoll(){
 }
 setInterval(terryLivePoll, 15000); terryLivePoll();
 // ================= LOADERS =================
-function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); if(D.pipe) renderPipe(); renderTerryCalls(); renderOurBook(); renderLearner(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
+function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); if(D.pipe) renderPipe(); renderTerryCalls(); renderOurBook(); renderLearner(); renderOdds(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
 async function loadAll(){
   await Promise.all([
     get('portal','btcportal.json'), get('early','earlydata.json'), get('calls','callsdata.json'),
     get('findings','snapshot_findings.json'), get('arena','arenadata.json'), get('games','gamesdata.json'),
     get('tennisreal','tennisrealdata.json'), get('terry','terrymatch.json'), get('micro','microdata.json'),
-    get('pipe','pipeline.json'), get('tcalls','terrycalls.json'), get('learner','learner.json')
+    get('pipe','pipeline.json'), get('tcalls','terrycalls.json'), get('learner','learner.json'), get('odds','odds.json')
   ]);
   renderAll();
 }

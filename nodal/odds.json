@@ -1,0 +1,541 @@
+{
+ "built_at": "2026-11-29T15:37:47Z",
+ "updated_at": "2026-11-29T15:37:47Z",
+ "scope": "SIM ONLY \u2014 nothing armed, no real money. Four staking banks and a league of challenger models replay the micro lane's settled rounds on paper ($10.00 sim seed each). The live lane still bets its flat $0.35; this board changes nothing \u2014 it measures which staking rule the math favours.",
+ "seed": 10.0,
+ "graded_rounds": 100,
+ "estimator": {
+  "bands": [
+   {
+    "band": "<0.70",
+    "lo": 0.0,
+    "hi": 0.7,
+    "n": 13,
+    "w": 6,
+    "l": 7,
+    "win_rate": 0.4667
+   },
+   {
+    "band": "0.70-0.80",
+    "lo": 0.7,
+    "hi": 0.8,
+    "n": 34,
+    "w": 23,
+    "l": 11,
+    "win_rate": 0.6667
+   },
+   {
+    "band": "0.80-0.88",
+    "lo": 0.8,
+    "hi": 0.88,
+    "n": 26,
+    "w": 23,
+    "l": 3,
+    "win_rate": 0.8571
+   },
+   {
+    "band": ">=0.88",
+    "lo": 0.88,
+    "hi": 1.0,
+    "n": 27,
+    "w": 25,
+    "l": 2,
+    "win_rate": 0.8966
+   }
+  ],
+  "transitions": {
+   "base": {
+    "n": 100,
+    "w": 77,
+    "l": 23,
+    "win_rate": 0.7647,
+    "loss_rate": 0.2353
+   },
+   "p_loss_given_loss": {
+    "n": 22,
+    "rate": 0.2917
+   },
+   "p_loss_given_win": {
+    "n": 77,
+    "rate": 0.2278
+   }
+  },
+  "streaks": {
+   "longest_win": 11,
+   "longest_loss": 2
+  }
+ },
+ "banks": [
+  {
+   "name": "FLAT35",
+   "family": "flat",
+   "params": {},
+   "status": "also-ran",
+   "bank": 8.2312,
+   "played": 100,
+   "w": 77,
+   "l": 23,
+   "sit_outs": 0,
+   "last_stake": 0.35,
+   "max_drawdown": 1.9482,
+   "busted": false,
+   "bust_window": null,
+   "second_half_bank": null,
+   "label": "FLAT $0.35 \u2014 the control (mirrors the live lane)"
+  },
+  {
+   "name": "EDGE",
+   "family": "kelly",
+   "params": {
+    "frac": 0.5
+   },
+   "status": "also-ran",
+   "bank": 6.8729,
+   "played": 16,
+   "w": 11,
+   "l": 5,
+   "sit_outs": 84,
+   "last_stake": null,
+   "max_drawdown": 3.3392,
+   "busted": false,
+   "bust_window": null,
+   "second_half_bank": null,
+   "label": "EDGE \u2014 half-Kelly on the band estimate, sits out with no edge"
+  },
+  {
+   "name": "ALLIN",
+   "family": "allin",
+   "params": {
+    "thresh": 0.1
+   },
+   "status": "also-ran",
+   "bank": 0.0,
+   "played": 93,
+   "w": 72,
+   "l": 21,
+   "sit_outs": 0,
+   "last_stake": 17.0152,
+   "max_drawdown": 17.3652,
+   "busted": true,
+   "bust_window": "2026-11-29T14:20:00Z",
+   "second_half_bank": null,
+   "label": "ALLIN \u2014 David's double-up: whole bank when estimated P(loss) < 10%, else $0.35"
+  },
+  {
+   "name": "STREAK",
+   "family": "streak",
+   "params": {
+    "step": 2.0,
+    "max_mult": 3.0
+   },
+   "status": "also-ran",
+   "bank": 7.8025,
+   "played": 100,
+   "w": 77,
+   "l": 23,
+   "sit_outs": 0,
+   "last_stake": 0.7,
+   "max_drawdown": 2.3769,
+   "busted": false,
+   "bust_window": null,
+   "second_half_bank": null,
+   "label": "STREAK \u2014 the \"due for one\" test: 2x after a loss, 3x after two, win resets"
+  }
+ ],
+ "league": {
+  "champion": {
+   "name": "TARGET-1",
+   "family": "target",
+   "params": {
+    "target_frac": 0.01
+   },
+   "status": "champion",
+   "bank": 10.4433,
+   "played": 99,
+   "w": 77,
+   "l": 22,
+   "sit_outs": 1,
+   "last_stake": 0.2902,
+   "max_drawdown": 1.5631,
+   "busted": false,
+   "bust_window": null,
+   "second_half_bank": 9.729,
+   "crowned_at_round": 100
+  },
+  "table": [
+   {
+    "name": "TARGET-1",
+    "family": "target",
+    "params": {
+     "target_frac": 0.01
+    },
+    "status": "champion",
+    "bank": 10.4433,
+    "played": 99,
+    "w": 77,
+    "l": 22,
+    "sit_outs": 1,
+    "last_stake": 0.2902,
+    "max_drawdown": 1.5631,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": 9.729
+   },
+   {
+    "name": "ZERO-02",
+    "family": "zerorisk",
+    "params": {
+     "thresh": 0.02
+    },
+    "status": "challenger",
+    "bank": 10.0,
+    "played": 0,
+    "w": 0,
+    "l": 0,
+    "sit_outs": 100,
+    "last_stake": null,
+    "max_drawdown": 0.0,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "ZERO-05",
+    "family": "zerorisk",
+    "params": {
+     "thresh": 0.05
+    },
+    "status": "challenger",
+    "bank": 10.0,
+    "played": 0,
+    "w": 0,
+    "l": 0,
+    "sit_outs": 100,
+    "last_stake": null,
+    "max_drawdown": 0.0,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "TARGET-25",
+    "family": "target",
+    "params": {
+     "target_frac": 0.025
+    },
+    "status": "challenger",
+    "bank": 9.1282,
+    "played": 94,
+    "w": 72,
+    "l": 22,
+    "sit_outs": 6,
+    "last_stake": 0.6617,
+    "max_drawdown": 4.1383,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "KELLY-Q",
+    "family": "kelly",
+    "params": {
+     "frac": 0.25
+    },
+    "status": "also-ran",
+    "bank": 8.3721,
+    "played": 16,
+    "w": 11,
+    "l": 5,
+    "sit_outs": 84,
+    "last_stake": null,
+    "max_drawdown": 1.7586,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "STREAK-4X",
+    "family": "streak",
+    "params": {
+     "step": 2.0,
+     "max_mult": 4.0
+    },
+    "status": "also-ran",
+    "bank": 8.2776,
+    "played": 100,
+    "w": 77,
+    "l": 23,
+    "sit_outs": 0,
+    "last_stake": 0.7,
+    "max_drawdown": 2.0444,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "ALLIN-05",
+    "family": "allin",
+    "params": {
+     "thresh": 0.05
+    },
+    "status": "also-ran",
+    "bank": 8.2312,
+    "played": 100,
+    "w": 77,
+    "l": 23,
+    "sit_outs": 0,
+    "last_stake": 0.35,
+    "max_drawdown": 1.9482,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "FLAT35",
+    "family": "flat",
+    "params": {},
+    "status": "also-ran",
+    "bank": 8.2312,
+    "played": 100,
+    "w": 77,
+    "l": 23,
+    "sit_outs": 0,
+    "last_stake": 0.35,
+    "max_drawdown": 1.9482,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "PRICE-FADE",
+    "family": "fade",
+    "params": {},
+    "status": "also-ran",
+    "bank": 8.2199,
+    "played": 73,
+    "w": 52,
+    "l": 21,
+    "sit_outs": 27,
+    "last_stake": 0.35,
+    "max_drawdown": 2.0276,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "STREAK-15",
+    "family": "streak",
+    "params": {
+     "step": 1.5,
+     "max_mult": 3.0
+    },
+    "status": "also-ran",
+    "bank": 8.1355,
+    "played": 100,
+    "w": 77,
+    "l": 23,
+    "sit_outs": 0,
+    "last_stake": 0.525,
+    "max_drawdown": 2.0439,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "BAND-ONLY",
+    "family": "band",
+    "params": {
+     "scale": 1.0
+    },
+    "status": "also-ran",
+    "bank": 7.8075,
+    "played": 16,
+    "w": 11,
+    "l": 5,
+    "sit_outs": 84,
+    "last_stake": null,
+    "max_drawdown": 2.2806,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "STREAK",
+    "family": "streak",
+    "params": {
+     "step": 2.0,
+     "max_mult": 3.0
+    },
+    "status": "also-ran",
+    "bank": 7.8025,
+    "played": 100,
+    "w": 77,
+    "l": 23,
+    "sit_outs": 0,
+    "last_stake": 0.7,
+    "max_drawdown": 2.3769,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "EDGE",
+    "family": "kelly",
+    "params": {
+     "frac": 0.5
+    },
+    "status": "also-ran",
+    "bank": 6.8729,
+    "played": 16,
+    "w": 11,
+    "l": 5,
+    "sit_outs": 84,
+    "last_stake": null,
+    "max_drawdown": 3.3392,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "PCT-25",
+    "family": "pct",
+    "params": {
+     "factor": 0.25
+    },
+    "status": "also-ran",
+    "bank": 5.5413,
+    "played": 16,
+    "w": 11,
+    "l": 5,
+    "sit_outs": 84,
+    "last_stake": null,
+    "max_drawdown": 4.9395,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "KELLY-F",
+    "family": "kelly",
+    "params": {
+     "frac": 1.0
+    },
+    "status": "also-ran",
+    "bank": 4.1906,
+    "played": 16,
+    "w": 11,
+    "l": 5,
+    "sit_outs": 84,
+    "last_stake": null,
+    "max_drawdown": 6.0621,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "TARGET-5",
+    "family": "target",
+    "params": {
+     "target_frac": 0.05
+    },
+    "status": "also-ran",
+    "bank": 3.4803,
+    "played": 82,
+    "w": 60,
+    "l": 22,
+    "sit_outs": 18,
+    "last_stake": 0.544,
+    "max_drawdown": 7.5447,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "PCT-50",
+    "family": "pct",
+    "params": {
+     "factor": 0.5
+    },
+    "status": "also-ran",
+    "bank": 2.1683,
+    "played": 16,
+    "w": 11,
+    "l": 5,
+    "sit_outs": 84,
+    "last_stake": null,
+    "max_drawdown": 8.1845,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "PCT-100",
+    "family": "pct",
+    "params": {
+     "factor": 1.0
+    },
+    "status": "also-ran",
+    "bank": 0.0795,
+    "played": 16,
+    "w": 11,
+    "l": 5,
+    "sit_outs": 84,
+    "last_stake": null,
+    "max_drawdown": 9.9427,
+    "busted": false,
+    "bust_window": null,
+    "second_half_bank": null
+   },
+   {
+    "name": "ALLIN-15",
+    "family": "allin",
+    "params": {
+     "thresh": 0.15
+    },
+    "status": "also-ran",
+    "bank": 0.0,
+    "played": 76,
+    "w": 59,
+    "l": 17,
+    "sit_outs": 0,
+    "last_stake": 14.9138,
+    "max_drawdown": 15.2115,
+    "busted": true,
+    "bust_window": "2026-11-29T12:45:00Z",
+    "second_half_bank": null
+   },
+   {
+    "name": "ALLIN",
+    "family": "allin",
+    "params": {
+     "thresh": 0.1
+    },
+    "status": "also-ran",
+    "bank": 0.0,
+    "played": 93,
+    "w": 72,
+    "l": 21,
+    "sit_outs": 0,
+    "last_stake": 17.0152,
+    "max_drawdown": 17.3652,
+    "busted": true,
+    "bust_window": "2026-11-29T14:20:00Z",
+    "second_half_bank": null
+   }
+  ],
+  "champions": [
+   {
+    "name": "TARGET-1",
+    "family": "target",
+    "params": {
+     "target_frac": 0.01
+    },
+    "bank_at_crown": 10.4433,
+    "crowned_at_round": 100,
+    "dethroned_at_round": null
+   }
+  ],
+  "split_test": "Crown rule: a challenger takes the crown only if its sim bank beats the champion's by >= 10% AND it also beats the champion when both are re-graded on the second half of the rounds alone (fresh $10 seed) \u2014 the anti-overfit split test. Mutants are bred from the champion's parameters in small discrete steps, up to 3 per refresh, and graded on the full settled history. Losers stay in the table as also-rans; former champions are never dropped."
+ },
+ "method": "Estimator: price-band win rates (Laplace-smoothed) + transition stats, updated per settled round; a model betting on a round sees the estimate as it stood BEFORE that round \u2014 no lookahead. Payout math identical to the lane: shares = stake / entry price, a win returns the shares, a loss loses the stake. Bank under $0.05 = BUST, frozen at that window. League score = final bank, tie-broken by lower max drawdown."
+}
