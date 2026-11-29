@@ -20,9 +20,10 @@
  .feed div{padding:7px 9px;border-bottom:1px solid #1c2940;font-size:14px;line-height:1.5}
  .feed b{color:#ffd97f}
 </style></head><body>
+<div id="livestrip"></div><script src="livestrip.js"></script>
 <p class="small"><a href="index.html">&larr; NODAL hub</a> · <a href="find.html">FIND + the scoreboards</a></p>
 <h1>&#127908; THE SPECIALIST ARENA</h1>
-<p>Four agentic specialists, tennis only — <b>PHASE 1: DUAL-RAIL SIMULATION</b>. Each specialist's $10.00 runs
+<p>Six agentic specialists, tennis only — <b>PHASE 1: DUAL-RAIL SIMULATION</b>. Each specialist's $10.00 runs
 as <b>two $5.00 sub-banks: a KALSHI rail and a POLYMARKET rail</b>. Same strategy, same match, both roads at once —
 so the venue difference is measured clean, skill held constant. Traded tapes are live external prices
 (<span class="tag x">EXTERNAL</span> — the tape here, never feeding the house core call anywhere else): the
@@ -43,6 +44,20 @@ Polymarket prices (Polymarket has no paper environment — nothing is kept in th
 environment exists, but demo trading needs a demo account + API key created by David's own hand — until then
 this rail runs our-side. If demo trading ever lands, its fills get cross-checked against live prices and the
 divergence printed. The REAL highscores board (FIND) starts EMPTY and prints EMPTY.</p>
+<p class="small">&#128200; <b>TWO NEW SEATS (Nov 13, David's commission; geneses sealed as ARENA_GENESIS records):</b>
+<b>&#128201; THE FRACTIONAL MARGINALIST</b> — "the micro one", running on the <b>PUSHBACK</b> pressure/leverage
+engine: one player pushes the other down so hard, on every play, that the price gets driven all the way down —
+at that <b>full push-down</b> (state deficit + live leverage + market at the tape floor, at or under our number)
+the math already knows <i>the push back</i>, so it buys the pushed side ($3.00 a play — the stake is an example
+shape, not the signal; the pressure is) and exits <b>COMPLETELY</b>, the whole position, at the fractional
+target (stake/6 — the +$0.50-on-$3 shape, scaled). Those quick sales into the reversal are the <i>micro
+pushes</i>; then it re-enters the next push-down, all match long. <b>&#127793; THE COMPOUNDER</b>
+<i>(working title — David's to rename)</i> — the PROFIT-ONLY seat, running on the <b>FREERIDE</b> engine: one
+seed entry at the same push-down, and from then on it builds with <b>profits only</b> — it never exits whole;
+it just jumps out a little, selling only the profit slice while the principal rides, and the skimmed profits
+get recycled into the next play. <b>The printed contrast: MICRO = full exit at the fractional target,
+completely out · PROFIT-ONLY = exits a little, profit only, principal rides, profits recycled.</b> Both call
+in text only — their voices are David's to cast.</p>
 <div id="meta" class="small">loading the arena&hellip;</div>
 
 <h2>The specialists</h2>
@@ -165,8 +180,8 @@ async function load(){
   const r=await fetch('arenadata.json?t='+Date.now()); const d=await r.json();
   $('meta').innerHTML='<span class="tag x">EXTERNAL TAPE</span> '+esc(d.phase)+' · updated '+esc(d.updated)+' · '
     +d.markets_seen+' tennis markets on the tape · '+d.kalshi_books+' carrying a Kalshi book';
-  const cls={WAVE:'wave',LOCK:'lock',SCOUT:'scout',STUDY:'scout'};
-  const ico={WAVE:'&#127754;',LOCK:'&#128274;',SCOUT:'&#128270;',STUDY:'&#127891;'};
+  const cls={WAVE:'wave',LOCK:'lock',SCOUT:'scout',STUDY:'scout',MICRO:'wave',COMP:'lock'};
+  const ico={WAVE:'&#127754;',LOCK:'&#128274;',SCOUT:'&#128270;',STUDY:'&#127891;',MICRO:'&#128201;',COMP:'&#127793;'};
   $('specs').innerHTML=Object.entries(d.specialists).map(([k,s])=>
     '<div class="card spec '+cls[k]+'"><b style="font-size:18px">'+ico[k]+' '+esc(s.name)+'</b> '
     +(s.status==='ALIVE'?'<span class="tag">ALIVE</span>':'<span class="tag dead">BUSTED — BOTH RAILS DEAD</span>')
