@@ -108,6 +108,7 @@
   <div class="box" id="terryCalls" style="margin-bottom:10px">…</div>
   <div class="box" id="ourSetups" style="margin-bottom:10px">…</div>
   <div class="box" id="ourCalls" style="margin-bottom:10px">…</div>
+  <div class="box" id="learnerBoard" style="margin-bottom:10px">…</div>
   <div class="sub" style="margin-bottom:8px"><b>5-minute desk only</b> — this section never mixes in Terry's 15m or 1h calls. Our call on top, <b>Terry's call directly below it</b> — timestamped, with his % and how far into the window he called it. Terry calls every 5 minutes at terrycalls.com and his LOCK record is the one to beat; when his LOCK lands on the same side as our unanimous vote, that's the double verify. His CALL line is the early/risky line and is labelled as such.</div>
   <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
   <div class="box" id="terrySim" style="margin-bottom:10px">…</div>
@@ -663,6 +664,31 @@ function renderOurBook(){
   $('ourCalls').innerHTML=t;
 }
 
+// ================= THE LEARNER (learner.json, David 2026-11-29) =================
+function renderLearner(){
+  const X=D.learner; if(!X||!X.pockets) return;
+  const pc=x=>x==null?'—':x+'%';
+  const vp=x=>x==null?'—':((x>=0?'+':'−')+'$'+Math.abs(x).toFixed(3));
+  let s='<b class="t">🧠 THE LEARNER — EARLY-AGREEMENT POCKETS · SIM ONLY</b>';
+  s+='<div class="small" style="margin-bottom:4px">'+esc(X.scope||'')+'</div>';
+  s+='<table class="mtable"><thead><tr><th>POCKET</th><th>N</th><th>W–L</th><th>% RIGHT</th><th>VALUE / PLAY · $20 FLAT</th></tr></thead><tbody>';
+  s+=X.pockets.map(p=>'<tr><td>'+esc(p.label)+'<br><span class="small">priced at '+esc(p.price_basis||'')+'</span></td><td><b>'+Number(p.n).toLocaleString('en-US')+'</b></td><td>'+p.w+'W–'+p.l+'L</td><td><b>'+pc(p.pct)+'</b></td><td><b>'+vp(p.value_per_play)+'</b>'+(p.n_priced!=null&&p.n_priced<p.n?' <span class="small">('+Number(p.n_priced).toLocaleString('en-US')+' priced)</span>':'')+'</td></tr>').join('');
+  s+='</tbody></table>';
+  const L=X.live||{}, cf=L.lock_confirmed||{}, fl=L.lock_flipped||{}, ew=L.engine_windows||{};
+  s+='<div class="rowline" style="margin-top:8px">📡 <b>LIVE-ERA FEED</b> — the lane\'s own rounds since '+esc(L.since||'')+' ('+(L.played_settled||0)+' played &amp; settled): when Terry\'s LOCK later landed on our side: <b class="up">'+(cf.w||0)+'W–'+(cf.l||0)+'L · '+pc(cf.pct)+'</b> · when it FLIPPED against us: <b class="dn">'+(fl.w||0)+'W–'+(fl.l||0)+'L · '+pc(fl.pct)+'</b></div>';
+  const of=L.overlap_first||{}, ol=L.overlap_lock||{};
+  s+='<div class="rowline">Overlap so far: our engines had a signal on <b>'+(ew.either||0)+' of '+(ew.rounds||0)+'</b> lane windows (EARLY '+(ew.early||0)+' · PLAIN '+(ew.plain||0)+') · matched Terry\'s first call on <b>'+(of.n||0)+' graded · '+(of.w||0)+'W–'+(of.l||0)+'L</b> · matched his lock on <b>'+(ol.n||0)+' graded · '+(ol.w||0)+'W–'+(ol.l||0)+'L</b> — small N, shown as-is, never back-filled.</div>';
+  const G=X.graduation||{}, B=G.bar||{};
+  s+='<div class="rowline" style="margin-top:8px">🎓 <b>GRADUATION METER</b> — free-play bank (profits only, the lane\'s main bucket): <b style="color:var(--gold)">'+m4(G.free_play_bank)+'</b></div>';
+  s+=(G.rule||[]).map(r=>'<div class="small">'+esc(r)+'</div>').join('');
+  s+='<div class="small" style="margin-top:4px">Distance to the '+esc(B.label||'house display bar')+': N ≥ '+(B.min_n||100)+' graded in-pocket at ≥ '+(B.min_pct||95)+'% right.</div>';
+  s+=(G.meters||[]).map(m=>{
+    const wdt=Math.round((m.n_frac||0)*100);
+    return '<div class="rowline">'+esc(m.label)+': <b>'+Number(m.n).toLocaleString('en-US')+' / '+(m.n_bar||100)+'</b> graded · <b>'+pc(m.pct)+'</b> right '+(m.clears?'<span class="badge b-win">CLEARS THE BAR</span>':'<span class="badge b-wait">STILL AGING</span>')+'</div><div class="potbar"><i style="width:'+wdt+'%"></i></div>';
+  }).join('');
+  s+='<div class="small">'+esc(X.method||'')+'</div>';
+  $('learnerBoard').innerHTML=s;
+}
 function renderTerry(){
   const T=D.terry; if(!T) return;
   const tr=T.tracker20||{}, rec=T.terry_record||{}, L=rec.locks||{}, C=rec.calls||{};
@@ -850,13 +876,13 @@ async function terryLivePoll(){
 }
 setInterval(terryLivePoll, 15000); terryLivePoll();
 // ================= LOADERS =================
-function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); if(D.pipe) renderPipe(); renderTerryCalls(); renderOurBook(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
+function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); if(D.pipe) renderPipe(); renderTerryCalls(); renderOurBook(); renderLearner(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
 async function loadAll(){
   await Promise.all([
     get('portal','btcportal.json'), get('early','earlydata.json'), get('calls','callsdata.json'),
     get('findings','snapshot_findings.json'), get('arena','arenadata.json'), get('games','gamesdata.json'),
     get('tennisreal','tennisrealdata.json'), get('terry','terrymatch.json'), get('micro','microdata.json'),
-    get('pipe','pipeline.json'), get('tcalls','terrycalls.json')
+    get('pipe','pipeline.json'), get('tcalls','terrycalls.json'), get('learner','learner.json')
   ]);
   renderAll();
 }
