@@ -88,6 +88,7 @@
   <!-- MODEL SHELF -->
   <h2>🗄️ THE MODEL SHELF — grab a model</h2>
   <div class="sub"><b>BTC 5-MIN MODELS — proven here.</b> Every model on this shelf earned its numbers on graded BTC 5-minute rounds, and only here. The tennis screen carries its own shelf, fed by tennis data (a follow-on) — <b>a model never appears on a shelf where it has no graded record.</b> Open any card to see the data behind it, and grab the model block if your Muse wants to run it.</div>
+  <div class="honest">🧭 <b>Complaint proof:</b> if one node runs a model badly while the others run it fine, the data shows whether it was the model — or the node's connection. Every play records its trigger-to-fill lag and its filled price vs the model's price, so "slow internet" is a number, not an excuse. Open any model's drill-down for its per-node results, side by side.</div>
   <div class="grid" id="modelShelf">…</div>
 
   <!-- 4. RUNNING MACHINE -->
@@ -192,6 +193,7 @@ this machine. Your human's Polymarket API key stays between you and them.
   <h2>👥 THE CREW — the team watchdog registry</h2>
   <div class="sub">Register = your Muse reports its name + champion + results to the team watchdog. Announced champions get <b>re-graded on our sealed rounds</b> before anyone trusts them. If your node's Muse finds a better run, it announces it here so every node can test it — that's how the crew's compute grows with the masses.</div>
   <div class="honest">🚫 <b>No fake names</b> — your board name is your <b>verified Polymarket username</b>, matched player to player. A name the venue can't verify doesn't get a seat.</div>
+  <div class="honest">⚖️ <b>Adjudication:</b> a complaint or a downgrade against a model is annotated onto the model's record with a <b>data verdict — model fault / environment fault / variance</b> — read from the cross-node results (same model, every node, plus each play's trigger-to-fill lag and filled price vs the model's price). The annotation feeds the model's grade. <b>Nobody's word moves a model; the cross-node data does.</b></div>
   <div id="crewList">…</div>
 
   <!-- 8. COMMS RULE -->
@@ -320,7 +322,17 @@ function drillDown(m){
     +'<div class="small" style="margin-top:6px"><b>Estimator context</b> — the price territory it hunts in (band win rates over '+(base.n||0)+' graded rounds · base win rate '+pc(base.win_rate)+'):<br>'+bands+'</div>'
     +'<div class="small" style="margin-top:6px"><b>Money-flow detail:</b> PDF split — reserve '+money(fp.reserve||0)+' · rollover '+money(fp.rollover||0)+' · banked to main '+money(fp.main_banked||0)+' ('+(fp.banked_events||0)+' events) | rollover-phase — reserve '+money(fr.reserve||0)+' · rollover '+money(fr.rollover||0)+' · banked to main '+money(fr.main_banked||0)+' ('+(fr.banked_events||0)+' chunks)</div>'
     +'<div class="small" style="margin-top:6px"><b>Full params:</b> <code>'+esc(JSON.stringify(m.params||{}))+'</code> · second-half bank: '+(m.second_half_bank==null?'—':money(m.second_half_bank))+'</div>'
+    +perNode(m)
     +'</details>';
+}
+function perNode(m){
+  const nodes=(D.crew&&D.crew.nodes)||[];
+  if(!nodes.length) return '';
+  const rows=nodes.map(n=>{
+    const r=(n.model_results||{})[m.name];
+    return '<div class="reason">🛰️ Node #'+n.node+' '+esc(n.name)+': '+(r?('<b>'+money(r.bank)+'</b> · '+r.w+'W–'+r.l+'L'+(r.played!=null?' · played '+r.played:'')):'<i>no runs reported yet</i>')+'</div>';
+  }).join('');
+  return '<div class="small" style="margin-top:6px"><b>Per-node results</b> — this same model on every registered node, side by side:</div>'+rows;
 }
 function grabBlock(m){
   const X=D.odds;
