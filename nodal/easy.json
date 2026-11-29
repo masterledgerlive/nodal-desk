@@ -1,11 +1,11 @@
 {
- "built_at": 1795920506,
- "window": "2026-11-29T02:45:00Z",
- "window_ends_in_s": 94,
+ "built_at": 1795921311,
+ "window": "2026-11-29T03:00:00Z",
+ "window_ends_in_s": 189,
  "daemon": {
   "state": "STALLED",
-  "updated": "2026-11-29T02:48:26Z",
-  "chain": 60007,
+  "updated": "2026-11-29T03:03:40Z",
+  "chain": 60029,
   "stall_components": [
    "deploy_cycle",
    "gamelog_refresh_cue",
@@ -14,52 +14,16 @@
   "note": "The live pipeline runs as one AI-free program (nodal/live_daemon.py). A stall shows here and in nodal/daemon_state.json \u2014 no agent run needed."
  },
  "wave": {
-  "state": "FALLING",
-  "plain": "going down and staying down",
-  "drift": -19.3,
-  "range": 19.3,
+  "state": "CLIMBING",
+  "plain": "going up and staying up",
+  "drift": 28.5,
+  "range": 28.5,
   "flips": 0,
-  "open": 59285.335,
-  "last": 59266.07
+  "open": 59298.735,
+  "last": 59327.240000000005
  },
  "chart": {
   "points": [
-   [
-    1795918832,
-    59244.3
-   ],
-   [
-    1795918908,
-    59277.03
-   ],
-   [
-    1795919009,
-    59296.285
-   ],
-   [
-    1795919153,
-    59274.91
-   ],
-   [
-    1795919242,
-    59279.01
-   ],
-   [
-    1795919321,
-    59261.09
-   ],
-   [
-    1795919398,
-    59242.965
-   ],
-   [
-    1795919525,
-    59246.91499999999
-   ],
-   [
-    1795919618,
-    59234.8
-   ],
    [
     1795919723,
     59189.845
@@ -103,20 +67,52 @@
    [
     1795920506,
     59266.07
+   ],
+   [
+    1795920637,
+    59278.665
+   ],
+   [
+    1795920712,
+    59275.53
+   ],
+   [
+    1795920803,
+    59275.285
+   ],
+   [
+    1795920957,
+    59312.045
+   ],
+   [
+    1795921049,
+    59314.3
+   ],
+   [
+    1795921113,
+    59293.86
+   ],
+   [
+    1795921218,
+    59298.735
+   ],
+   [
+    1795921311,
+    59327.240000000005
    ]
   ],
   "bounds": [
-   1795918800,
-   1795919100,
-   1795919400,
    1795919700,
    1795920000,
    1795920300,
-   1795920600
+   1795920600,
+   1795920900,
+   1795921200,
+   1795921500
   ],
-  "open": 59285.335,
-  "wstart": 1795918800,
-  "wend": 1795920600
+  "open": 59298.735,
+  "wstart": 1795919700,
+  "wend": 1795921500
  },
  "models": [
   {
@@ -128,8 +124,8 @@
    "savings": 0.0,
    "graded": 2227,
    "wins": 1774,
-   "call": null,
-   "chance": null,
+   "call": "up",
+   "chance": 0.7823,
    "ask": null,
    "follow": null,
    "sell_text": "Sell when the bid hits 95\u00a2 \u2014 or it rides to the end of the window.",
@@ -139,33 +135,23 @@
   {
    "name": "EARLY",
    "mode": "REAL",
-   "streak": 2,
+   "streak": 0,
    "best": 35,
-   "bank": 143107354.69,
+   "bank": 114747292.68,
    "savings": 412683549.33,
-   "graded": 1861,
+   "graded": 1863,
    "wins": 1466,
-   "call": "down",
-   "chance": 0.6843,
-   "ask": 0.36,
-   "follow": "FIRE",
+   "call": "up",
+   "chance": 0.8871,
+   "ask": null,
+   "follow": null,
    "sell_text": "Take the money at the 88\u00a2 value line \u2014 or it flips once if the wave turns.",
    "sell_mark": 0.88,
-   "payout": {
-    "stake": 0.5,
-    "win": 0.87,
-    "lose": -0.52,
-    "shares": 1.389
-   },
-   "payout_value": {
-    "stake": 0.5,
-    "win": 0.69,
-    "lose": -0.52,
-    "shares": 1.389
-   },
-   "value_hit": false,
+   "payout": null,
+   "payout_value": null,
+   "value_hit": true,
    "flipped": false,
-   "flip_state": "FLIP ARMED \u2014 one flip can still come before this window ends"
+   "flip_state": "VALUE TAKEN \u2014 banked at the 88% line; a flip can still come"
   },
   {
    "name": "RIPTIDE",
@@ -176,7 +162,7 @@
    "savings": 89526.48,
    "graded": 535,
    "wins": 253,
-   "call": null,
+   "call": "up",
    "chance": null,
    "ask": null,
    "sell_text": "It gets out by itself: +5\u00a2 profit, the model dropping under 50%, or the window ending.",
@@ -184,33 +170,29 @@
    "payout": null,
    "in_play": false,
    "plays": 0,
-   "seeded": false
+   "seeded": true
   }
  ],
  "tells": [
   {
-   "text": "No live order-book read this window \u2014 the book feed only runs inside RIPTIDE's windows, and we don't guess.",
-   "src": "order book (no poll yet)"
+   "text": "The order book leans one way \u2014 ladder imbalance 0.56 out of 1.00.",
+   "src": "order book (RIPTIDE poll, this window)"
   },
   {
-   "text": "The price barely moved in the last two minutes \u2014 the wave is resting.",
+   "text": "All the models that have called are pointing the same way: UP.",
+   "src": "the sealed calls"
+  },
+  {
+   "text": "The price jumped $29 in the last two minutes \u2014 a real push, not a drift.",
    "src": "price trail (last 2 minutes)"
+  },
+  {
+   "text": "RIPTIDE has its seed and is watching for a dip of 4\u00a2 or more to jump in.",
+   "src": "RIPTIDE sealed seed"
   }
  ],
- "happening": "Bitcoin is FALLING \u2014 going down and staying down (-19 dollars this window). EARLY says BUY DOWN. 1 minutes 34 seconds left in the window.",
+ "happening": "Bitcoin is CLIMBING \u2014 going up and staying up (+29 dollars this window). PLAIN says BUY UP; EARLY says BUY UP; RIPTIDE says BUY UP. 3 minutes 09 seconds left in the window.",
  "history": [
-  {
-   "window": "2026-11-29T02:05:00Z",
-   "result": "up",
-   "plain": false,
-   "early": null
-  },
-  {
-   "window": "2026-11-29T02:10:00Z",
-   "result": "down",
-   "plain": true,
-   "early": true
-  },
   {
    "window": "2026-11-29T02:15:00Z",
    "result": "up",
@@ -222,6 +204,18 @@
    "result": "up",
    "plain": null,
    "early": true
+  },
+  {
+   "window": "2026-11-29T02:45:00Z",
+   "result": "up",
+   "plain": null,
+   "early": false
+  },
+  {
+   "window": "2026-11-29T02:50:00Z",
+   "result": "up",
+   "plain": null,
+   "early": false
   }
  ],
  "ruler": "How the wave word is picked (the desk's ruler, from this window's own price trail): FLAT = moved less than $40 total and ended within $15 of where it started. ROLLERCOASTER = changed direction 3+ times without getting anywhere. CLIMBING / FALLING = ended $15+ above / below the start without whipping back. Book tells come from the order-book ladder RIPTIDE polls \u2014 the desk has no trade-size tape, so this board never claims 'whales'; it says what the book shows."
