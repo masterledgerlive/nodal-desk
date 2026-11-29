@@ -86,6 +86,18 @@
     <div class="small" id="splitNote"></div>
   </div>
 
+  <!-- ENGINE BOARD -->
+  <h2>🏟️ THE ENGINE BOARD — the Top 10, the failures, and everyone still fighting</h2>
+  <div class="sub">Every engine we run lives on this board <b>forever</b> — records are never deleted. Exactly <b>10 active slots</b>: STAKING 5 · SIGNAL 3 · EXIT 2, ranked inside each class first. Champions lead their class, contenders hold slots, newborns get a short probation to prove themselves, fading engines keep grading every cycle and can fight back in, and failed engines stay on the board wearing their failure. When a slot opens and nobody fading can fill it, a newborn is bred from the champion and takes its shot. <b>SIM GRADED — live arming only by David's word.</b> The rows marked LIVE are the ones David already armed.</div>
+  <div class="box" style="margin-top:12px">
+    <b style="font-size:16.5px">🔟 THE ACTIVE SLATE — Top 10 right now</b>
+    <div id="engineSlate" style="margin-top:8px">loading the board…</div>
+    <div class="small" id="engineCounts" style="margin-top:6px"></div>
+  </div>
+  <div id="engineNotes"></div>
+  <div id="engineClasses"></div>
+  <div class="small" id="engineEvents" style="margin-top:8px"></div>
+
   <!-- MODEL SHELF -->
   <h2>🗄️ THE MODEL SHELF — grab a model</h2>
   <div class="sub"><b>BTC 5-MIN MODELS — proven here.</b> Every model on this shelf earned its numbers on graded BTC 5-minute rounds, and only here. The tennis screen carries its own shelf, fed by tennis data (a follow-on) — <b>a model never appears on a shelf where it has no graded record.</b> Open any card to see the data behind it, and grab the model block if your Muse wants to run it.</div>
@@ -200,7 +212,7 @@ this machine. Your human's Polymarket API key stays between you and them.
   <!-- 8. COMMS RULE -->
   <div class="comms">📣 Polymarket chat = predictions only.<br>We speak with real data.</div>
 
-  <div class="foot">THE NEW ENGINE · nodal desk · SIM ONLY — nothing armed, no real money on this page · data: odds.json (the odds calculator + league) · crew.json (the watchdog registry) · playbooks.json (the Suggestion Book) · live market: Polymarket Gamma, the same public feed the desk grades against · back to <a href="btc.html">₿ BTC — EVERYTHING</a> · records are real desk data; gaps are labelled, never filled.</div>
+  <div class="foot">THE NEW ENGINE · nodal desk · SIM ONLY — nothing armed, no real money on this page · data: odds.json (the odds calculator + league) · engines.json (the engine board — registry + Top-10 lifecycle) · crew.json (the watchdog registry) · playbooks.json (the Suggestion Book) · live market: Polymarket Gamma, the same public feed the desk grades against · back to <a href="btc.html">₿ BTC — EVERYTHING</a> · records are real desk data; gaps are labelled, never filled.</div>
 </div>
 
 <script>
@@ -241,6 +253,55 @@ function statusBadge(m){
   if(m.status==='champion') return '<span class="badge b-champ">👑 CHAMPION</span>';
   if(m.status==='challenger') return '<span class="badge b-chal">CHALLENGER</span>';
   return '<span class="badge b-inv">ALSO-RAN</span>';
+}
+
+function ebChip(st){
+  if(st==='CHAMPION') return '<span class="badge b-champ">👑 CHAMPION</span>';
+  if(st==='CONTENDER') return '<span class="badge b-chal">CONTENDER</span>';
+  if(st==='NEWBORN') return '<span class="badge b-sim">NEWBORN</span>';
+  if(st==='FADING') return '<span class="badge b-inv">FADING</span>';
+  if(st==='FAILED') return '<span class="badge b-loss">FAILED</span>';
+  if(st==='RETIRED') return '<span class="badge b-inv">RETIRED</span>';
+  if(st==='BENCHMARK') return '<span class="badge b-sim">THE BAR — NOT OURS</span>';
+  return '<span class="badge b-inv">'+esc(st||'')+'</span>';
+}
+function ebSpark(vals){
+  if(!vals||vals.length<2) return '<span class="small">—</span>';
+  const w=72,h=20,mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),rg=(mx-mn)||1;
+  const pts=vals.map((v,i)=>((i/(vals.length-1))*w).toFixed(1)+','+(h-2-((v-mn)/rg)*(h-4)).toFixed(1)).join(' ');
+  const up=vals[vals.length-1]>=vals[0];
+  return '<svg width="'+w+'" height="'+h+'" style="vertical-align:middle"><polyline fill="none" stroke="'+(up?'var(--up)':'var(--dn)')+'" stroke-width="1.6" points="'+pts+'"/></svg>';
+}
+function ebRow(r){
+  const g=r.grade||{};
+  return '<tr><td><b>'+esc(r.name)+'</b>'+(r.live_note?' <span class="badge b-win">LIVE</span>':'')
+    +'<div class="small">born '+esc((r.born||{}).date||'—')+' · '+esc(r.lineage||'')+'</div></td>'
+    +'<td>'+ebChip(r.status)+'<div class="small">'+esc(r.status_reason||'')+'</div></td>'
+    +'<td>'+esc(g.headline||'UNGRADED — no source artifact this cycle')+(g.stale?' <span class="badge b-inv">STALE</span>':'')
+    +'<div class="small">graded '+esc(etdOf(g.graded_at))+' · source: '+esc(g.source||'—')+'</div></td>'
+    +'<td>'+ebSpark(r.spark)+'</td></tr>';
+}
+function renderEngines(){
+  const X=D.engines; if(!X||!X.classes) return;
+  const slate=X.slate_rows||[];
+  $('engineSlate').innerHTML=slate.map(r=>'<span class="stepchip'+(r.status==='CHAMPION'?' done':'')+'" style="margin:2px 3px;display:inline-block">'+(r.status==='CHAMPION'?'👑 ':'')+esc(r.name)+' <span style="color:var(--dim)">· '+esc(r.class)+'</span></span>').join('');
+  const C=X.counts||{};
+  $('engineCounts').textContent='on the board: '+Object.keys(C).map(k=>C[k]+' '+k).join(' · ')+' · board built '+etdOf(X.built_at)+' · '+(X.scope||'');
+  $('engineNotes').innerHTML=(X.notes||[]).map(n=>'<div class="honest">🧭 '+esc(n)+'</div>').join('');
+  const titles={STAKING:'💰 STAKING — how the money is sized',SIGNAL:'📡 SIGNAL — who calls the direction',EXIT:'🚪 EXIT — how a position gets out'};
+  let html='';
+  (X.bars||[]).length && (html+='');
+  for(const cls of ['STAKING','SIGNAL','EXIT']){
+    const rows=(X.classes[cls]||[]);
+    let body='';
+    if(cls==='SIGNAL'){ body+=(X.bars||[]).map(ebRow).join(''); }
+    body+=rows.map(ebRow).join('');
+    html+='<div class="box" style="margin-top:12px"><b style="font-size:16.5px">'+titles[cls]+'</b>'
+      +'<div style="overflow-x:auto"><table class="mtable"><thead><tr><th>ENGINE</th><th>STATUS</th><th>LATEST GRADE</th><th>TREND</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
+  }
+  $('engineClasses').innerHTML=html;
+  const ev=X.events||[];
+  $('engineEvents').innerHTML=ev.length? '<b>Registry events:</b> '+ev.map(e=>esc(etdOf(e.at))+' — '+esc(e.type)+': '+esc(e.detail)).join(' · ') : '';
 }
 
 function renderScore(){
@@ -484,8 +545,8 @@ async function tickGamma(){
 }
 
 async function loadAll(){
-  await Promise.all([ get('odds','odds.json'), get('micro','microdata.json'), get('terry','terrylive.json'), get('crew','crew.json'), get('playbooks','playbooks.json') ]);
-  renderTicker(); renderScore(); renderShelf(); renderMachine(); renderBefore(); renderNowLane(); renderLater(); renderPlaybooks(); renderCrew();
+  await Promise.all([ get('odds','odds.json'), get('micro','microdata.json'), get('terry','terrylive.json'), get('crew','crew.json'), get('playbooks','playbooks.json'), get('engines','engines.json') ]);
+  renderTicker(); renderScore(); renderEngines(); renderShelf(); renderMachine(); renderBefore(); renderNowLane(); renderLater(); renderPlaybooks(); renderCrew();
 }
 loadAll(); setInterval(loadAll, 30000);
 tickGamma(); setInterval(tickGamma, 5000);
