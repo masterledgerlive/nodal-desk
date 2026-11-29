@@ -805,7 +805,7 @@ function renderMicro(){
       +(r.trigger_mode_used?('<br><span class="small">trigger: '+esc(r.trigger_mode_used)+'</span>'):'')
       +(r.terry_verify?('<br><span class="small">Terry lock verify: <b>'+esc(r.terry_verify)+'</b></span>'):'')
       +(r.flip?('<br><span class="small">flip: held '+esc(r.flip.held_side||'')+' → sell-first-then-flip'+(r.flip.simulated?' (simulated)':(r.flip.executed?' (executed)':''))+'</span>'):'');
-    const inAt=(r.entry_price==null?'—':'<b>'+cents(r.entry_price)+'</b>')+(r.limit_price!=null&&r.limit_price!==r.entry_price?('<br><span class="small">limit '+cents(r.limit_price)+'</span>'):'')+(r.fill_status?('<br><span class="small">'+esc(r.fill_status)+(r.fill_reason?(' — '+esc(r.fill_reason)):'')+'</span>'):'');
+    const inAt=(r.entry_price==null?'—':'<b>'+cents(r.entry_price)+'</b>')+(r.limit_price!=null&&r.limit_price!==r.entry_price?('<br><span class="small">'+(r.side==='down'?('venue limit (effective) '+cents(1-r.limit_price)):('limit '+cents(r.limit_price)))+'</span>'):'')+(r.fill_status?('<br><span class="small">'+esc(r.fill_status)+(r.fill_reason?(' — '+esc(r.fill_reason)):'')+'</span>'):'');
     const won=(r.payout==null?'—':('paid '+m4(r.payout)+'<br><b class="'+(r.profit>=0?'up':'dn')+'">'+(r.profit>=0?'+':'')+m4(r.profit)+'</b>'));
     const split=r.split?('R '+m4(r.split.reserve)+'<br>M '+m4(r.split.main)+'<br>Ro '+m4(r.split.rollover)):(r.loss_from?('<span class="small">loss from R '+m4(r.loss_from.reserve)+' / Ro '+m4(r.loss_from.rollover)+'</span>'):'—');
     let buck='—';
