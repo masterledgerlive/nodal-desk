@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Five-Cent Flip — Cheat Sheet</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:20px;max-width:900px;margin:auto}
+ h1{font-size:22px;margin-bottom:2px} h2{font-size:17px;margin-top:26px;color:#f5c542}
+ .sub{color:#8b949e;font-size:13px}
+ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+ th,td{border:1px solid #30363d;padding:6px 8px;text-align:right}
+ th{background:#161b22;text-align:right} td:first-child,th:first-child{text-align:left}
+ .pos{color:#3fb950}.neg{color:#f85149}.thin{color:#d29922;font-size:12px}
+ .card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:14px;margin:14px 0}
+ b.gold{color:#f5c542}
+</style>
+</head>
+<body>
+<div id="livestrip"></div><script src="livestrip.js"></script>
+<h1>🪙 The Five-Cent Flip — Cheat Sheet</h1>
+<div class="sub">Sim study over 505 recorded 5-minute BTC windows (path data + Gamma settlement truth), built 2026-11-21. All times ET. Stakes shown per $0.05 entry unless noted. Fees at the house priced law. Mid-price sim — live execution differs; that is what the $1 live test is for.</div>
+
+<div class="card">
+<b class="gold">THE HEADLINE:</b> holding a crashed side to settlement <b>loses almost everywhere</b> — the flip itself is too rare (3.6% at 5¢). <b>The money is in the bounce:</b> after a crash to pennies, the cheap side gets back to ~50¢ at some point in the window in about half of all cases, and back to at least ~31–36¢ in 90% of cases. Sell into the bounce, don't pray for the flip.
+</div>
+
+<h2>Global numbers — hold to settlement (per $0.05 entry)</h2>
+<table>
+<tr><th>Entry tier</th><th>Events</th><th>Flip rate</th><th>Expectancy</th><th>Net</th></tr>
+<tr><td>5¢</td><td>223</td><td>3.59%</td><td class="neg">−$0.0174</td><td class="neg">−$3.89</td></tr>
+<tr><td>3¢</td><td>159</td><td>2.52%</td><td class="neg">−$0.0114</td><td class="neg">−$1.82</td></tr>
+<tr><td>2¢</td><td>105</td><td>0.95%</td><td class="neg">−$0.0296</td><td class="neg">−$3.11</td></tr>
+<tr><td>1¢</td><td>14</td><td>0.00%</td><td class="neg">−$0.0534</td><td class="neg">−$0.75</td></tr>
+<tr><td>Ladder 5+2+1¢ ($0.15 max)</td><td>223</td><td>3.59%</td><td class="neg">−$0.0347</td><td class="neg">−$7.74</td></tr>
+</table>
+<div class="sub">1¢ touches are rare (14 in 505 windows) and never flipped in this sample — patience for 1¢ alone is not a strategy here. David's own 19:55Z Nov 21 trade (in at 4¢, would have paid $3.50 on $0.15) is one of the 5¢ tier's 8 chronicled flips.</div>
+
+<h2>The bounce — where the cheap side actually gets back to</h2>
+<table>
+<tr><th>Entry tier</th><th>Median bounce high</th><th>Reached in 90% of cases</th><th>75%</th><th>50%</th></tr>
+<tr><td>5¢</td><td>0.495</td><td>0.355</td><td>0.465</td><td>0.495</td></tr>
+<tr><td>3¢</td><td>0.495</td><td>0.325</td><td>0.455</td><td>0.495</td></tr>
+<tr><td>2¢</td><td>0.495</td><td>0.305</td><td>0.455</td><td>0.495</td></tr>
+<tr><td>1¢</td><td>0.455</td><td>0.035</td><td>0.325</td><td>0.455</td></tr>
+</table>
+
+<h2>Exits that turn it positive (global)</h2>
+<table>
+<tr><th>Rule</th><th>Result</th></tr>
+<tr><td><b>Stake-recovery at 30¢</b> — sell enough at 30¢ to recover the full stake, rest rides free</td><td>Recovers the stake in <b>87–90%</b> of events; expectancy <span class="pos">+$0.013 to +$0.030</span> per event (vs negative for hold-all)</td></tr>
+<tr><td><b>Half-floor</b> — sell half at the 90%-certain bounce level (~31–36¢)</td><td><span class="pos">+$0.11 (5¢) · +$0.20 (3¢) · +$0.27 (2¢)</span> average net per attempt</td></tr>
+<tr><td><b>Parse-out thirds</b> at 25¢/50¢/95¢</td><td><span class="pos">+$0.086 (5¢) · +$0.163 (3¢) · +$0.246 (2¢)</span> per event; ladder parse-out <span class="pos">+$0.224</span></td></tr>
+</table>
+
+<h2>Zones — hold-to-settlement expectancy per $0.05 entry</h2>
+<table>
+<tr><th>Zone</th><th>5¢ (n · flip · exp)</th><th>3¢</th><th>2¢</th><th>Ladder exp</th><th>Best recovery level</th></tr>
+<tr><td><b>EVENING 17–23 ET</b></td><td>47 · 6.4% · <span class="pos">+$0.0105</span></td><td><span class="pos">+$0.0476</span></td><td><span class="pos">+$0.0716</span></td><td><span class="pos">+$0.0376</span></td><td>0.40</td></tr>
+<tr><td>US AFTERNOON 13–16 ET</td><td>21 · 9.5% · <span class="pos">+$0.0419</span></td><td><span class="thin">THIN n=14</span></td><td><span class="thin">THIN n=8</span></td><td><span class="pos">+$0.019</span></td><td>0.30</td></tr>
+<tr><td>OVERNIGHT 00–07 ET</td><td>99 · 2.0% · <span class="neg">−$0.0331</span></td><td><span class="neg">−$0.0305</span></td><td><span class="neg">−$0.0534</span></td><td><span class="neg">−$0.0638</span></td><td>0.30</td></tr>
+<tr><td>US MORNING 08–12 ET</td><td>56 · 1.8% · <span class="neg">−$0.0354</span></td><td><span class="neg">−$0.0534</span></td><td><span class="neg">−$0.0534</span></td><td><span class="neg">−$0.0641</span></td><td>0.30</td></tr>
+<tr><td>HIGH activity</td><td>171 · 3.5% · <span class="neg">−$0.0182</span></td><td><span class="neg">−$0.0124</span></td><td><span class="neg">−$0.0233</span></td><td><span class="neg">−$0.0326</span></td><td>0.30</td></tr>
+<tr><td>LOW activity</td><td>52 · 3.8% · <span class="neg">−$0.0148</span></td><td><span class="neg">−$0.0083</span></td><td><span class="neg">−$0.0534</span></td><td><span class="neg">−$0.0415</span></td><td>0.30</td></tr>
+<tr><td>Down-day</td><td>133 · 3.8% · <span class="neg">−$0.0157</span></td><td><span class="neg">−$0.0024</span></td><td><span class="neg">−$0.0143</span></td><td><span class="neg">−$0.0266</span></td><td>0.30–0.40</td></tr>
+<tr><td>Up-day</td><td>90 · 3.3% · <span class="neg">−$0.020</span></td><td><span class="neg">−$0.026</span></td><td><span class="neg">−$0.0534</span></td><td><span class="neg">−$0.0467</span></td><td>0.30</td></tr>
+</table>
+<div class="sub">Null results, reported as results: HIGH vs LOW activity barely differs; trend (path proxy) splits little. <b>Time of day is the sharpest split in the data</b> — evenings pay, overnight and US mornings bleed. Sample skew note: the recorded windows lean on recent crash/bounce days (314 down-day vs 191 up-day windows).</div>
+
+<h2>⭐ The sweet spot</h2>
+<div class="card">
+<b>EVENING (17–23 ET) · entry at 2¢ · recovery exit at 30–40¢.</b><br>
+Hold expectancy at $0.25 stake: <span class="pos">+$0.358/event</span> (n=20 chronicled, flip rate 5.0%) — and with the stake-recovery exit the global version of this play recovers its stake ~9 times in 10 before settlement even matters.<br>
+<span class="sub">Expectancy scales ~linearly with stake under fixed price rules — the sweet spot is tier × zone; stake is bankroll sizing. Method for the authorized $1.00 live test: evening window, penny entry (≤5¢, 2–3¢ preferred), sell enough at 30¢ to recover the stake, remainder rides to settlement. One test, $1.00 total, then stop and report.</span>
+</div>
+
+<div class="sub">Study files: nodal/fivecent_study.py + phases 2–4; reports fivecent_report{,2,3,4}.json; resolutions cache fivecent_resolutions.json (505/505 windows). Sim only — no real money moved by the study. The $1 live test is separately authorized by David (2026-11-21) and fires once, after the mechanics flag is answered.</div>
+</body>
+</html>
