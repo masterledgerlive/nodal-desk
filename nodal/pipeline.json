@@ -1,12 +1,12 @@
 {
- "built_at": "2026-11-29T06:04:27Z",
- "built_et": "1:04:27 AM ET",
+ "built_at": "2026-11-29T06:05:50Z",
+ "built_et": "1:05:50 AM ET",
  "grain_note": "Price paths: pathwatch polls (~1/min) + EARLY's window samples; this page adds its own 5s Coinbase+Kraken tick while open. Nothing is smoothed or interpolated.",
  "live": {
   "window": "2026-11-29T06:00:00Z",
   "window_et": "1:00 AM\u20131:05 AM ET",
   "open_px": 59562.68,
-  "elapsed_now": 267,
+  "elapsed_now": 350,
   "path": [
    {
     "t": 1795932019,
@@ -42,6 +42,21 @@
     "t": 1795932219,
     "elapsed": 219,
     "px": 59541.92
+   },
+   {
+    "t": 1795932265,
+    "elapsed": 265,
+    "px": 59530.240000000005
+   },
+   {
+    "t": 1795932269,
+    "elapsed": 269,
+    "px": 59538.3
+   },
+   {
+    "t": 1795932309,
+    "elapsed": 309,
+    "px": 59527.24
    }
   ],
   "tape": [
@@ -106,6 +121,18 @@
     "at_et": "1:03:29 AM ET"
    },
    {
+    "who": "EARLY",
+    "kind": "read",
+    "side": "down",
+    "pct": 98.3,
+    "t": 1795932265,
+    "px": 59530.240000000005,
+    "label": "EARLY read",
+    "key": "E-read-1795932265",
+    "elapsed": 265,
+    "at_et": "1:04:25 AM ET"
+   },
+   {
     "who": "TERRY",
     "kind": "lean_harden",
     "side": "up",
@@ -156,8 +183,8 @@
   ],
   "power": {
    "early": {
-    "side": "up",
-    "pct": 50.0,
+    "side": "down",
+    "pct": 98.3,
     "label": "EARLY lean"
    },
    "plain": {
@@ -166,8 +193,8 @@
     "label": "PLAIN \u2014 no read yet"
    },
    "terry": {
-    "side": "up",
-    "pct": 98.8,
+    "side": "uncertain",
+    "pct": 43.0,
     "label": "Terry LEAN"
    },
    "micro": {
@@ -176,19 +203,19 @@
     "label": "in \u2014 fired on Terry's first call"
    },
    "route": {
-    "family": "MIXED",
-    "why": "no single pattern owns this window yet",
-    "agree_side": "up",
-    "agree_n": 2,
+    "family": "FLIP",
+    "why": "the lead has flipped once already this window",
+    "agree_side": "uncertain",
+    "agree_n": 1,
     "agree_of": 2
    }
   },
   "route": {
-   "family": "MIXED",
-   "why": "no single pattern owns this window yet",
-   "n": 679,
-   "plain_hit": 0.769,
-   "early_hit": 0.796,
+   "family": "FLIP",
+   "why": "the lead has flipped once already this window",
+   "n": 361,
+   "plain_hit": 0.389,
+   "early_hit": 0.353,
    "archetype": [
     {
      "elapsed": 0,
@@ -220,19 +247,19 @@
     },
     {
      "elapsed": 210,
-     "rel": -2.24
+     "rel": -1.4
     },
     {
      "elapsed": 240,
-     "rel": -3.07
+     "rel": -1.87
     },
     {
      "elapsed": 270,
-     "rel": -0.07
+     "rel": -1.5
     },
     {
      "elapsed": 300,
-     "rel": -5.08
+     "rel": 2.64
     }
    ]
   },
@@ -297,13 +324,13 @@
    "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 2456 graded windows; centre tilted by (2 x chance - 1) x median |move| $43"
   },
   "forming": {
-   "side": "up",
-   "chance": 0.5,
+   "side": "down",
+   "chance": 0.9827,
    "source": "EARLY lean (no seal yet)",
-   "family": "MIXED",
-   "basis": "no single pattern owns this window yet",
+   "family": "FLIP",
+   "basis": "the lead has flipped once already this window",
    "stamps_at_s": 240,
-   "live_elapsed_s": 267
+   "live_elapsed_s": 350
   }
  },
  "last_graded": {

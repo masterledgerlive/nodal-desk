@@ -373,7 +373,7 @@ function fadeBox(L){
   const warn=f.state==='deep'?'<div class="rowline"><span class="badge b-loss">⚠⚠ CALL FADING — DEEP (under 10%)</span></div>':f.state==='fading'?'<div class="rowline"><span class="badge b-wait">⚠ CALL FADING (under 50%)</span></div>':'<div class="rowline"><span class="badge b-win">CALL HOLDING</span></div>';
   h+='<div class="fadebox '+cls+'"><div class="rowline">Terry first-called <b class="'+(f.fc_side==='up'?'up':'dn')+'">'+sideWord(f.fc_side)+'</b> at <b>'+(f.fc_pct!=null?(+f.fc_pct).toFixed(1)+'%':'—')+'</b> — that side\'s live chance now:</div>'
     +'<div class="chal '+(f.last_chance!=null&&f.last_chance<50?'dn':'up')+'">'+(f.last_chance!=null?(+f.last_chance).toFixed(0)+'%':'—')+'</div>'
-    +(f.min_chance!=null?'<div class="small">lowest since the call: <b>'+(+f.min_chance).toFixed(1)+'%</b>'+(f.depth_pct!=null?' · fade depth '+f.depth_pct+' pts':'')+'</div>':'')
+    +(f.min_chance!=null?'<div class="small">lowest since the call: <b>'+(+f.min_chance).toFixed(1)+'%</b>'+(f.depth_pct!=null?(f.depth_pct>0?' · fade depth '+f.depth_pct+' pts':' · no fade — the chance rose after the call'):'')+'</div>':'')
     +warn
     +(f.lock_side?'<div class="rowline">His LOCK: <b class="'+(f.lock_side==='up'?'up':'dn')+'">'+sideWord(f.lock_side)+'</b>'+(f.lock_pct!=null?' '+(+f.lock_pct).toFixed(1)+'%':'')+' — '+(f.lock_agree?'<b class="up">AGREES with his first call</b>':'<b class="dn">FLIPS against his first call</b>')+'</div>':'<div class="small">His LOCK has not landed yet this window.</div>')
     +comebackLine()+'</div>';
