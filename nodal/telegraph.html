@@ -73,6 +73,10 @@
   .fadebox.fading{border-color:var(--gold);background:#171204}
   .fadebox.deep{border-color:var(--dn);background:#1c0b0b}
   .chal{font-size:30px;font-weight:800;line-height:1.1}
+  .ticket{border:2px dashed var(--gold);border-radius:10px;padding:10px 12px;margin:9px 0;background:#100d06}
+  .ticket .thead{letter-spacing:1.5px;font-size:12px;color:var(--gold);font-weight:800}
+  .ticket .tmain{font-size:16px;line-height:1.55;margin:4px 0}
+  .ticket .stamp{font-size:16px;padding:4px 14px}
 </style>
 </head>
 <body>
@@ -395,6 +399,28 @@ function routePopup(L){
     +'<div class="small" style="margin-top:4px">Its projected continuation for THIS window (dashed teal, anchored at the live price):</div><div class="graphbox" style="margin:4px 0">'+contSvg+'</div>'
     +'<div class="small">Graded history for this route: PLAIN landed <b>'+(r.plain_hit!=null?Math.round(r.plain_hit*100)+'%':'—')+'</b> · EARLY <b>'+(r.early_hit!=null?Math.round(r.early_hit*100)+'%':'—')+'</b> in '+r.n+' windows.</div></div>';
 }
+function ticketHTML(r){
+  // Polymarket-style buy ticket from the lane's OWN record
+  // (microdata rounds = micro_lane_state, read-only). Filled price
+  // is the venue entry_price — never the signal ask. Missing
+  // fields are marked, never filled in.
+  if(!r||r.status!=='PLAYED') return '';
+  const miss=[];
+  const priceC=r.entry_price!=null?Math.round(r.entry_price*100)+'¢':(miss.push('filled price'),'—');
+  const fillEt=r.decided_at?(ETS.format(new Date(r.decided_at))+' ET'):(miss.push('fill time'),'—');
+  const shares=r.shares!=null?r.shares:(miss.push('shares'),'—');
+  const oid=r.order_id||(miss.push('order id'),'—');
+  let stamp;
+  if(r.result==='WIN') stamp='<span class="badge b-win stamp">🎟 WIN — payout '+(r.payout!=null?money(r.payout):'—')+' · profit '+(r.profit!=null?('+'+money(r.profit)):'—')+'</span>';
+  else if(r.result==='LOSS') stamp='<span class="badge b-loss stamp">🎟 LOSS — '+(r.profit!=null?money(r.profit):'—')+'</span>';
+  else stamp='<span class="badge b-wait stamp">🎟 RIDING — settles at window close</span>';
+  return '<div class="ticket"><div class="thead">🎟 MICRO LANE — BUY TICKET · VERIFIED FILL</div>'
+    +'<div class="tmain"><b class="'+(r.side==='up'?'up':'dn')+'" style="font-size:21px">'+(r.side==='up'?'▲ UP':'▼ DOWN')+'</b> · stake <b>'+(r.stake!=null?money(r.stake):'$0.20')+'</b> · filled @ <b>'+priceC+'</b> · '+shares+' shares'+(r.cost!=null?' (cost '+money(r.cost)+')':'')+'</div>'
+    +'<div class="small">filled '+fillEt+' · order '+esc(oid)+(r.fill_status?' · fill: '+esc(r.fill_status):'')+'</div>'
+    +'<div style="margin-top:6px">'+stamp+'</div>'
+    +(miss.length?'<div class="small" style="margin-top:4px">not in the lane record: '+esc(miss.join(', '))+' — shown as missing, not filled in.</div>':'')
+    +'</div>';
+}
 function renderPipeNext(){
   const el=$('btcNext'), P=D.pipe; if(!P||!P.next) return;
   const L=P.live||{}, N=P.next, pred=N.prediction, fm=N.forming||{};
@@ -435,6 +461,11 @@ function renderPipeLive(){
     +'<div class="graphbox">'+graphSVG({path, target:L.open_px, markers:OV?markersOf(L.tape,false):[], elapsedNow})+'</div>';
   if(pred){ h+='<div class="basis"><b>THE CALL BEING GRADED:</b> stamped '+esc(pred.issued_et||'')+', before this window opened — <b class="'+(pred.side==='up'?'up':'dn')+'">'+sideWord(pred.side)+'</b> at '+Math.round(pred.chance*100)+'% · route '+esc(pred.family||'—')+'<br><span class="small">'+esc(pred.basis||'')+'</span></div>'; }
   else { h+='<div class="basis"><b>THE CALL BEING GRADED:</b> no stamped prediction exists for this window — the stamp feed began 2026-11-29 and this window predates a stamp landing. Nothing is back-filled; the graded card will say so.</div>'; }
+  const rounds=(D.micro&&D.micro.rounds)||[];
+  const tr=rounds.find(r=>r.window===L.window&&r.status==='PLAYED');
+  const latest=rounds.filter(r=>r.status==='PLAYED').reduce((a,b)=>!a||(b.window||'')>(a.window||'')?b:a,null);
+  if(tr){ h+='<div class="small" style="letter-spacing:1.5px;margin-top:10px">🎟 THE BUY TICKET — THIS WINDOW\'S FILL, THE MOMENT IT VERIFIED</div>'+ticketHTML(tr); }
+  else if(latest){ h+='<div class="small" style="letter-spacing:1.5px;margin-top:10px">🎟 LAST BUY TICKET — '+esc(latest.window_et||'')+' (this window: no fill yet)</div>'+ticketHTML(latest); }
   h+='<div class="small" style="letter-spacing:1.5px;margin-top:8px">⚡ POWER BARS — LIVE CONFIDENCE, AS NAMED</div>'+powerBars(L.power)
     +'<div class="small" style="letter-spacing:1.5px;margin-top:10px">📼 THE CALL TAPE — EVERY CALL, AT THE MOMENT IT WAS MADE</div>'+tapeList(L.tape,false)
     +(OV?routePopup(L):'')
@@ -709,7 +740,7 @@ function renderMicro(){
       const tline=(nm,t)=>'<br><span class="small">TRIG '+nm+': '+(t.would_fire?('<b>FIRED</b> '+(t.fire_at_et||'')+' @ '+(t.ask==null?'—':cents(t.ask))+' → '+t.result+' '+(t.pnl==null?'':((t.pnl>=0?'+':'')+m4(t.pnl)))):('no fire'+(t.reason?(' — '+esc(t.reason)):'')))+'</span>';
       sim+=tline('first call', tf2)+tline('lock', tl2)+tline('ours', to2);
     }
-    return '<tr><td><b>'+esc(r.window_et||'')+'</b><br>'+badge(r)+(r.side?('<br><b class="'+(r.side==='up'?'up':'dn')+'">'+sideWord(r.side)+'</b>'):'')+(r.settlement_side?('<br><span class="small">settled '+sideWord(r.settlement_side)+'</span>'):'')+'</td>'
+    return '<tr><td><b>'+esc(r.window_et||'')+'</b><br>'+badge(r)+(r.side?('<br><b class="'+(r.side==='up'?'up':'dn')+'">'+sideWord(r.side)+'</b>'):'')+(r.settlement_side?('<br><span class="small">settled '+sideWord(r.settlement_side)+'</span>'):'')+(r.status==='PLAYED'?ticketHTML(r):'')+'</td>'
       +'<td>'+made+'</td><td>'+matched+'</td><td>'+inAt+'</td><td>'+m4(r.stake)+'</td>'
       +'<td>'+won+'</td><td>'+split+'</td><td>'+buck+'</td><td>'+sim+'</td>'
       +'<td>'+(r.learn?esc(r.learn):'—')+'</td></tr>';
