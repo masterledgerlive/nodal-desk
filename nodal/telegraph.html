@@ -105,6 +105,9 @@
 
   <h2>🔍 DOUBLE VERIFY — TERRY MATCH — 5-MIN ONLY <span style="font-size:13px">(not his 15m or 1h desks)</span></h2>
   <div class="box" id="terryLive" style="margin-bottom:10px">…</div>
+  <div class="box" id="terryCalls" style="margin-bottom:10px">…</div>
+  <div class="box" id="ourSetups" style="margin-bottom:10px">…</div>
+  <div class="box" id="ourCalls" style="margin-bottom:10px">…</div>
   <div class="sub" style="margin-bottom:8px"><b>5-minute desk only</b> — this section never mixes in Terry's 15m or 1h calls. Our call on top, <b>Terry's call directly below it</b> — timestamped, with his % and how far into the window he called it. Terry calls every 5 minutes at terrycalls.com and his LOCK record is the one to beat; when his LOCK lands on the same side as our unanimous vote, that's the double verify. His CALL line is the early/risky line and is labelled as such.</div>
   <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
   <div class="box" id="terrySim" style="margin-bottom:10px">…</div>
@@ -584,6 +587,82 @@ function renderRecord(){
   $('recList').innerHTML=plays.length?plays.map(p=>'<div class="play">'+p.html+'</div>').join(''):'<div class="play">No correct plays on the current feeds yet — the list fills as plays grade.</div>';
 }
 // ================= TERRY MATCH — DOUBLE VERIFY =================
+// ================= OUR RECORD BOOK (terrycalls.json, David 2026-11-29) =================
+function verdictBadge(v){
+  if(v==='RIGHT') return '<span class="badge b-win">RIGHT</span>';
+  if(v==='WRONG') return '<span class="badge b-loss">WRONG</span>';
+  return '<span class="badge b-wait">PENDING</span>';
+}
+function laneCell(L){
+  if(!L) return '<span style="color:var(--dim)">lane — not running yet</span>';
+  if(L.state==='PLAYED'){
+    const c=(L.fill==null?'—':Math.round(L.fill*100)+'¢');
+    if(L.result==='WIN') return 'lane <b class="up">PLAYED @'+c+' · WIN +'+money(L.profit||0)+'</b>';
+    if(L.result==='LOSS') return 'lane <b class="dn">PLAYED @'+c+' · LOSS '+money(L.profit||0)+'</b>';
+    return 'lane <b>PLAYED @'+c+'</b> · settling…';
+  }
+  if(L.state==='NO_FILL') return 'lane <b class="flat">NO_FILL</b>';
+  if(L.state==='NO_PLAY') return 'lane <b class="flat">NO_PLAY</b>';
+  if(L.state==='PENDING') return 'lane <b class="flat">PENDING</b>';
+  return 'lane —';
+}
+function renderTerryCalls(){
+  const X=D.tcalls; if(!X||!X.recent) return;
+  const P=X.perf||{}, h=P.h24||{}, a=P.all||{}, Ln=X.lane||{};
+  const pc=x=>x==null?'—':x+'%';
+  let s='<b class="t">📞 TERRY — RECENT CALLS · THIS DESK · 24H</b>';
+  s+='<div class="small" style="margin-bottom:4px">His first calls, in his terminal\'s own layout — but graded by OUR ledger. We are the verifier: no grade here comes from his site.</div>';
+  s+='<div class="rowline">FIRST CALLS · last 24h: <b>'+(h.graded||0)+' graded · '+(h.w||0)+'W–'+(h.l||0)+'L · '+pc(h.pct)+' RIGHT</b>'+(h.pending?' · '+h.pending+' awaiting settlement truth':'')+'</div>';
+  s+='<div class="rowline">FIRST CALLS · all-time (our ledger): <b>'+(a.graded||0)+' graded · '+(a.w||0)+'W–'+(a.l||0)+'L · '+pc(a.pct)+' RIGHT</b></div>';
+  s+='<div class="rowline">OUR LANE on his calls (real money, $0.20 flat): <b>'+(Ln.settled||0)+' played · '+(Ln.w||0)+'W–'+(Ln.l||0)+'L · '+pc(Ln.pct)+'</b> · net <b>'+money(Ln.net||0)+'</b> · '+(Ln.per_call==null?'—':(Ln.per_call>=0?'+':'')+money(Ln.per_call))+' per played call'+(Ln.no_fill?' · '+Ln.no_fill+' no-fill':'')+(Ln.in_flight?' · '+Ln.in_flight+' in flight':'')+'</div>';
+  const rows=X.recent.slice(0,40);
+  s+='<div style="max-height:360px;overflow-y:auto;margin-top:6px;border-top:1px solid var(--line)">';
+  s+=rows.map(r=>{
+    const t=r.at?ET.format(new Date(r.at)):ET.format(new Date(r.window));
+    const side=r.side==='up'?'<b class="up">▲ UP</b>':'<b class="dn">▼ DOWN</b>';
+    return '<div class="trow"><span class="tt">'+t+'</span> '+side+' <span>'+(r.pct==null?'—':r.pct)+'%</span> '+verdictBadge(r.verdict)+' <span class="small">'+laneCell(r.lane)+'</span></div>';
+  }).join('');
+  s+='</div>';
+  if(X.recent.length>rows.length) s+='<div class="small">newest '+rows.length+' of '+X.recent.length+' first calls captured in the last 24h</div>';
+  s+='<div class="small">'+esc(X.method||'')+'</div>';
+  $('terryCalls').innerHTML=s;
+}
+function setupRow(label, h, a, extra){
+  const c=x=>x?('<td><b>'+x.n+'</b></td><td>'+x.w+'W–'+x.l+'L</td><td><b>'+(x.pct==null?'—':x.pct)+'%</b></td>'):'<td>—</td><td>—</td><td>—</td>';
+  return '<tr><td>'+label+(extra||'')+'</td>'+c(h)+c(a)+'</tr>';
+}
+function renderOurBook(){
+  const X=D.tcalls; if(!X||!X.setups) return;
+  const S=X.setups, g=(k,sc)=>S[k]&&S[k][sc];
+  let s='<b class="t">🏆 PERFORMANCE BY SETUP · OUR ENGINES</b>';
+  s+='<table class="mtable"><thead><tr><th>SETUP</th><th colspan="3">LAST 24H — N · W–L · % RIGHT</th><th colspan="3">ALL-TIME — N · W–L · % RIGHT</th></tr></thead><tbody>';
+  s+=setupRow('EARLY — final call', g('early_final','h24'), g('early_final','all'));
+  s+=setupRow('EARLY — first read <span class="small">(pre-prediction)</span>', g('early_pre','h24'), g('early_pre','all'));
+  s+=setupRow('PLAIN — final call', g('plain_final','h24'), g('plain_final','all'));
+  s+=setupRow('TERRY — first call', g('terry_first','h24'), g('terry_first','all'));
+  s+=setupRow('TERRY — lock', g('terry_lock','h24'), g('terry_lock','all'));
+  const ma=g('micro','all');
+  s+=setupRow('MICRO LANE — real money <span class="small">(played only)</span>', g('micro','h24'), ma, (ma&&ma.net!=null)?' <span class="small">· net '+money(ma.net)+'</span>':'');
+  s+='</tbody></table>';
+  s+='<div class="small">MICRO LANE birthday: live since '+esc(X.micro_birthday||'')+' — its record starts there, on real fills only. Engine all-time rows carry the full ledger depth (Nov 14 onward).</div>';
+  s+='<div class="small">'+esc(X.setups_method||'')+'</div>';
+  $('ourSetups').innerHTML=s;
+  const rows=(X.engines_recent||[]).slice(0,40);
+  let t='<b class="t">🎯 OUR ENGINES — RECENT CALLS · 24H</b>';
+  if(!rows.length) t+='<div class="play">No engine seals captured in the last 24h.</div>';
+  else{
+    t+='<div style="max-height:360px;overflow-y:auto;margin-top:6px;border-top:1px solid var(--line)">';
+    t+=rows.map(r=>{
+      const tt=r.at?ET.format(new Date(r.at)):ET.format(new Date(r.window));
+      const side=r.side==='up'?'<b class="up">▲ UP</b>':'<b class="dn">▼ DOWN</b>';
+      return '<div class="trow"><span class="tt">'+tt+'</span> <b>'+esc(r.engine)+'</b> '+side+' <span>'+(r.pct==null?'—':r.pct)+'%</span> '+verdictBadge(r.verdict)+'</div>';
+    }).join('');
+    t+='</div>';
+    if((X.engines_recent||[]).length>rows.length) t+='<div class="small">newest '+rows.length+' of '+X.engines_recent.length+' engine seals in the last 24h</div>';
+  }
+  $('ourCalls').innerHTML=t;
+}
+
 function renderTerry(){
   const T=D.terry; if(!T) return;
   const tr=T.tracker20||{}, rec=T.terry_record||{}, L=rec.locks||{}, C=rec.calls||{};
@@ -771,13 +850,13 @@ async function terryLivePoll(){
 }
 setInterval(terryLivePoll, 15000); terryLivePoll();
 // ================= LOADERS =================
-function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); if(D.pipe) renderPipe(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
+function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); if(D.pipe) renderPipe(); renderTerryCalls(); renderOurBook(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
 async function loadAll(){
   await Promise.all([
     get('portal','btcportal.json'), get('early','earlydata.json'), get('calls','callsdata.json'),
     get('findings','snapshot_findings.json'), get('arena','arenadata.json'), get('games','gamesdata.json'),
     get('tennisreal','tennisrealdata.json'), get('terry','terrymatch.json'), get('micro','microdata.json'),
-    get('pipe','pipeline.json')
+    get('pipe','pipeline.json'), get('tcalls','terrycalls.json')
   ]);
   renderAll();
 }
