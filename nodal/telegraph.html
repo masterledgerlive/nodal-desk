@@ -81,6 +81,7 @@
   </div>
 
   <h2>🔍 DOUBLE VERIFY — TERRY MATCH — 5-MIN ONLY <span style="font-size:13px">(not his 15m or 1h desks)</span></h2>
+  <div class="box" id="terryLive" style="margin-bottom:10px">…</div>
   <div class="sub" style="margin-bottom:8px"><b>5-minute desk only</b> — this section never mixes in Terry's 15m or 1h calls. Our call on top, <b>Terry's call directly below it</b> — timestamped, with his % and how far into the window he called it. Terry calls every 5 minutes at terrycalls.com and his LOCK record is the one to beat; when his LOCK lands on the same side as our unanimous vote, that's the double verify. His CALL line is the early/risky line and is labelled as such.</div>
   <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
   <div class="box" id="terrySim" style="margin-bottom:10px">…</div>
@@ -460,6 +461,7 @@ function renderMicro(){
     +'<div class="rowline">Pot <b style="color:var(--gold)">'+m4(M.pot)+'</b> of '+m4(M.pot_start)+' start · stake now <b>'+m4(M.stake_now)+'</b> (pot ÷ 10) · ride to settlement — no 95c exit, no flip</div>'
     +'<div class="rowline">Buckets, kept separate: 🏦 Reserve <b>'+m4(B.reserve)+'</b> · 🔄 Rollover <b>'+m4(B.rollover)+'</b> · 🏛️ Main bank (skimmed out of the pot) <b>'+m4(B.main)+'</b></div>'
     +'<div class="rowline">Record: <b>'+(R.w||0)+'W–'+(R.l||0)+'L</b>'+(R.win_pct==null?'':' · win '+R.win_pct+'%')+' · played '+(R.played||0)+' · stack-only '+(R.stack_only||0)+' · no-play '+(R.no_play||0)+' · no-fill '+(R.no_fill||0)+' · rounds logged '+(R.rounds||0)+'</div>'
+    +'<div class="rowline">🎯 <b>TRIGGER: Terry calls → we execute (first call)</b> — the instant his FIRST CALL hits the live socket, the lane fires on his side with <b>pre-staged params</b> · no stack condition, no ceiling from our side (his call already embeds his ≤88c discipline) · his LOCK is recorded, never a gate · reaction lag measured per round below</div>'
     +'<div class="small">'+esc(M.rule||'')+'</div>';
   const S=M.speed_vs_truth||{};
   const bandLine=(label,st)=>{
@@ -471,13 +473,22 @@ function renderMicro(){
     if(!st||!st.n) return '';
     return '<div class="rowline">'+label+': <b>'+(st.acc==null?'—':st.acc)+'%</b> over '+Number(st.n).toLocaleString('en-US')+' graded · avg '+(st.avg_seconds_in==null?'—':st.avg_seconds_in)+'s in</div>';
   };
+  const RT=M.ratio||{};
+  const ratioLine=(RT.both80&&RT.both80.n)?('<div class="rowline" style="margin-top:6px">📐 <b>THE RATIO</b> — EARLY+PLAIN both ≥80% agree: <b>'+RT.both80.acc+'%</b> ('+RT.both80.w+'W–'+RT.both80.l+'L) · both ≥90%: <b>'+(RT.both90.acc==null?'—':RT.both90.acc)+'%</b> ('+RT.both90.w+'W–'+RT.both90.l+'L) — our lock-grade truth at ~'+(RT.both80.avg_agree_s==null?'138':RT.both80.avg_agree_s)+'s, no Terry needed.</div>'):'';
+  const LG=M.league||[];
+  const leagueHtml=LG.length?('<div style="margin-top:6px"><div class="rowline">🏆 <b>MODEL LEAGUE</b> — every model graded against settlement, live rounds added as we age (rounds seen: '+(LG[0].rounds_seen||0)+')</div>'
+    +'<table class="mtable"><thead><tr><th>MODEL</th><th>HISTORY</th><th>LIVE</th><th>COMBINED</th><th>AVG FIRE</th><th>AVG ASK</th></tr></thead><tbody>'
+    +LG.map(m=>'<tr><td>'+esc(m.name)+'</td><td>'+m.hist.w+'W–'+m.hist.l+'L ('+(m.hist.win_pct==null?'—':m.hist.win_pct)+'%)</td><td>'+m.live.w+'W–'+m.live.l+'L</td><td><b>'+m.combined.w+'W–'+m.combined.l+'L · '+(m.combined.win_pct==null?'—':m.combined.win_pct)+'%</b> · n '+Number(m.combined.n).toLocaleString('en-US')+'</td><td>'+(m.hist.avg_fire_s==null?'—':m.hist.avg_fire_s+'s')+'</td><td>'+(m.hist.avg_ask==null?'—':cents(m.hist.avg_ask))+'</td></tr>').join('')
+    +'</tbody></table></div>'):'';
   $('microSpeed').innerHTML =
     '<div class="rowline" style="font-size:16.5px">⚡ OUR SPEED vs TRUTH — refining our models against Terry\'s two stages</div>'
     +bandLine('🌅 EARLY (ours)', S.early)
     +bandLine('₿ PLAIN (ours)', S.plain)
-    +tLine('🎯 Terry CALL (his early / risky stage)', S.terry_call)
+    +tLine('📣 Terry LEAN / FIRST CALL (his early stage)', S.terry_call)
     +tLine('🔒 Terry LOCK (the benchmark)', S.terry_lock)
-    +'<div class="rowline" style="margin-top:4px"><b>'+esc(S.learn||'')+'</b></div>';
+    +'<div class="rowline" style="margin-top:4px"><b>'+esc(S.learn||'')+'</b></div>'
+    +ratioLine
+    +leagueHtml;
   const rows=M.rounds||[];
   if(!rows.length){ $('microRounds').innerHTML='<div class="play">No micro rounds logged yet — the lane records every round from its start, played or not.</div>'; return; }
   const badge=r=>{
@@ -488,15 +499,22 @@ function renderMicro(){
     if(r.status==='POT_DONE') return '<span class="badge b-loss">POT DONE</span>';
     return '<span class="badge b-wait">NO PLAY</span>';
   };
+  const askOf=a=>(a&&a.price!=null)?('<b>'+cents(a.price)+'</b> <span class="small">('+(a.source==='lane_live_read'?'lane read':'sealed obs')+')</span>'):'—';
   const body=rows.map(r=>{
     const s=r.signals||{};
     let lockLine=msig('🔒 LOCK', s.terry_lock, true);
     if(s.terry_lock&&s.terry_lock.created_at){ try{ lockLine+=' · at '+ETS.format(new Date(s.terry_lock.created_at)); }catch(e){} }
-    const callLine=s.terry_call?('<br><span class="small">'+msig('🎯 his CALL', s.terry_call, true)+'</span>'):'';
-    const matched=msig('🌅 EARLY', s.early, false)+'<br>'+msig('₿ PLAIN', s.plain, false)+'<br>'+lockLine+callLine
+    lockLine+='<br><span class="small">ask at LOCK '+askOf(r.ask_at_lock)+(r.price_run_cents!=null?(' · waiting cost <b>'+(r.price_run_cents>=0?'+':'')+r.price_run_cents+'c</b> vs first call'):'')+'</span>';
+    const callLine=s.terry_call?('<br><span class="small">'+msig('📣 LEAN · FIRST CALL', s.terry_call, true)+' · ask then '+askOf(r.ask_at_first_call)+(r.agreement_at_first_call?(' · ours at that moment: <b>'+esc(r.agreement_at_first_call)+'</b>'):'')+'</span>'):'';
+    const pocket=(r.ours_pocket&&r.ours_pocket!=='none')?('<br><span class="small">🎯 OURS-FAST pocket <b>'+(r.ours_pocket==='both90'?'BOTH ≥90%':'BOTH ≥80%')+'</b>'+(r.ours_agree_at_s!=null?(' · agreed '+r.ours_agree_at_s+'s in'):'')+' · ask then '+askOf(r.ask_at_ours_agree)+'</span>'):'';
+    const matched=msig('🌅 EARLY', s.early, false)+'<br>'+msig('₿ PLAIN', s.plain, false)+'<br>'+lockLine+callLine+pocket
       +(r.ballot?('<br><span class="small">house ballot: '+esc(r.ballot.result||'—')+'</span>'):'')
       +((r.btc_open!=null)?('<br><span class="small">BTC open $'+Number(r.btc_open).toLocaleString('en-US')+' · index at entry '+(r.index_at_entry==null?'—':'$'+Number(r.index_at_entry).toLocaleString('en-US'))+' · gap '+(r.gap_at_entry==null?'—':((r.gap_at_entry>=0?'+$':'−$')+Math.abs(r.gap_at_entry)))+'</span>'):'');
-    const made=(r.call_made_et?esc(r.call_made_et):'—')+(r.agreement_elapsed_s!=null?('<br><span class="small">agreement complete '+r.agreement_elapsed_s+'s in</span>'):'');
+    const rx=r.reaction?('<br><span class="small">⚡ LOCK printed '+esc(r.reaction.lock_print_et||'')+' → lane decided <b>'+(r.reaction.lag_s==null?'—':r.reaction.lag_s)+'s</b> later'+(r.prestaged?' · premade ✓':'')+'</span>'):'';
+    const made=(r.call_made_et?esc(r.call_made_et):'—')+(r.agreement_elapsed_s!=null?('<br><span class="small">agreement complete '+r.agreement_elapsed_s+'s in</span>'):'')+rx
+      +(r.trigger_mode_used?('<br><span class="small">trigger: '+esc(r.trigger_mode_used)+'</span>'):'')
+      +(r.terry_verify?('<br><span class="small">Terry lock verify: <b>'+esc(r.terry_verify)+'</b></span>'):'')
+      +(r.flip?('<br><span class="small">flip: held '+esc(r.flip.held_side||'')+' → sell-first-then-flip'+(r.flip.simulated?' (simulated)':(r.flip.executed?' (executed)':''))+'</span>'):'');
     const inAt=(r.entry_price==null?'—':'<b>'+cents(r.entry_price)+'</b>')+(r.fill_status?('<br><span class="small">'+esc(r.fill_status)+(r.fill_reason?(' — '+esc(r.fill_reason)):'')+'</span>'):'');
     const won=(r.payout==null?'—':('paid '+m4(r.payout)+'<br><b class="'+(r.profit>=0?'up':'dn')+'">'+(r.profit>=0?'+':'')+m4(r.profit)+'</b>'));
     const split=r.split?('R '+m4(r.split.reserve)+'<br>M '+m4(r.split.main)+'<br>Ro '+m4(r.split.rollover)):(r.loss_from?('<span class="small">loss from R '+m4(r.loss_from.reserve)+' / Ro '+m4(r.loss_from.rollover)+'</span>'):'—');
@@ -505,7 +523,12 @@ function renderMicro(){
       buck='<span class="small">R '+m4(r.buckets_after.reserve)+' · M '+m4(r.buckets_after.main)+' · Ro '+m4(r.buckets_after.rollover)+'</span>';
       if(r.record_after) buck+='<br><span class="small">record '+r.record_after.w+'W–'+r.record_after.l+'L'+(r.record_after.win_pct==null?'':' ('+r.record_after.win_pct+'%)')+'</span>';
     }
-    const sim=(r.sim20_pnl!=null)?('<span class="small">flat $20: <b>'+(r.sim20_pnl>=0?'+':'')+money(r.sim20_pnl)+'</b><br>bank÷10: stake '+money(r.sim10_stake)+' → '+(r.sim10_pnl>=0?'+':'')+money(r.sim10_pnl)+' (bank '+money(r.sim10_bank_after)+')</span>'):'<span class="small">—</span>';
+    let sim=(r.sim20_pnl!=null)?('<span class="small">flat $20: <b>'+(r.sim20_pnl>=0?'+':'')+money(r.sim20_pnl)+'</b><br>bank÷10: stake '+money(r.sim10_stake)+' → '+(r.sim10_pnl>=0?'+':'')+money(r.sim10_pnl)+' (bank '+money(r.sim10_bank_after)+')</span>'):'<span class="small">—</span>';
+    if(r.trigger){
+      const tf2=r.trigger.first_call||{}, tl2=r.trigger.lock||{}, to2=r.trigger.ours||{};
+      const tline=(nm,t)=>'<br><span class="small">TRIG '+nm+': '+(t.would_fire?('<b>FIRED</b> '+(t.fire_at_et||'')+' @ '+(t.ask==null?'—':cents(t.ask))+' → '+t.result+' '+(t.pnl==null?'':((t.pnl>=0?'+':'')+m4(t.pnl)))):('no fire'+(t.reason?(' — '+esc(t.reason)):'')))+'</span>';
+      sim+=tline('first call', tf2)+tline('lock', tl2)+tline('ours', to2);
+    }
     return '<tr><td><b>'+esc(r.window_et||'')+'</b><br>'+badge(r)+(r.side?('<br><b class="'+(r.side==='up'?'up':'dn')+'">'+sideWord(r.side)+'</b>'):'')+(r.settlement_side?('<br><span class="small">settled '+sideWord(r.settlement_side)+'</span>'):'')+'</td>'
       +'<td>'+made+'</td><td>'+matched+'</td><td>'+inAt+'</td><td>'+m4(r.stake)+'</td>'
       +'<td>'+won+'</td><td>'+split+'</td><td>'+buck+'</td><td>'+sim+'</td>'
@@ -513,6 +536,29 @@ function renderMicro(){
   }).join('');
   $('microRounds').innerHTML='<div style="overflow-x:auto"><table class="mtable"><thead><tr><th>ROUND</th><th>CALL MADE</th><th>MATCHED CALL</th><th>IN @</th><th>STAKE</th><th>WON</th><th>SPLIT → R / MAIN / RO</th><th>BUCKETS AFTER</th><th>SIMS, SAME WINDOW</th><th>LEARN</th></tr></thead><tbody>'+body+'</tbody></table></div>';
 }
+// ================= TERRY LIVE STRIP (polls terrylive.json every 15s) =================
+async function terryLivePoll(){
+  const el=$('terryLive'); if(!el) return;
+  try{
+    const r=await fetch('terrylive.json?t='+Date.now(), {cache:'no-store'});
+    if(!r.ok){ el.innerHTML='<div class="rowline">📡 TERRY LIVE — feed unavailable</div>'; return; }
+    const T=await r.json();
+    const builtEp=T.built_at?Date.parse(T.built_at)/1000:0;
+    const stale=!builtEp||(Date.now()/1000-builtEp>180);
+    const sw=s=>s==='up'?'<b class="up">UP</b>':s==='down'?'<b class="dn">DOWN</b>':'<b>'+esc(String(s||'—').toUpperCase())+'</b>';
+    let h='<div class="rowline" style="font-size:16.5px">📡 TERRY LIVE — '+esc(T.window_et||'')+(stale?' · <b style="color:var(--gold)">FEED STALE</b> <span class="small">(last snapshot '+esc(T.built_et||'—')+')</span>':' · <span class="small">snapshot '+esc(T.built_et||'—')+'</span>')+'</div>';
+    const L=T.lean||{};
+    h+='<div class="rowline">LEAN '+sw(L.side)+' '+(L.probability==null?'—':L.probability)+'%'+(L.since_et?(' <span class="small">since '+esc(L.since_et)+'</span>'):'')+'</div>';
+    const F=T.first_call;
+    h+='<div class="rowline">'+(F?('FIRST CALL '+sw(F.side)+' '+(F.probability==null?'—':F.probability)+'% @ '+(F.ask==null?'—':cents(F.ask))+' — '+esc(F.at_et||'')):'FIRST CALL — <span class="small">not yet this window</span>')+'</div>';
+    const K=T.lock;
+    h+='<div class="rowline">'+(K?('LOCK '+sw(K.side)+' '+(K.probability==null?'—':K.probability)+'% — '+esc(K.at_et||'')):'LOCK — <span class="small">not yet this window</span>')+'</div>';
+    const W=T.last_window;
+    if(W) h+='<div class="rowline small">last window '+esc(W.window_et||'')+': LOCK '+sw(W.lock_side)+' '+(W.lock_pct==null?'—':W.lock_pct)+'%'+(W.result_side?(' → settled '+sw(W.result_side)):'')+'</div>';
+    el.innerHTML=h;
+  }catch(e){ /* keep last render */ }
+}
+setInterval(terryLivePoll, 15000); terryLivePoll();
 // ================= LOADERS =================
 function renderAll(){ renderStrip(); renderBtcLast(); renderBtcLive(); renderBtcNext(); renderTerry(); renderMicro(); renderTennis(); renderRecord(); }
 async function loadAll(){

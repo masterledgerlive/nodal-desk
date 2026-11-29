@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-29T04:31:17Z",
+ "built_at": "2026-11-29T04:45:01Z",
  "mode": "PREVIEW",
  "pot_start": 1.33,
  "pot": 1.33,
@@ -15,16 +15,18 @@
   "win_pct": null,
   "played": 0,
   "stack_only": 0,
-  "no_play": 2,
+  "no_play": 3,
   "no_fill": 0,
-  "rounds": 2
+  "rounds": 3
  },
  "split": {
   "reserve": 0.5,
   "main": 0.25,
   "rollover": 0.25
  },
- "rule": "MICRO TEST \u2014 David's $1.33 Polymarket pot, hard cap. A round plays only when EARLY + PLAIN + Terry's 5m LOCK all land on the same side; entry at the moment full agreement completes, ride to settlement (no 95c exit, no flip). Stake = pot/10; a win's profit splits 50% reserve / 25% main bank / 25% rollover; losses come out of the reserve first. PREVIEW until MICRO-ARMED exists \u2014 preview rounds use the live ask as the would-be entry and simulated splits.",
+ "rule": "MICRO TEST \u2014 David's $1.33 Polymarket pot, hard cap. HEADLINE: the TERRY TRIGGER \u2014 pre-staged (premade) buy/sell params at window open, fired off Terry's live socket the instant his 5m LOCK prints, when EARLY + PLAIN agree with it and the live ask is \u226488c; reaction lag is measured per round. The 'ours' trigger (EARLY+PLAIN both \u226580% agreement) is the recorded challenger. Ride to settlement (no 95c exit); sell-first-then-flip if the lane holds the opposite side. Stake = pot/10; a win's profit splits 50% reserve / 25% main bank / 25% rollover; losses come out of the reserve first. PREVIEW until MICRO-ARMED exists \u2014 preview rounds use the live ask as the would-be entry and simulated splits.",
+ "trigger_mode": "first_call",
+ "ask_ceiling": 0.88,
  "speed_vs_truth": {
   "early": {
    "n": 1869,
@@ -92,7 +94,309 @@
   },
   "learn": "PLAIN at \u226590% chance is already lock-grade truth ~60s before Terry locks \u2014 the refinement target is pulling that read earlier."
  },
+ "ratio": {
+  "both80": {
+   "w": 317,
+   "l": 11,
+   "n": 328,
+   "acc": 96.6,
+   "avg_agree_s": 138
+  },
+  "both90": {
+   "w": 115,
+   "l": 0,
+   "n": 115,
+   "acc": 100.0,
+   "avg_agree_s": 140
+  }
+ },
+ "league": [
+  {
+   "key": "both90",
+   "name": "BOTH \u226590 agree",
+   "hist": {
+    "w": 115,
+    "l": 0,
+    "n": 115,
+    "win_pct": 100.0,
+    "avg_fire_s": 139.59,
+    "avg_ask": 0.71
+   },
+   "live": {
+    "w": 0,
+    "l": 0,
+    "n": 0
+   },
+   "combined": {
+    "w": 115,
+    "l": 0,
+    "n": 115,
+    "win_pct": 100.0
+   },
+   "rounds_seen": 3
+  },
+  {
+   "key": "micro",
+   "name": "BOTH agree + Terry LOCK (micro signal)",
+   "hist": {
+    "w": 852,
+    "l": 25,
+    "n": 877,
+    "win_pct": 97.1,
+    "avg_fire_s": 181.65,
+    "avg_ask": 0.65
+   },
+   "live": {
+    "w": 0,
+    "l": 0,
+    "n": 0
+   },
+   "combined": {
+    "w": 852,
+    "l": 25,
+    "n": 877,
+    "win_pct": 97.1
+   },
+   "rounds_seen": 3
+  },
+  {
+   "key": "both80",
+   "name": "BOTH \u226580 agree (champion)",
+   "hist": {
+    "w": 317,
+    "l": 11,
+    "n": 328,
+    "win_pct": 96.6,
+    "avg_fire_s": 138.27,
+    "avg_ask": 0.68
+   },
+   "live": {
+    "w": 0,
+    "l": 0,
+    "n": 0
+   },
+   "combined": {
+    "w": 317,
+    "l": 11,
+    "n": 328,
+    "win_pct": 96.6
+   },
+   "rounds_seen": 3
+  },
+  {
+   "key": "tlock",
+   "name": "Terry LOCK alone (benchmark)",
+   "hist": {
+    "w": 3226,
+    "l": 115,
+    "n": 3341,
+    "win_pct": 96.6,
+    "avg_fire_s": 199.69,
+    "avg_ask": 0.65
+   },
+   "live": {
+    "w": 1,
+    "l": 0,
+    "n": 1
+   },
+   "combined": {
+    "w": 3227,
+    "l": 115,
+    "n": 3342,
+    "win_pct": 96.6
+   },
+   "rounds_seen": 3
+  },
+  {
+   "key": "plain90",
+   "name": "PLAIN \u226590 alone",
+   "hist": {
+    "w": 304,
+    "l": 12,
+    "n": 316,
+    "win_pct": 96.2,
+    "avg_fire_s": 143.45,
+    "avg_ask": 0.69
+   },
+   "live": {
+    "w": 0,
+    "l": 0,
+    "n": 0
+   },
+   "combined": {
+    "w": 304,
+    "l": 12,
+    "n": 316,
+    "win_pct": 96.2
+   },
+   "rounds_seen": 3
+  },
+  {
+   "key": "early90",
+   "name": "EARLY \u226590 alone",
+   "hist": {
+    "w": 158,
+    "l": 12,
+    "n": 170,
+    "win_pct": 92.9,
+    "avg_fire_s": 109.68,
+    "avg_ask": 0.7
+   },
+   "live": {
+    "w": 0,
+    "l": 0,
+    "n": 0
+   },
+   "combined": {
+    "w": 158,
+    "l": 12,
+    "n": 170,
+    "win_pct": 92.9
+   },
+   "rounds_seen": 3
+  },
+  {
+   "key": "early80",
+   "name": "EARLY \u226580 alone",
+   "hist": {
+    "w": 426,
+    "l": 52,
+    "n": 478,
+    "win_pct": 89.1,
+    "avg_fire_s": 107.51,
+    "avg_ask": 0.67
+   },
+   "live": {
+    "w": 0,
+    "l": 0,
+    "n": 0
+   },
+   "combined": {
+    "w": 426,
+    "l": 52,
+    "n": 478,
+    "win_pct": 89.1
+   },
+   "rounds_seen": 3
+  },
+  {
+   "key": "tcall",
+   "name": "Terry FIRST CALL alone",
+   "hist": {
+    "w": 2395,
+    "l": 636,
+    "n": 3031,
+    "win_pct": 79.0,
+    "avg_fire_s": 129.26,
+    "avg_ask": 0.64
+   },
+   "live": {
+    "w": 0,
+    "l": 0,
+    "n": 0
+   },
+   "combined": {
+    "w": 2395,
+    "l": 636,
+    "n": 3031,
+    "win_pct": 79.0
+   },
+   "rounds_seen": 3
+  }
+ ],
  "rounds": [
+  {
+   "window": "2026-11-29T04:25:00Z",
+   "window_et": "11:25 PM\u201311:30 PM ET",
+   "side": null,
+   "status": "NO_PLAY",
+   "armed": false,
+   "decided_at": "2026-11-29T04:40:07Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": null,
+    "terry_lock": {
+     "side": "down",
+     "pct": 98.5,
+     "seconds_in": 153,
+     "created_at": "2026-11-29T04:27:33Z",
+     "seq": 60270,
+     "seal_ts": "2026-11-29T04:29:35+0000"
+    }
+   },
+   "ballot": {
+    "result": "NO_BALLOT",
+    "side": "down"
+   },
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": null,
+   "stake": null,
+   "shares": null,
+   "cost": null,
+   "fill_status": "not_played",
+   "fill_reason": "Terry locked but our stack never formed",
+   "order_id": null,
+   "settlement_side": "down",
+   "result": null,
+   "payout": null,
+   "profit": null,
+   "split": null,
+   "loss_from": null,
+   "buckets_after": null,
+   "record_after": null,
+   "learn": null,
+   "sealed_play": false,
+   "sealed_settle": false,
+   "terry_first_call": null,
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": null,
+   "ask_at_first_call": null,
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": null,
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": false,
+     "reason": "Terry made no first call this window",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": "11:27:33 PM ET",
+     "fire_elapsed_s": 153,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": null,
+   "flip": null,
+   "prestaged": false
+  },
   {
    "window": "2026-11-29T04:20:00Z",
    "window_et": "11:20 PM\u201311:25 PM ET",
@@ -138,7 +442,37 @@
    "record_after": null,
    "learn": null,
    "sealed_play": false,
-   "sealed_settle": false
+   "sealed_settle": false,
+   "ours_pocket": "none",
+   "trigger": {
+    "first_call": {
+     "would_fire": false,
+     "reason": "Terry made no first call this window",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   }
   },
   {
    "window": "2026-11-29T04:15:00Z",
@@ -180,7 +514,37 @@
    "record_after": null,
    "learn": null,
    "sealed_play": false,
-   "sealed_settle": false
+   "sealed_settle": false,
+   "ours_pocket": "none",
+   "trigger": {
+    "first_call": {
+     "would_fire": false,
+     "reason": "Terry made no first call this window",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   }
   }
  ],
  "started_at": "2026-11-29T04:18:42Z"
