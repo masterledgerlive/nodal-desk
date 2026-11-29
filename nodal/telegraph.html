@@ -75,6 +75,7 @@
   <div class="sub" style="margin-bottom:8px"><b>5-minute desk only</b> — this section never mixes in Terry's 15m or 1h calls. Our call on top, <b>Terry's call directly below it</b> — timestamped, with his % and how far into the window he called it. Terry calls every 5 minutes at terrycalls.com and his LOCK record is the one to beat; when his LOCK lands on the same side as our unanimous vote, that's the double verify. His CALL line is the early/risky line and is labelled as such.</div>
   <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
   <div class="box" id="terrySim" style="margin-bottom:10px">…</div>
+  <div class="box" id="terryLoss" style="margin-bottom:10px">…</div>
   <div id="terryRows"></div>
 
   <h2>🎾 TENNIS — THE CURRENT MATCH PLAY</h2>
@@ -384,6 +385,24 @@ function renderTerry(){
       +'<div class="rowline">Road to $200: <b>'+(S.progress_to_200_pct==null?'—':S.progress_to_200_pct)+'%</b> there · projected '+(S.projected_total_cycles_to_200||'—')+' total 5-min cycles · about '+(S.projected_remaining_cycles==null?'—':S.projected_remaining_cycles)+' cycles to go</div>'
       +spark
       +'<div class="small">'+esc(S.rule||'')+'</div>';
+  }
+  const LS=T.loss_study||{};
+  if(LS.bands){
+    const num=x=>(x==null?'—':Number(x).toLocaleString('en-US'));
+    const bandLines=LS.bands.map(b=>'<div class="rowline">stated <b>'+esc(b.band)+'%</b> — '+num(b.n)+' locks · <b>'+b.losses+' losses</b> · '+(b.loss_pct==null?'—':b.loss_pct)+'% loss rate</div>').join('');
+    const dir=(LS.direction||[]).map(d=>' <b class="'+(d.side==='up'?'up':'dn')+'">'+sideWord(d.side)+'</b> '+d.losses+' of '+num(d.n)+' ('+(d.loss_pct==null?'—':d.loss_pct)+'%)').join(' ·');
+    const ft=LS.filter_test||{}, cl=LS.clustering||{}, pv=LS.prev_dir||{};
+    $('terryLoss').innerHTML =
+      '<div class="rowline" style="font-size:16.5px">🔬 WHY THE LOSSES HAPPEN — LOSS STUDY <span class="small">(all graded 5m locks)</span></div>'
+      +'<div class="small" style="margin:2px 0 4px">Loss rate by Terry\'s stated %:</div>'
+      +bandLines
+      +'<div class="rowline" style="margin-top:6px"><b>'+(LS.losses_under_97?LS.losses_under_97.n:'—')+' of '+(LS.losses_under_97?LS.losses_under_97.of:'—')+' losses came under 97% stated</b> · his average stated %: wins '+(LS.avg_pct_wins==null?'—':LS.avg_pct_wins)+'% vs losses '+(LS.avg_pct_losses==null?'—':LS.avg_pct_losses)+'%</div>'
+      +'<div class="rowline">Timing: average seconds into the window — wins '+(LS.avg_sec_wins==null?'—':LS.avg_sec_wins)+'s vs losses '+(LS.avg_sec_losses==null?'—':LS.avg_sec_losses)+'s · <b>'+esc(LS.timing_verdict||'')+'</b></div>'
+      +'<div class="rowline">Direction split — losses:'+dir+'</div>'
+      +'<div class="rowline">Previous window\'s direction before a loss: same '+(pv.same==null?'—':pv.same)+' · flipped '+(pv.flipped==null?'—':pv.flipped)+' · <b>'+esc(pv.verdict||'')+'</b></div>'
+      +'<div class="rowline">Clustering: only <b>'+(cl.followed_within_3==null?'—':cl.followed_within_3)+' of '+(cl.of==null?'—':cl.of)+' losses</b> were followed by another loss within 3 plays · worst loss streak ever: <b>'+(cl.worst_streak==null?'—':cl.worst_streak)+'</b></div>'
+      +'<div class="rowline">Filter test: sitting out every lock under 97% would have caught <b>'+(ft.catches==null?'—':ft.catches)+' of '+(ft.losses_total==null?'—':ft.losses_total)+' losses</b> but sacrificed <b>'+num(ft.sacrificed_wins)+' of '+num(ft.wins_total)+' wins</b> — per-play profit <b>'+money(ft.filtered_per_play)+'</b> vs <b>'+money(ft.unfiltered_per_play)+'</b> unfiltered (at $20 flat, his % as price)</div>'
+      +'<div class="rowline" style="margin-top:4px"><b>'+esc(LS.verdict||'')+'</b></div>';
   }
   const rows=T.windows||[];
   if(!rows.length){ $('terryRows').innerHTML='<div class="play">No windows on the Terry Match feed yet.</div>'; return; }
