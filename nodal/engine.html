@@ -317,6 +317,12 @@ function runnersOf(m){
   s+= champs.length? '<br>'+champs.join('<br>') : '<br><span class="small">no crew node has adopted it yet — the first outside seat is open</span>';
   return s;
 }
+function broughtLine(m){
+  const B=(D.odds||{}).brought_split; if(!B||!B.models) return '';
+  const bm=B.models[m.name]; if(!bm) return '';
+  const row=(bm.rows||[]).find(r=>r.total===17); if(!row) return '';
+  return '<div class="small" style="margin-top:6px"><b>🎒 Player split:</b> Bring $17 → runs on '+money(row.unit)+' + 2 replays in the piggy ('+money(row.piggy_start)+' saved): <b>'+(row.survived?'SURVIVED all 100 rounds':'DIED at round '+row.died_round)+'</b> · lives used '+row.lives_used+' of 3 · final bank '+money(row.final_bank)+' + piggy '+money(row.final_piggy)+'</div>';
+}
 function drillDown(m){
   const X=D.odds, E=X.estimator||{}, T=E.transitions||{}, base=T.base||{};
   const lines=(X.why||[]).filter(w=>(w.reasons||{})[m.name]).slice().reverse();
@@ -327,6 +333,7 @@ function drillDown(m){
     +'<div class="small" style="margin-top:6px"><b>Its recent why-feed lines:</b></div>'+whyHtml
     +'<div class="small" style="margin-top:6px"><b>Estimator context</b> — the price territory it hunts in (band win rates over '+(base.n||0)+' graded rounds · base win rate '+pc(base.win_rate)+'):<br>'+bands+'</div>'
     +'<div class="small" style="margin-top:6px"><b>Money-flow detail:</b> PDF split — reserve '+money(fp.reserve||0)+' · rollover '+money(fp.rollover||0)+' · banked to main '+money(fp.main_banked||0)+' ('+(fp.banked_events||0)+' events) | rollover-phase — reserve '+money(fr.reserve||0)+' · rollover '+money(fr.rollover||0)+' · banked to main '+money(fr.main_banked||0)+' ('+(fr.banked_events||0)+' chunks)</div>'
+    +broughtLine(m)
     +'<div class="small" style="margin-top:6px"><b>Full params:</b> <code>'+esc(JSON.stringify(m.params||{}))+'</code> · second-half bank: '+(m.second_half_bank==null?'—':money(m.second_half_bank))+'</div>'
     +perNode(m)
     +'</details>';
