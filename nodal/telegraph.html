@@ -74,6 +74,7 @@
   <h2>🔍 DOUBLE VERIFY — TERRY MATCH — 5-MIN ONLY <span style="font-size:13px">(not his 15m or 1h desks)</span></h2>
   <div class="sub" style="margin-bottom:8px"><b>5-minute desk only</b> — this section never mixes in Terry's 15m or 1h calls. Our call on top, <b>Terry's call directly below it</b> — timestamped, with his % and how far into the window he called it. Terry calls every 5 minutes at terrycalls.com and his LOCK record is the one to beat; when his LOCK lands on the same side as our unanimous vote, that's the double verify. His CALL line is the early/risky line and is labelled as such.</div>
   <div class="box" id="terryTracker" style="margin-bottom:10px">…</div>
+  <div class="box" id="terrySim" style="margin-bottom:10px">…</div>
   <div id="terryRows"></div>
 
   <h2>🎾 TENNIS — THE CURRENT MATCH PLAY</h2>
@@ -366,6 +367,24 @@ function renderTerry(){
     '<div class="rowline" style="font-size:16.5px">Terry $20 rollover (SIM, 5m locks only): bank <b style="color:var(--gold)">'+money(tr.rollover_bank)+'</b> · flat P/L <b>'+money(tr.flat_pnl)+'</b> · <b>'+(tr.w||0)+'W–'+(tr.l||0)+'L</b> · hit '+(tr.hit_pct==null?'—':tr.hit_pct)+'% · over '+(tr.plays||0)+' graded locks — math at his stated % as price; hypothetical, not a real position.</div>'
     +'<div class="rowline">TerryCalls record — LOCKs: <b>'+(L.w||0)+'W–'+(L.l||0)+'L</b> of '+(L.graded||0)+' graded ('+(L.hit_pct==null?'—':L.hit_pct)+'% hit) · CALLs (risky line): <b>'+(C.w||0)+'W–'+(C.l||0)+'L</b> of '+(C.graded||0)+' graded ('+(C.hit_pct==null?'—':C.hit_pct)+'% hit)</div>'
     +'<div class="small">'+esc(tr.rule||'')+'</div>';
+  const S=T.sim_bank10||{};
+  if(S.plays){
+    const eq=S.equity||[];
+    let spark='';
+    if(eq.length>1){
+      const bs=eq.map(p=>p.bank), mn=Math.min.apply(null,bs), mx=Math.max.apply(null,bs), rg=(mx-mn)||1;
+      const pts=eq.map((p,i)=>((i/(eq.length-1))*300).toFixed(1)+','+(46-((p.bank-mn)/rg)*42).toFixed(1)).join(' ');
+      spark='<svg viewBox="0 0 300 50" preserveAspectRatio="none" style="width:100%;height:50px;display:block;margin-top:6px" aria-label="bank/10 simulator equity curve"><polyline points="'+pts+'" fill="none" stroke="var(--gold)" stroke-width="1.6"/></svg>'
+        +'<div class="small">equity curve — play 1 → play '+S.plays+' · low '+money(mn)+' · high '+money(mx)+'</div>';
+    }
+    $('terrySim').innerHTML =
+      '<div class="rowline" style="font-size:16.5px">🏦 BANK÷10 SIMULATOR (SIM — no real money): bank <b style="color:var(--gold)">'+money(S.bank_now)+'</b> · stake now <b>'+money(S.stake_now)+'</b> · started at '+money(S.start_bank)+'</div>'
+      +'<div class="rowline">Worst dip <b>'+money(S.min_bank)+'</b> (play '+(S.worst_dip_cycle||'—')+') — a loss never takes more than a tenth of the bank · '+(S.plays||0)+' graded 5m locks replayed · growth '+(S.growth_per_play_pct==null?'—':S.growth_per_play_pct)+'%/play</div>'
+      +'<div class="potbar"><i style="width:'+Math.min(100,S.progress_to_200_pct||0)+'%"></i></div>'
+      +'<div class="rowline">Road to $200: <b>'+(S.progress_to_200_pct==null?'—':S.progress_to_200_pct)+'%</b> there · projected '+(S.projected_total_cycles_to_200||'—')+' total 5-min cycles · about '+(S.projected_remaining_cycles==null?'—':S.projected_remaining_cycles)+' cycles to go</div>'
+      +spark
+      +'<div class="small">'+esc(S.rule||'')+'</div>';
+  }
   const rows=T.windows||[];
   if(!rows.length){ $('terryRows').innerHTML='<div class="play">No windows on the Terry Match feed yet.</div>'; return; }
   $('terryRows').innerHTML = rows.map(w=>{
