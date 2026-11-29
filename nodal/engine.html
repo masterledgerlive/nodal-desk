@@ -285,6 +285,7 @@ function modelRule(m){
     case 'target': return 'aims +'+((p.target_frac||0)*100)+'% of bank per play; the stake is solved backward — stake = target × price ÷ (1 − price) — so the payout is known before the bet.';
     case 'zerorisk': return 'zero-risk all-in: the whole bank ONLY when the estimated chance of losing is under '+Math.round((p.thresh||0)*100)+'%; otherwise it does not bet at all.';
     case 'pct': return 'percentage-of-the-outcome: stake = bank × estimated win% × '+p.factor+'.';
+    case 'rarity': return 'rarity pricing: the stake grows as losing gets rarer — stake = bank × '+p.base_frac+' × (base loss rate ÷ current loss odds)^'+p.expo+', floored at $0.05 and capped at '+Math.round((p.cap||0)*100)+'% of bank'+(p.every_round?'; fires EVERY round — a poor round just shrinks to the floor instead of sitting out.':'; sits out when there is no edge.');
     default: return 'params '+JSON.stringify(p);
   }
 }
@@ -301,6 +302,7 @@ function modelLev(m){
     case 'target': return 'Works at any bank; the solved stake runs ~'+((p.target_frac||0)*0.73/0.27*100).toFixed(1)+'% of bank at price 0.73 — small, steady bites.'+dd;
     case 'zerorisk': return 'Needs patience, not size: it almost never fires, but when it does the whole bank must be available.'+dd;
     case 'pct': return 'The stake grows with the factor ×'+p.factor+' — at high factors a few losses bite deep, so the bank must be sized for that.'+dd;
+    case 'rarity': return 'Works at any bank; one play never risks more than '+Math.round((p.cap||0)*100)+'% of it, and the smallest play is a $0.05 floor bet.'+(p.every_round?' It never sits out, so the bank must tolerate the $0.05 drip on the worst rounds.':'')+dd;
     default: return 'See the params.'+dd;
   }
 }
