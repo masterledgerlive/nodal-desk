@@ -1,11 +1,11 @@
 {
- "built_at": 1796008651,
- "window": "2026-11-30T03:15:00Z",
- "window_ends_in_s": 149,
+ "built_at": 1796010418,
+ "window": "2026-11-30T03:45:00Z",
+ "window_ends_in_s": 182,
  "daemon": {
   "state": "STALLED",
-  "updated": "2026-11-30T03:17:30Z",
-  "chain": 63598,
+  "updated": "2026-11-30T03:50:45Z",
+  "chain": 63737,
   "stall_components": [
    "deploy_cycle",
    "gamelog_refresh_cue",
@@ -14,77 +14,73 @@
   "note": "The live pipeline runs as one AI-free program (nodal/live_daemon.py). A stall shows here and in nodal/daemon_state.json \u2014 no agent run needed."
  },
  "wave": {
-  "state": "FLAT",
-  "plain": "going up and down in place \u2014 resting",
-  "drift": -0.1,
-  "range": 0.1,
+  "state": "CLIMBING",
+  "plain": "going up and staying up",
+  "drift": 144.1,
+  "range": 144.1,
   "flips": 0,
-  "open": 60429.770000000004,
-  "last": 60429.67
+  "open": 60364.1,
+  "last": 60508.2
  },
  "chart": {
   "points": [
    [
-    1796007005,
-    60378.115
+    1796008924,
+    60445.385
    ],
    [
-    1796007134,
-    60427.18
+    1796009077,
+    60422.14
    ],
    [
-    1796007368,
-    60399.3
+    1796009266,
+    60283.565
    ],
    [
-    1796007541,
-    60365.545
+    1796009465,
+    60250.065
    ],
    [
-    1796007644,
-    60375.155
+    1796009644,
+    60271.77
    ],
    [
-    1796007742,
-    60399.56
+    1796009820,
+    60252.335
    ],
    [
-    1796007968,
-    60365.685
+    1796009990,
+    60242.935
    ],
    [
-    1796008074,
-    60402.115
+    1796010203,
+    60301.6
    ],
    [
-    1796008268,
-    60386.235
+    1796010286,
+    60349.3
    ],
    [
-    1796008403,
-    60378.604999999996
+    1796010351,
+    60364.1
    ],
    [
-    1796008501,
-    60429.770000000004
-   ],
-   [
-    1796008651,
-    60429.67
+    1796010418,
+    60508.2
    ]
   ],
   "bounds": [
-   1796007000,
-   1796007300,
-   1796007600,
-   1796007900,
-   1796008200,
-   1796008500,
-   1796008800
+   1796008800,
+   1796009100,
+   1796009400,
+   1796009700,
+   1796010000,
+   1796010300,
+   1796010600
   ],
-  "open": 60429.770000000004,
-  "wstart": 1796007000,
-  "wend": 1796008800
+  "open": 60364.1,
+  "wstart": 1796008800,
+  "wend": 1796010600
  },
  "models": [
   {
@@ -96,8 +92,8 @@
    "savings": 0.0,
    "graded": 2338,
    "wins": 1861,
-   "call": null,
-   "chance": null,
+   "call": "up",
+   "chance": 0.983,
    "ask": null,
    "follow": null,
    "sell_text": "Sell when the bid hits 95\u00a2 \u2014 or it rides to the end of the window.",
@@ -113,17 +109,17 @@
    "savings": 434137797.08,
    "graded": 1889,
    "wins": 1489,
-   "call": null,
-   "chance": null,
+   "call": "up",
+   "chance": 0.9877,
    "ask": null,
    "follow": null,
    "sell_text": "Take the money at the 88\u00a2 value line \u2014 or it flips once if the wave turns.",
    "sell_mark": 0.88,
    "payout": null,
    "payout_value": null,
-   "value_hit": false,
+   "value_hit": true,
    "flipped": false,
-   "flip_state": "NO FLIP COMING \u2014 EARLY has not called this window"
+   "flip_state": "VALUE TAKEN \u2014 banked at the 88% line; a flip can still come"
   },
   {
    "name": "RIPTIDE",
@@ -134,7 +130,7 @@
    "savings": 89526.48,
    "graded": 536,
    "wins": 253,
-   "call": null,
+   "call": "up",
    "chance": null,
    "ask": null,
    "sell_text": "It gets out by itself: +5\u00a2 profit, the model dropping under 50%, or the window ending.",
@@ -142,16 +138,28 @@
    "payout": null,
    "in_play": false,
    "plays": 0,
-   "seeded": false
+   "seeded": true
   }
  ],
  "tells": [
   {
-   "text": "No live order-book read this window \u2014 the book feed only runs inside RIPTIDE's windows, and we don't guess.",
-   "src": "order book (no poll yet)"
+   "text": "The order book behind RIPTIDE's side is stacked hard \u2014 ladder imbalance 0.98 out of 1.00. One side is pushing much harder than the other.",
+   "src": "order book (RIPTIDE poll, this window)"
+  },
+  {
+   "text": "All the models that have called are pointing the same way: UP.",
+   "src": "the sealed calls"
+  },
+  {
+   "text": "The price jumped $144 in the last two minutes \u2014 a real push, not a drift.",
+   "src": "price trail (last 2 minutes)"
+  },
+  {
+   "text": "RIPTIDE has its seed and is watching for a dip of 4\u00a2 or more to jump in.",
+   "src": "RIPTIDE sealed seed"
   }
  ],
- "happening": "Bitcoin is FLAT \u2014 going up and down in place \u2014 resting (-0 dollars this window). No model has called yet this window; they usually speak 2\u20133 minutes in. 2 minutes 29 seconds left in the window.",
+ "happening": "Bitcoin is CLIMBING \u2014 going up and staying up (+144 dollars this window). PLAIN says BUY UP; EARLY says BUY UP; RIPTIDE says BUY UP. 3 minutes 02 seconds left in the window.",
  "history": [
   {
    "window": "2026-11-30T02:35:00Z",
