@@ -1,58 +1,33 @@
 {
- "built_at": 1796081572,
- "window": "2026-11-30T23:30:00Z",
- "window_ends_in_s": 128,
+ "built_at": 1796082479,
+ "window": "2026-11-30T23:45:00Z",
+ "window_ends_in_s": 121,
  "daemon": {
   "state": "STALLED",
-  "updated": "2026-11-30T23:32:52Z",
-  "chain": 66573,
+  "updated": "2026-11-30T23:51:11Z",
+  "chain": 66606,
   "stall_components": [
+   "btc5",
+   "btc5_flow",
    "btc_arena",
    "deploy_cycle",
    "gamelog_refresh_cue",
-   "trail_blob"
+   "trail_blob",
+   "fast_tick"
   ],
   "note": "The live pipeline runs as one AI-free program (nodal/live_daemon.py). A stall shows here and in nodal/daemon_state.json \u2014 no agent run needed."
  },
  "wave": {
   "state": "CLIMBING",
   "plain": "going up and staying up",
-  "drift": 58.5,
-  "range": 58.5,
+  "drift": 28.1,
+  "range": 28.1,
   "flips": 0,
-  "open": 59467.520000000004,
-  "last": 59526.035
+  "open": 59594.91,
+  "last": 59623.015
  },
  "chart": {
   "points": [
-   [
-    1796079961,
-    59517.065
-   ],
-   [
-    1796080069,
-    59541.065
-   ],
-   [
-    1796080249,
-    59480.81
-   ],
-   [
-    1796080406,
-    59518.505000000005
-   ],
-   [
-    1796080478,
-    59542.395000000004
-   ],
-   [
-    1796080553,
-    59605.524999999994
-   ],
-   [
-    1796080657,
-    59671.84
-   ],
    [
     1796080872,
     59641.69
@@ -76,33 +51,57 @@
    [
     1796081572,
     59526.035
+   ],
+   [
+    1796081742,
+    59592.165
+   ],
+   [
+    1796081820,
+    59646.545
+   ],
+   [
+    1796082151,
+    59666.75
+   ],
+   [
+    1796082297,
+    59669.81
+   ],
+   [
+    1796082382,
+    59594.91
+   ],
+   [
+    1796082479,
+    59623.015
    ]
   ],
   "bounds": [
-   1796079900,
-   1796080200,
-   1796080500,
    1796080800,
    1796081100,
    1796081400,
-   1796081700
+   1796081700,
+   1796082000,
+   1796082300,
+   1796082600
   ],
-  "open": 59467.520000000004,
-  "wstart": 1796079900,
-  "wend": 1796081700
+  "open": 59594.91,
+  "wstart": 1796080800,
+  "wend": 1796082600
  },
  "models": [
   {
    "name": "PLAIN",
    "mode": "REAL",
-   "streak": 6,
+   "streak": 8,
    "best": 22,
    "bank": 656167809.67,
    "savings": 0.0,
-   "graded": 2447,
-   "wins": 1949,
+   "graded": 2449,
+   "wins": 1951,
    "call": "up",
-   "chance": 0.8087,
+   "chance": 0.6638,
    "ask": null,
    "follow": null,
    "sell_text": "Sell when the bid hits 95\u00a2 \u2014 or it rides to the end of the window.",
@@ -139,7 +138,7 @@
    "savings": 89526.48,
    "graded": 537,
    "wins": 253,
-   "call": null,
+   "call": "up",
    "chance": null,
    "ask": null,
    "sell_text": "It gets out by itself: +5\u00a2 profit, the model dropping under 50%, or the window ending.",
@@ -147,33 +146,33 @@
    "payout": null,
    "in_play": false,
    "plays": 0,
-   "seeded": false
+   "seeded": true
   }
  ],
  "tells": [
   {
-   "text": "No live order-book read this window \u2014 the book feed only runs inside RIPTIDE's windows, and we don't guess.",
-   "src": "order book (no poll yet)"
+   "text": "The order book behind RIPTIDE's side is stacked hard \u2014 ladder imbalance 0.98 out of 1.00. One side is pushing much harder than the other.",
+   "src": "order book (RIPTIDE poll, this window)"
   },
   {
-   "text": "The price jumped $59 in the last two minutes \u2014 a real push, not a drift.",
+   "text": "All the models that have called are pointing the same way: UP.",
+   "src": "the sealed calls"
+  },
+  {
+   "text": "The price jumped $28 in the last two minutes \u2014 a real push, not a drift.",
    "src": "price trail (last 2 minutes)"
+  },
+  {
+   "text": "EARLY's read is getting stronger as the window goes on.",
+   "src": "EARLY's in-window samples"
+  },
+  {
+   "text": "RIPTIDE has its seed and is watching for a dip of 4\u00a2 or more to jump in.",
+   "src": "RIPTIDE sealed seed"
   }
  ],
- "happening": "Bitcoin is CLIMBING \u2014 going up and staying up (+59 dollars this window). PLAIN says BUY UP. 2 minutes 08 seconds left in the window.",
+ "happening": "Bitcoin is CLIMBING \u2014 going up and staying up (+28 dollars this window). PLAIN says BUY UP; RIPTIDE says BUY UP. 2 minutes 01 seconds left in the window.",
  "history": [
-  {
-   "window": "2026-11-30T22:50:00Z",
-   "result": "up",
-   "plain": true,
-   "early": null
-  },
-  {
-   "window": "2026-11-30T23:00:00Z",
-   "result": "up",
-   "plain": true,
-   "early": null
-  },
   {
    "window": "2026-11-30T23:05:00Z",
    "result": "up",
@@ -182,6 +181,18 @@
   },
   {
    "window": "2026-11-30T23:15:00Z",
+   "result": "up",
+   "plain": true,
+   "early": null
+  },
+  {
+   "window": "2026-11-30T23:30:00Z",
+   "result": "up",
+   "plain": true,
+   "early": null
+  },
+  {
+   "window": "2026-11-30T23:35:00Z",
    "result": "up",
    "plain": true,
    "early": null
