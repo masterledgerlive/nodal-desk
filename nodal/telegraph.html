@@ -827,7 +827,8 @@ function renderMicro(){
     +'<div class="rowline">Buckets, kept separate: 🏦 Reserve <b>'+m4(B.reserve)+'</b> · 🔄 Rollover <b>'+m4(B.rollover)+'</b> · 🏛️ Main bank (skimmed out of the pot) <b>'+m4(B.main)+'</b></div>'
     +'<div class="rowline">Record: <b>'+(R.w||0)+'W–'+(R.l||0)+'L</b>'+(R.win_pct==null?'':' · win '+R.win_pct+'%')+' · played '+(R.played||0)+' · stack-only '+(R.stack_only||0)+' · no-play '+(R.no_play||0)+' · no-fill '+(R.no_fill||0)+' · rounds logged '+(R.rounds||0)+'</div>'
     +'<div class="rowline">🎯 <b>TRIGGER: Terry calls UP/DOWN → we buy/sell that side, that instant.</b> — the lane keys on the <b>earliest</b> directional call on his live feed (in practice his FIRST CALL) with <b>pre-staged params</b> · no lock wait, no agreement condition, no extra gate · his LOCK is recorded, never a gate, never a flip · lag measured per round below</div>'
-    +'<div class="small">'+esc(M.rule||'')+'</div>';
+    +'<div class="small">'+esc(M.rule||'')+'</div>'
+    +((M.model_change&&M.model_change.text)?'<div class="rowline" style="margin-top:4px">🔧 <b>WHAT CHANGED IN THIS MODEL</b> — '+esc(M.model_change.text)+'</div>':'');
   const S=M.speed_vs_truth||{};
   const bandLine=(label,st)=>{
     if(!st||!st.n) return '';
