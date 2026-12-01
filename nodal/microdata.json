@@ -1,24 +1,24 @@
 {
- "built_at": "2026-12-01T13:46:42Z",
+ "built_at": "2026-12-01T16:02:09Z",
  "mode": "LIVE",
  "pot_start": 1.33,
- "pot": 2.8984,
+ "pot": 3.3489,
  "buckets": {
-  "reserve": 1.6976,
+  "reserve": 2.1481,
   "main": 11.7972,
   "rollover": 1.2008
  },
  "stake_now": 0.35,
  "set_stake": 0.35,
  "record": {
-  "w": 423,
-  "l": 122,
-  "win_pct": 77.6,
-  "played": 546,
+  "w": 427,
+  "l": 124,
+  "win_pct": 77.5,
+  "played": 552,
   "stack_only": 3,
-  "no_play": 99,
-  "no_fill": 21,
-  "rounds": 684
+  "no_play": 102,
+  "no_fill": 22,
+  "rounds": 694
  },
  "split": {
   "reserve": 0.5,
@@ -28,10 +28,72 @@
  "rule": "MICRO TEST \u2014 David's $1.33 Polymarket pot, hard cap. HEADLINE: the TERRY TRIGGER \u2014 pre-staged (premade) buy/sell params at window open, fired off Terry's live socket the instant his 5m LOCK prints, when EARLY + PLAIN agree with it and the live ask is \u226488c; reaction lag is measured per round. The 'ours' trigger (EARLY+PLAIN both \u226580% agreement) is the recorded challenger. Ride to settlement (no 95c exit); sell-first-then-flip if the lane holds the opposite side. SET STAKE $0.20 flat per trigger; a win's profit splits 50% reserve / 25% main bank / 25% rollover; losses come out of the reserve first. PREVIEW until MICRO-ARMED exists \u2014 preview rounds use the live ask as the would-be entry and simulated splits.",
  "model_change": {
   "label": "What changed in this model",
-  "text": "Fresh model from testing (David, Dec 1): re-arming the dip ladder was simulated on 44 rounds and never fires inside a 5-minute window \u2014 the first dip cycle uses the whole window \u2014 so the ladder stays ONE pure-math add with instant sell tickets; RIDGE stays the last pull with its live-price check; ride size unchanged. Terry base, growth solve and stakes unchanged.",
-  "run_started_at": "2026-12-01T05:29:43Z",
+  "text": "Fixed model (David, Dec 1): the dip ladder's sell tickets were rebuilt from a full audit of every past add \u2014 one single ticket for the whole add at fill +15 cents; the old 98-cent top ticket missed 40 times and is deleted. RIDGE is now a confidence wire for the dip: when RIDGE has fired on our side with its call priced between 0.75 and 0.85, the dip add sizes up by 20 percent \u2014 it never gates or stops anything. EXIT-30 unchanged. Terry base, growth solve and stakes unchanged.",
+  "run_started_at": "2026-12-01T15:06:13Z",
   "run_status": "RUNNING"
  },
+ "models": [
+  {
+   "name": "GROWTH #1",
+   "status": "RETIRED",
+   "record": {
+    "w": 6,
+    "l": 2
+   },
+   "pl": -1.6239,
+   "rule": "David 2026-11-30 17:45-17:52 EST: brand new run on real money \u2014 the whole bank is the token; +/-$11 guard mirrored from the rabbit trial and the def-6 run \u2014 WON at +$11, BURNED at -$11, either flip reverts staking to the turtle\u2026",
+   "started_at": "2026-11-30T23:14:48Z",
+   "ended_at": "2026-11-30T23:54:48Z"
+  },
+  {
+   "name": "GROWTH #2",
+   "status": "RETIRED",
+   "record": {
+    "w": 29,
+    "l": 8
+   },
+   "pl": -0.2162,
+   "rule": "David 2026-11-30 18:40-18:48 EST: the corrected package goes live and the count restarts from zero \u2014 brand new run on real money, the whole bank is the token; +/-$11 guard \u2014 WON at +$11, BURNED at -$11, either flip reverts staking to the\u2026",
+   "started_at": "2026-11-30T23:54:48Z",
+   "ended_at": "2026-12-01T04:34:48Z"
+  },
+  {
+   "name": "GROWTH #3",
+   "status": "RETIRED",
+   "record": {
+    "w": 8,
+    "l": 1
+   },
+   "pl": 0.6914,
+   "rule": "Risk fix (David, Nov 30): dip ladder now adds ONCE instead of twice \u2014 the second add was doubling into reversals; RIDGE layer now checks the live price before buying and skips if it has moved more than 0.10 from its fire price \u2014 a stale\u2026",
+   "started_at": "2026-12-01T04:34:48Z",
+   "ended_at": "2026-12-01T05:29:43Z"
+  },
+  {
+   "name": "GROWTH #4",
+   "status": "RETIRED",
+   "record": {
+    "w": 67,
+    "l": 19
+   },
+   "pl": -0.5616,
+   "rule": "Fresh model from testing (David, Dec 1): re-arming the dip ladder was simulated on 44 rounds and never fires inside a 5-minute window \u2014 the first dip cycle uses the whole window \u2014 so the ladder stays ONE pure-math add with instant sell\u2026",
+   "started_at": "2026-12-01T05:29:43Z",
+   "ended_at": "2026-12-01T15:06:13Z"
+  },
+  {
+   "name": "FIXPACK-1",
+   "status": "LIVE",
+   "record": {
+    "w": 0,
+    "l": 2
+   },
+   "pl": -0.9208,
+   "rule": "Fixed model (David, Dec 1): the dip ladder's sell tickets were rebuilt from a full audit of every past add \u2014 one single ticket for the whole add at fill +15 cents; the old 98-cent top ticket missed 40 times and is deleted. RIDGE is now a\u2026",
+   "started_at": "2026-12-01T15:06:13Z",
+   "ended_at": null
+  }
+ ],
  "trigger_mode": "first_call",
  "ask_ceiling": 0.88,
  "speed_vs_truth": {
@@ -140,7 +202,7 @@
     "n": 117,
     "win_pct": 100.0
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   },
   {
    "key": "micro",
@@ -164,7 +226,7 @@
     "n": 895,
     "win_pct": 97.1
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   },
   {
    "key": "both80",
@@ -188,7 +250,7 @@
     "n": 334,
     "win_pct": 96.7
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   },
   {
    "key": "tlock",
@@ -202,17 +264,17 @@
     "avg_ask": 0.65
    },
    "live": {
-    "w": 118,
+    "w": 108,
     "l": 4,
-    "n": 122
+    "n": 112
    },
    "combined": {
-    "w": 4030,
+    "w": 4020,
     "l": 145,
-    "n": 4175,
+    "n": 4165,
     "win_pct": 96.5
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   },
   {
    "key": "plain90",
@@ -226,17 +288,17 @@
     "avg_ask": 0.69
    },
    "live": {
-    "w": 8,
+    "w": 6,
     "l": 0,
-    "n": 8
+    "n": 6
    },
    "combined": {
-    "w": 317,
+    "w": 315,
     "l": 12,
-    "n": 329,
-    "win_pct": 96.4
+    "n": 327,
+    "win_pct": 96.3
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   },
   {
    "key": "early90",
@@ -260,7 +322,7 @@
     "n": 176,
     "win_pct": 92.6
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   },
   {
    "key": "early80",
@@ -284,7 +346,7 @@
     "n": 505,
     "win_pct": 89.3
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   },
   {
    "key": "tcall",
@@ -298,20 +360,1488 @@
     "avg_ask": 0.64
    },
    "live": {
-    "w": 182,
-    "l": 63,
-    "n": 245
+    "w": 173,
+    "l": 61,
+    "n": 234
    },
    "combined": {
-    "w": 3069,
-    "l": 844,
-    "n": 3913,
+    "w": 3060,
+    "l": 842,
+    "n": 3902,
     "win_pct": 78.4
    },
-   "rounds_seen": 289
+   "rounds_seen": 276
   }
  ],
  "rounds": [
+  {
+   "window": "2026-12-01T16:00:00Z",
+   "window_et": "11:00 AM\u201311:05 AM ET",
+   "side": "up",
+   "status": "PLAYED",
+   "armed": true,
+   "decided_at": "2026-12-01T16:01:30Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "up",
+     "pct": 79.95,
+     "seconds_in": 89,
+     "created_at": "2026-12-01T16:01:29Z",
+     "seq": null,
+     "seal_ts": null,
+     "source": "live_socket"
+    },
+    "terry_lock": null
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": 0.73,
+   "limit_price": 0.86,
+   "stake": 0.5383,
+   "shares": 0.71,
+   "cost": 0.5183,
+   "fill_status": "filled",
+   "fill_reason": null,
+   "order_id": "E2CPTJF015P5",
+   "settlement_side": null,
+   "result": null,
+   "payout": null,
+   "profit": null,
+   "split": null,
+   "loss_from": null,
+   "buckets_after": null,
+   "record_after": null,
+   "learn": null,
+   "sealed_play": true,
+   "sealed_settle": false,
+   "terry_first_call": {
+    "side": "up",
+    "pct": 79.95,
+    "seconds_in": 89,
+    "created_at": "2026-12-01T16:01:29Z",
+    "seq": null,
+    "seal_ts": null,
+    "source": "live_socket"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": {
+    "price": 0.76,
+    "at": "2026-12-01T16:01:35Z",
+    "source": "lane_live_read"
+   },
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": "first_call",
+   "terry_verify": null,
+   "trigger": null,
+   "reaction": {
+    "event": "first_call",
+    "lock_print_at": "2026-12-01T16:01:29Z",
+    "lock_print_et": "11:01:29 AM ET",
+    "decision_at": "2026-12-01T16:01:30Z",
+    "lag_s": 0.74,
+    "lag_ms": 741,
+    "source": "live_socket_first_call"
+   },
+   "flip": null,
+   "prestaged": true,
+   "trigger_source": "first_call",
+   "trigger_at": "2026-12-01T16:01:29Z",
+   "ask_at_decision": {
+    "price": 0.76,
+    "at": "2026-12-01T16:01:35Z",
+    "source": "lane_live_read"
+   },
+   "lock_after": null,
+   "slug": "cpc-btc-updown-5m-2026-12-01-1600z",
+   "stake_rule": "GROWTH priced $0.5383 \u2014 solve on whole bank $17.00 (2 tokens) at ladder TF 1.00%, ask 0.76, win streak 0, succession x1.000 (confidence floor: Terry 79.95% < 80%), overdue x1.00 (q 0.2250, due >=5, deep >=9), run cum_pl -0.9208",
+   "stake_from": {
+    "reserve": 0.5383,
+    "rollover": 0.0
+   }
+  },
+  {
+   "window": "2026-12-01T15:40:00Z",
+   "window_et": "10:40 AM\u201310:45 AM ET",
+   "side": null,
+   "status": "NO_PLAY",
+   "armed": true,
+   "decided_at": "2026-12-01T15:55:18Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "down",
+     "pct": 75.5,
+     "seconds_in": 90,
+     "created_at": "2026-12-01T15:41:30Z",
+     "seq": 68488,
+     "seal_ts": "2026-12-01T15:50:23+0000"
+    },
+    "terry_lock": null
+   },
+   "ballot": {
+    "result": "NO_BALLOT",
+    "side": null
+   },
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": null,
+   "limit_price": null,
+   "stake": null,
+   "shares": null,
+   "cost": null,
+   "fill_status": "not_played",
+   "fill_reason": "nobody called this window",
+   "order_id": null,
+   "settlement_side": "up",
+   "result": null,
+   "payout": null,
+   "profit": null,
+   "split": null,
+   "loss_from": null,
+   "buckets_after": null,
+   "record_after": null,
+   "learn": null,
+   "sealed_play": false,
+   "sealed_settle": false,
+   "terry_first_call": {
+    "side": "down",
+    "pct": 75.5,
+    "seconds_in": 90,
+    "created_at": "2026-12-01T15:41:30Z",
+    "seq": 68488,
+    "seal_ts": "2026-12-01T15:50:23+0000"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": null,
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": null,
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": false,
+     "reason": "no ask observation",
+     "fire_at_et": "10:41:30 AM ET",
+     "fire_elapsed_s": 90,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": null,
+   "flip": null,
+   "prestaged": false,
+   "trigger_source": null,
+   "trigger_at": null,
+   "ask_at_decision": null,
+   "lock_after": null
+  },
+  {
+   "window": "2026-12-01T15:50:00Z",
+   "window_et": "10:50 AM\u201310:55 AM ET",
+   "side": "down",
+   "status": "PLAYED",
+   "armed": true,
+   "decided_at": "2026-12-01T15:51:36Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "down",
+     "pct": 79.38,
+     "seconds_in": 91,
+     "created_at": "2026-12-01T15:51:31Z",
+     "seq": null,
+     "seal_ts": null,
+     "source": "live_socket"
+    },
+    "terry_lock": null
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": 0.69,
+   "limit_price": 0.16,
+   "stake": 0.5019,
+   "shares": 0.68,
+   "cost": 0.4692,
+   "fill_status": "filled",
+   "fill_reason": null,
+   "order_id": "E2CJ8V8G15P9",
+   "settlement_side": "up",
+   "result": "LOSS",
+   "payout": 0.0,
+   "profit": -0.4692,
+   "split": {
+    "reserve": 0.0,
+    "main": 0.0,
+    "rollover": 0.0
+   },
+   "loss_from": {
+    "reserve": 0.5019,
+    "rollover": 0.0
+   },
+   "buckets_after": {
+    "reserve": 2.6664,
+    "rollover": 1.2008,
+    "main": 11.7972,
+    "backup": 0.0,
+    "locked": 1.2771,
+    "working": 0.0576
+   },
+   "record_after": {
+    "w": 427,
+    "l": 124,
+    "win_pct": 77.5
+   },
+   "learn": null,
+   "sealed_play": true,
+   "sealed_settle": true,
+   "terry_first_call": {
+    "side": "down",
+    "pct": 79.38,
+    "seconds_in": 91,
+    "created_at": "2026-12-01T15:51:31Z",
+    "seq": null,
+    "seal_ts": null,
+    "source": "live_socket"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": {
+    "price": 0.74,
+    "at": "2026-12-01T15:51:40Z",
+    "source": "lane_live_read"
+   },
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": "first_call",
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": true,
+     "reason": null,
+     "fire_at_et": "10:51:31 AM ET",
+     "fire_elapsed_s": 91,
+     "ask": 0.74,
+     "result": "LOSS",
+     "pnl": -0.5019
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": {
+    "event": "first_call",
+    "lock_print_at": "2026-12-01T15:51:31Z",
+    "lock_print_et": "10:51:31 AM ET",
+    "decision_at": "2026-12-01T15:51:36Z",
+    "lag_s": 5.41,
+    "lag_ms": 5410,
+    "source": "live_socket_first_call"
+   },
+   "flip": null,
+   "prestaged": true,
+   "trigger_source": "first_call",
+   "trigger_at": "2026-12-01T15:51:31Z",
+   "ask_at_decision": {
+    "price": 0.74,
+    "at": "2026-12-01T15:51:40Z",
+    "source": "lane_live_read"
+   },
+   "lock_after": {
+    "side": "up",
+    "pct": 97.5,
+    "at": "2026-12-01T15:53:47Z",
+    "at_et": "10:53:47 AM ET",
+    "against_us": true,
+    "note": "lock flipped against the first-call position \u2014 held, no flip (David rule)"
+   },
+   "slug": "cpc-btc-updown-5m-2026-12-01-1550z",
+   "stake_rule": "GROWTH priced $0.5019 \u2014 solve on whole bank $17.64 (2 tokens) at ladder TF 1.00%, ask 0.74, win streak 0, succession x1.000 (confidence floor: Terry 79.38% < 80%), overdue x1.00 (q 0.2236, due >=5, deep >=9), run cum_pl -0.2836",
+   "stake_from": {
+    "reserve": 0.5019,
+    "rollover": 0.0
+   },
+   "dip_adds": [
+    {
+     "n": 1,
+     "stake": 0.1673,
+     "stake_from": {
+      "reserve": 0.1673,
+      "rollover": 0.0
+     },
+     "trigger_price": 0.59,
+     "fill_price": 0.56,
+     "shares": 0.3,
+     "open_shares": 0.0,
+     "cost": 0.168,
+     "order_id": "E2CJVH1G35P5",
+     "side": "down",
+     "at": "2026-12-01T15:53:00Z",
+     "sell_state": "settled",
+     "sold_qty": 0.0,
+     "proceeds": 0.0,
+     "cost_booked": 0.168,
+     "profit": -0.168,
+     "boost_mult": 1.0,
+     "ridge_call_price": null,
+     "sells": [
+      {
+       "kind": "safe",
+       "price": 0.71,
+       "qty": 0.3,
+       "mode": "watched",
+       "order_id": null,
+       "state": "settled",
+       "filled_qty": 0.0,
+       "proceeds": 0.0,
+       "avg_px": null
+      }
+     ],
+     "settled_side": "up"
+    }
+   ],
+   "ridge_skip": {
+    "fire_price": 0.745,
+    "venue_price": 0.02,
+    "deviation": 0.725,
+    "at": "2026-12-01T15:54:01Z"
+   },
+   "banked": 0.0
+  },
+  {
+   "window": "2026-12-01T15:45:00Z",
+   "window_et": "10:45 AM\u201310:50 AM ET",
+   "side": "up",
+   "status": "NO_FILL",
+   "armed": true,
+   "decided_at": "2026-12-01T15:49:32Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "up",
+     "pct": 87.09,
+     "seconds_in": 90,
+     "created_at": "2026-12-01T15:46:30Z",
+     "seq": null,
+     "seal_ts": null,
+     "source": "live_socket"
+    },
+    "terry_lock": null
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": 0.66,
+   "limit_price": 0.76,
+   "stake": 0.3423,
+   "shares": null,
+   "cost": null,
+   "fill_status": "unfilled",
+   "fill_reason": "resting buy never filled by window end",
+   "order_id": "E2CHA4FG15PB",
+   "settlement_side": null,
+   "result": null,
+   "payout": null,
+   "profit": null,
+   "split": null,
+   "loss_from": null,
+   "buckets_after": null,
+   "record_after": null,
+   "learn": null,
+   "sealed_play": true,
+   "sealed_settle": false,
+   "terry_first_call": {
+    "side": "up",
+    "pct": 87.09,
+    "seconds_in": 90,
+    "created_at": "2026-12-01T15:46:30Z",
+    "seq": null,
+    "seal_ts": null,
+    "source": "live_socket"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": {
+    "price": 0.66,
+    "at": "2026-12-01T15:49:32Z",
+    "source": "lane_live_read"
+   },
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": "first_call",
+   "terry_verify": null,
+   "trigger": null,
+   "reaction": {
+    "event": "first_call",
+    "lock_print_at": "2026-12-01T15:46:30Z",
+    "lock_print_et": "10:46:30 AM ET",
+    "decision_at": "2026-12-01T15:49:32Z",
+    "lag_s": 182.21,
+    "lag_ms": 182207,
+    "source": "live_socket_first_call"
+   },
+   "flip": null,
+   "prestaged": false,
+   "trigger_source": "first_call",
+   "trigger_at": "2026-12-01T15:46:30Z",
+   "ask_at_decision": {
+    "price": 0.66,
+    "at": "2026-12-01T15:49:32Z",
+    "source": "lane_live_read"
+   },
+   "lock_after": {
+    "side": "up",
+    "pct": 98.5,
+    "at": "2026-12-01T15:47:33Z",
+    "at_et": "10:47:33 AM ET",
+    "against_us": false,
+    "note": "lock confirmed the first-call side"
+   },
+   "slug": "cpc-btc-updown-5m-2026-12-01-1545z",
+   "stake_rule": "GROWTH priced $0.3423 \u2014 solve on whole bank $17.64 (2 tokens) at ladder TF 1.00%, ask 0.66, win streak 0, succession x1.000, overdue x1.00 (q 0.2236, due >=5, deep >=9), run cum_pl -0.2836",
+   "stake_from": {
+    "reserve": 0.3423,
+    "rollover": 0.0
+   }
+  },
+  {
+   "window": "2026-12-01T15:00:00Z",
+   "window_et": "10:00 AM\u201310:05 AM ET",
+   "side": null,
+   "status": "NO_PLAY",
+   "armed": true,
+   "decided_at": "2026-12-01T15:17:28Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": null,
+    "terry_lock": null
+   },
+   "ballot": {
+    "result": "NO_BALLOT",
+    "side": null
+   },
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": null,
+   "limit_price": null,
+   "stake": null,
+   "shares": null,
+   "cost": null,
+   "fill_status": "not_played",
+   "fill_reason": "nobody called this window",
+   "order_id": null,
+   "settlement_side": "down",
+   "result": null,
+   "payout": null,
+   "profit": null,
+   "split": null,
+   "loss_from": null,
+   "buckets_after": null,
+   "record_after": null,
+   "learn": null,
+   "sealed_play": false,
+   "sealed_settle": false,
+   "terry_first_call": null,
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": null,
+   "ask_at_first_call": null,
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": null,
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": false,
+     "reason": "Terry made no first call this window",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": null,
+   "flip": null,
+   "prestaged": false,
+   "trigger_source": null,
+   "trigger_at": null,
+   "ask_at_decision": null,
+   "lock_after": null
+  },
+  {
+   "window": "2026-12-01T14:45:00Z",
+   "window_et": "9:45 AM\u20139:50 AM ET",
+   "side": null,
+   "status": "NO_PLAY",
+   "armed": true,
+   "decided_at": "2026-12-01T15:03:14Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": null,
+    "terry_lock": null
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": null,
+   "limit_price": null,
+   "stake": null,
+   "shares": null,
+   "cost": null,
+   "fill_status": "not_played",
+   "fill_reason": "nobody called this window",
+   "order_id": null,
+   "settlement_side": "up",
+   "result": null,
+   "payout": null,
+   "profit": null,
+   "split": null,
+   "loss_from": null,
+   "buckets_after": null,
+   "record_after": null,
+   "learn": null,
+   "sealed_play": false,
+   "sealed_settle": false,
+   "terry_first_call": null,
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": null,
+   "ask_at_first_call": null,
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": null,
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": false,
+     "reason": "Terry made no first call this window",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": null,
+   "flip": null,
+   "prestaged": false,
+   "trigger_source": null,
+   "trigger_at": null,
+   "ask_at_decision": null,
+   "lock_after": null
+  },
+  {
+   "window": "2026-12-01T14:05:00Z",
+   "window_et": "9:05 AM\u20139:10 AM ET",
+   "side": "up",
+   "status": "PLAYED",
+   "armed": true,
+   "decided_at": "2026-12-01T14:08:00Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "up",
+     "pct": 75.42999999999999,
+     "seconds_in": 175,
+     "created_at": "2026-12-01T14:07:55Z",
+     "seq": null,
+     "seal_ts": null,
+     "source": "live_socket"
+    },
+    "terry_lock": null
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": 0.52,
+   "limit_price": 0.72,
+   "stake": 0.2917,
+   "shares": 0.47,
+   "cost": 0.2444,
+   "fill_status": "filled",
+   "fill_reason": null,
+   "order_id": "E2B2TFZG15P5",
+   "settlement_side": "down",
+   "result": "LOSS",
+   "payout": 0.0,
+   "profit": -0.2444,
+   "split": {
+    "reserve": 0.0,
+    "main": 0.0,
+    "rollover": 0.0
+   },
+   "loss_from": {
+    "reserve": 0.2917,
+    "rollover": 0.0
+   },
+   "buckets_after": {
+    "reserve": 3.3029,
+    "rollover": 1.2008,
+    "main": 11.7972,
+    "backup": 0.0,
+    "locked": 1.2771,
+    "working": 0.0576
+   },
+   "record_after": {
+    "w": 427,
+    "l": 123,
+    "win_pct": 77.6
+   },
+   "learn": null,
+   "sealed_play": true,
+   "sealed_settle": true,
+   "terry_first_call": {
+    "side": "up",
+    "pct": 75.42999999999999,
+    "seconds_in": 175,
+    "created_at": "2026-12-01T14:07:55Z",
+    "seq": null,
+    "seal_ts": null,
+    "source": "live_socket"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": {
+    "price": 0.62,
+    "at": "2026-12-01T14:08:02Z",
+    "source": "lane_live_read"
+   },
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": "first_call",
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": true,
+     "reason": null,
+     "fire_at_et": "9:07:55 AM ET",
+     "fire_elapsed_s": 175,
+     "ask": 0.62,
+     "result": "LOSS",
+     "pnl": -0.2917
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": {
+    "event": "first_call",
+    "lock_print_at": "2026-12-01T14:07:55Z",
+    "lock_print_et": "9:07:55 AM ET",
+    "decision_at": "2026-12-01T14:08:00Z",
+    "lag_s": 4.93,
+    "lag_ms": 4929,
+    "source": "live_socket_first_call"
+   },
+   "flip": null,
+   "prestaged": true,
+   "trigger_source": "first_call",
+   "trigger_at": "2026-12-01T14:07:55Z",
+   "ask_at_decision": {
+    "price": 0.62,
+    "at": "2026-12-01T14:08:02Z",
+    "source": "lane_live_read"
+   },
+   "lock_after": null,
+   "slug": "cpc-btc-updown-5m-2026-12-01-1405z",
+   "stake_rule": "GROWTH priced $0.2917 \u2014 solve on whole bank $17.88 (3 tokens) at ladder TF 1.00%, ask 0.62, win streak 4, succession x1.000 (confidence floor: Terry 75.43% < 80%), overdue x1.00 (q 0.2222, due >=5, deep >=9), run cum_pl -0.5786",
+   "stake_from": {
+    "reserve": 0.2917,
+    "rollover": 0.0
+   },
+   "dip_adds": [
+    {
+     "n": 1,
+     "stake": 0.0972,
+     "stake_from": {
+      "reserve": 0.0972,
+      "rollover": 0.0
+     },
+     "trigger_price": 0.42,
+     "fill_price": 0.49,
+     "shares": 0.25,
+     "open_shares": 0.0,
+     "cost": 0.1225,
+     "order_id": "E2B348XG15PB",
+     "side": "up",
+     "at": "2026-12-01T14:08:45Z",
+     "sell_state": "settled",
+     "sold_qty": 0.17,
+     "proceeds": 0.1003,
+     "cost_booked": 0.1225,
+     "profit": -0.0222,
+     "sells": [
+      {
+       "kind": "safe",
+       "price": 0.59,
+       "qty": 0.1667,
+       "mode": "resting",
+       "order_id": "E2B34EFG15PA",
+       "state": "filled",
+       "filled_qty": 0.17,
+       "proceeds": 0.1003,
+       "avg_px": 0.59
+      },
+      {
+       "kind": "top",
+       "price": 0.98,
+       "qty": 0.0833,
+       "mode": "resting",
+       "order_id": "E2B34JH015P9",
+       "state": "settled",
+       "filled_qty": 0.0,
+       "proceeds": 0.0,
+       "avg_px": null
+      }
+     ],
+     "sell_last_px": 0.59,
+     "settled_side": "down"
+    }
+   ],
+   "banked": 0.0
+  },
+  {
+   "window": "2026-12-01T14:00:00Z",
+   "window_et": "9:00 AM\u20139:05 AM ET",
+   "side": "down",
+   "status": "PLAYED",
+   "armed": true,
+   "decided_at": "2026-12-01T14:02:30Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "down",
+     "pct": 86.71,
+     "seconds_in": 124,
+     "created_at": "2026-12-01T14:02:04Z",
+     "seq": null,
+     "seal_ts": null,
+     "source": "live_socket"
+    },
+    "terry_lock": null
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": 0.84,
+   "limit_price": 0.1,
+   "stake": 1.3626,
+   "shares": 1.7,
+   "cost": 1.428,
+   "fill_status": "filled",
+   "fill_reason": null,
+   "order_id": "E2B0A74G15P1",
+   "settlement_side": "down",
+   "result": "WIN",
+   "payout": 1.7,
+   "profit": 0.272,
+   "split": {
+    "reserve": 0.272,
+    "main": 0.0,
+    "rollover": 0.0
+   },
+   "loss_from": null,
+   "buckets_after": {
+    "reserve": 3.5442,
+    "rollover": 1.2008,
+    "main": 11.7972,
+    "backup": 0.0,
+    "locked": 1.2771,
+    "working": 0.0576
+   },
+   "record_after": {
+    "w": 427,
+    "l": 122,
+    "win_pct": 77.8
+   },
+   "learn": null,
+   "sealed_play": true,
+   "sealed_settle": true,
+   "terry_first_call": {
+    "side": "down",
+    "pct": 86.71,
+    "seconds_in": 124,
+    "created_at": "2026-12-01T14:02:04Z",
+    "seq": null,
+    "seal_ts": null,
+    "source": "live_socket"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": {
+    "price": 0.8,
+    "at": "2026-12-01T14:02:33Z",
+    "source": "lane_live_read"
+   },
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": "first_call",
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": true,
+     "reason": null,
+     "fire_at_et": "9:02:04 AM ET",
+     "fire_elapsed_s": 124,
+     "ask": 0.8,
+     "result": "WIN",
+     "pnl": 0.3407
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": {
+    "event": "first_call",
+    "lock_print_at": "2026-12-01T14:02:04Z",
+    "lock_print_et": "9:02:04 AM ET",
+    "decision_at": "2026-12-01T14:02:30Z",
+    "lag_s": 25.95,
+    "lag_ms": 25952,
+    "source": "live_socket_first_call"
+   },
+   "flip": null,
+   "prestaged": true,
+   "trigger_source": "first_call",
+   "trigger_at": "2026-12-01T14:02:04Z",
+   "ask_at_decision": {
+    "price": 0.8,
+    "at": "2026-12-01T14:02:33Z",
+    "source": "lane_live_read"
+   },
+   "lock_after": {
+    "side": "down",
+    "pct": 98.5,
+    "at": "2026-12-01T14:04:07Z",
+    "at_et": "9:04:07 AM ET",
+    "against_us": false,
+    "note": "lock confirmed the first-call side"
+   },
+   "slug": "cpc-btc-updown-5m-2026-12-01-1400z",
+   "stake_rule": "GROWTH priced $1.3626 \u2014 solve on whole bank $17.44 (2 tokens) at ladder TF 1.00%, ask 0.80, win streak 3, succession x1.953, overdue x1.00 (q 0.2226, due >=5, deep >=9), run cum_pl -1.0144",
+   "stake_from": {
+    "reserve": 1.3626,
+    "rollover": 0.0
+   },
+   "dip_adds": [
+    {
+     "n": 1,
+     "stake": 0.4542,
+     "stake_from": {
+      "reserve": 0.4542,
+      "rollover": 0.0
+     },
+     "trigger_price": 0.74,
+     "fill_price": 0.72,
+     "shares": 0.63,
+     "open_shares": 0.0,
+     "cost": 0.4536,
+     "order_id": "E2B0G11G15P4",
+     "side": "down",
+     "at": "2026-12-01T14:03:00Z",
+     "sell_state": "filled",
+     "sold_qty": 0.63,
+     "proceeds": 0.6174,
+     "cost_booked": 0.4536,
+     "profit": 0.1638,
+     "sells": [
+      {
+       "kind": "safe",
+       "price": 0.82,
+       "qty": 0.42,
+       "mode": "watched",
+       "order_id": "E2B10FRG15P8",
+       "state": "filled",
+       "filled_qty": 0.42,
+       "proceeds": 0.4116,
+       "avg_px": 0.98
+      },
+      {
+       "kind": "top",
+       "price": 0.98,
+       "qty": 0.21,
+       "mode": "watched",
+       "order_id": "E2B10JCG15PB",
+       "state": "filled",
+       "filled_qty": 0.21,
+       "proceeds": 0.2058,
+       "avg_px": 0.98
+      }
+     ],
+     "sell_last_px": 0.98
+    }
+   ],
+   "banked": 0.0,
+   "ladder_route": {
+    "pot_fill": 0.272,
+    "piggy_fill": 0.0,
+    "locked": 0.0,
+    "working": 0.0
+   }
+  },
+  {
+   "window": "2026-12-01T13:55:00Z",
+   "window_et": "8:55 AM\u20139:00 AM ET",
+   "side": "down",
+   "status": "PLAYED",
+   "armed": true,
+   "decided_at": "2026-12-01T13:56:59Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "down",
+     "pct": 76.11,
+     "seconds_in": 117,
+     "created_at": "2026-12-01T13:56:57Z",
+     "seq": null,
+     "seal_ts": null,
+     "source": "live_socket"
+    },
+    "terry_lock": null
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": 0.81,
+   "limit_price": 0.19,
+   "stake": 0.4239,
+   "shares": 0.6,
+   "cost": 0.486,
+   "fill_status": "filled",
+   "fill_reason": null,
+   "order_id": "E2AXT9S055P4",
+   "settlement_side": "down",
+   "result": "WIN",
+   "payout": 0.6,
+   "profit": 0.114,
+   "split": {
+    "reserve": 0.114,
+    "main": 0.0,
+    "rollover": 0.0
+   },
+   "loss_from": null,
+   "buckets_after": {
+    "reserve": 3.1084,
+    "rollover": 1.2008,
+    "main": 11.7972,
+    "backup": 0.0,
+    "locked": 1.2771,
+    "working": 0.0576
+   },
+   "record_after": {
+    "w": 426,
+    "l": 122,
+    "win_pct": 77.7
+   },
+   "learn": null,
+   "sealed_play": true,
+   "sealed_settle": true,
+   "terry_first_call": {
+    "side": "down",
+    "pct": 76.11,
+    "seconds_in": 117,
+    "created_at": "2026-12-01T13:56:57Z",
+    "seq": null,
+    "seal_ts": null,
+    "source": "live_socket"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": {
+    "price": 0.71,
+    "at": "2026-12-01T13:57:04Z",
+    "source": "lane_live_read"
+   },
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": "first_call",
+   "terry_verify": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": true,
+     "reason": null,
+     "fire_at_et": "8:56:57 AM ET",
+     "fire_elapsed_s": 117,
+     "ask": 0.71,
+     "result": "WIN",
+     "pnl": 0.1731
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": {
+    "event": "first_call",
+    "lock_print_at": "2026-12-01T13:56:57Z",
+    "lock_print_et": "8:56:57 AM ET",
+    "decision_at": "2026-12-01T13:56:59Z",
+    "lag_s": 2.25,
+    "lag_ms": 2249,
+    "source": "live_socket_first_call"
+   },
+   "flip": null,
+   "prestaged": true,
+   "trigger_source": "first_call",
+   "trigger_at": "2026-12-01T13:56:57Z",
+   "ask_at_decision": {
+    "price": 0.71,
+    "at": "2026-12-01T13:57:04Z",
+    "source": "lane_live_read"
+   },
+   "lock_after": {
+    "side": "down",
+    "pct": 95.5,
+    "at": "2026-12-01T13:57:49Z",
+    "at_et": "8:57:49 AM ET",
+    "against_us": false,
+    "note": "lock confirmed the first-call side"
+   },
+   "slug": "cpc-btc-updown-5m-2026-12-01-1355z",
+   "stake_rule": "GROWTH priced $0.4239 \u2014 solve on whole bank $17.31 (2 tokens) at ladder TF 1.00%, ask 0.71, win streak 2, succession x1.000 (confidence floor: Terry 76.11% < 80%), overdue x1.00 (q 0.2230, due >=5, deep >=9), run cum_pl -1.1410",
+   "stake_from": {
+    "reserve": 0.4239,
+    "rollover": 0.0
+   },
+   "ridge_layer": {
+    "stake": 0.0576,
+    "funding": "ladder_working",
+    "side": "down",
+    "fire_price": 0.77,
+    "fire_elapsed": 136,
+    "fill_price": 0.82,
+    "shares": 0.07,
+    "cost": 0.0574,
+    "order_id": "E2AXYMZ015PA",
+    "at": "2026-12-01T13:57:26Z",
+    "state": "settled",
+    "profit": 0.0126,
+    "settled_side": "down",
+    "payout": 0.07
+   },
+   "banked": 0.0,
+   "ladder_route": {
+    "pot_fill": 0.114,
+    "piggy_fill": 0.0,
+    "locked": 0.0,
+    "working": 0.0
+   }
+  },
+  {
+   "window": "2026-12-01T13:50:00Z",
+   "window_et": "8:50 AM\u20138:55 AM ET",
+   "side": "down",
+   "status": "PLAYED",
+   "armed": true,
+   "decided_at": "2026-12-01T13:51:30Z",
+   "signals": {
+    "early": null,
+    "plain": null,
+    "terry_call": {
+     "side": "down",
+     "pct": 76.38000000000001,
+     "seconds_in": 89,
+     "created_at": "2026-12-01T13:51:29Z",
+     "seq": null,
+     "seal_ts": null,
+     "source": "live_socket"
+    },
+    "terry_lock": {
+     "side": "down",
+     "pct": 95.5,
+     "seconds_in": 222,
+     "created_at": "2026-12-01T13:53:42Z",
+     "seq": 68400,
+     "seal_ts": "2026-12-01T13:54:26+0000"
+    }
+   },
+   "ballot": null,
+   "btc_open": null,
+   "index_at_entry": null,
+   "gap_at_entry": null,
+   "stack_completed_elapsed_s": null,
+   "agreement_elapsed_s": null,
+   "call_made_at": null,
+   "call_made_et": null,
+   "entry_price": 0.89,
+   "limit_price": 0.04,
+   "stake": 1.049,
+   "shares": 1.22,
+   "cost": 1.0858,
+   "fill_status": "filled",
+   "fill_reason": null,
+   "order_id": "E2AV9HAG15PA",
+   "settlement_side": "down",
+   "result": "WIN",
+   "payout": 1.22,
+   "profit": 0.1342,
+   "split": {
+    "reserve": 0.1342,
+    "main": 0.0,
+    "rollover": 0.0
+   },
+   "loss_from": null,
+   "buckets_after": {
+    "reserve": 2.9818,
+    "rollover": 1.2008,
+    "main": 11.7972,
+    "backup": 0.0,
+    "locked": 1.2771,
+    "working": 0.0576
+   },
+   "record_after": {
+    "w": 425,
+    "l": 122,
+    "win_pct": 77.7
+   },
+   "learn": null,
+   "sealed_play": true,
+   "sealed_settle": true,
+   "terry_first_call": {
+    "side": "down",
+    "pct": 76.38000000000001,
+    "seconds_in": 89,
+    "created_at": "2026-12-01T13:51:29Z",
+    "seq": null,
+    "seal_ts": null,
+    "source": "live_socket"
+   },
+   "ours_pocket": "none",
+   "ours_agree_at_s": null,
+   "agreement_at_first_call": "silent",
+   "ask_at_first_call": {
+    "price": 0.86,
+    "at": "2026-12-01T13:51:33Z",
+    "source": "lane_live_read"
+   },
+   "ask_at_ours_agree": null,
+   "ask_at_lock": null,
+   "price_run_cents": null,
+   "trigger_mode_used": "first_call",
+   "terry_verify": "confirmed",
+   "trigger": {
+    "first_call": {
+     "would_fire": true,
+     "reason": null,
+     "fire_at_et": "8:51:29 AM ET",
+     "fire_elapsed_s": 89,
+     "ask": 0.86,
+     "result": "WIN",
+     "pnl": 0.1708
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": "8:53:42 AM ET",
+     "fire_elapsed_s": 222,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
+   "reaction": {
+    "event": "first_call",
+    "lock_print_at": "2026-12-01T13:51:29Z",
+    "lock_print_et": "8:51:29 AM ET",
+    "decision_at": "2026-12-01T13:51:30Z",
+    "lag_s": 0.75,
+    "lag_ms": 752,
+    "source": "live_socket_first_call"
+   },
+   "flip": null,
+   "prestaged": true,
+   "trigger_source": "first_call",
+   "trigger_at": "2026-12-01T13:51:29Z",
+   "ask_at_decision": {
+    "price": 0.86,
+    "at": "2026-12-01T13:51:33Z",
+    "source": "lane_live_read"
+   },
+   "lock_after": {
+    "side": "down",
+    "pct": 95.5,
+    "at": "2026-12-01T13:53:42Z",
+    "at_et": "8:53:42 AM ET",
+    "against_us": false,
+    "note": "lock confirmed the first-call side"
+   },
+   "slug": "cpc-btc-updown-5m-2026-12-01-1350z",
+   "stake_rule": "GROWTH priced $1.0490 \u2014 solve on whole bank $17.08 (2 tokens) at ladder TF 1.00%, ask 0.86, win streak 1, succession x1.000 (confidence floor: Terry 76.38% < 80%), overdue x1.00 (q 0.2234, due >=5, deep >=9), run cum_pl -1.3643",
+   "stake_from": {
+    "reserve": 1.049,
+    "rollover": 0.0
+   },
+   "dip_adds": [
+    {
+     "n": 1,
+     "stake": 0.3497,
+     "stake_from": {
+      "reserve": 0.3497,
+      "rollover": 0.0
+     },
+     "trigger_price": 0.79,
+     "fill_price": 0.79,
+     "shares": 0.46,
+     "open_shares": 0.0,
+     "cost": 0.3634,
+     "order_id": "E2AVG26055P7",
+     "side": "down",
+     "at": "2026-12-01T13:52:04Z",
+     "sell_state": "filled",
+     "sold_qty": 0.46,
+     "proceeds": 0.4245,
+     "cost_booked": 0.3634,
+     "profit": 0.0611,
+     "sells": [
+      {
+       "kind": "safe",
+       "price": 0.89,
+       "qty": 0.3067,
+       "mode": "watched",
+       "order_id": "E2AW5DRG15PA",
+       "state": "filled",
+       "filled_qty": 0.31,
+       "proceeds": 0.279,
+       "avg_px": 0.9
+      },
+      {
+       "kind": "top",
+       "price": 0.98,
+       "qty": 0.1533,
+       "mode": "watched",
+       "order_id": "E2AWAJSG15P4",
+       "state": "filled",
+       "filled_qty": 0.15,
+       "proceeds": 0.1455,
+       "avg_px": 0.97
+      }
+     ],
+     "sell_last_px": 0.97
+    }
+   ],
+   "ridge_layer": {
+    "stake": 0.0576,
+    "funding": "ladder_working",
+    "side": "down",
+    "fire_price": 0.765,
+    "fire_elapsed": 128,
+    "fill_price": 0.65,
+    "shares": 0.08,
+    "cost": 0.052,
+    "order_id": "E2AVQ7Y015P6",
+    "at": "2026-12-01T13:52:33Z",
+    "state": "settled",
+    "profit": 0.028,
+    "settled_side": "down",
+    "payout": 0.08
+   },
+   "banked": 0.0,
+   "ladder_route": {
+    "pot_fill": 0.1342,
+    "piggy_fill": 0.0,
+    "locked": 0.0,
+    "working": 0.0
+   }
+  },
   {
    "window": "2026-12-01T13:45:00Z",
    "window_et": "8:45 AM\u20138:50 AM ET",
@@ -349,17 +1879,32 @@
    "fill_status": "filled",
    "fill_reason": null,
    "order_id": "E2ARZQR015P7",
-   "settlement_side": null,
-   "result": null,
-   "payout": null,
-   "profit": null,
-   "split": null,
+   "settlement_side": "up",
+   "result": "WIN",
+   "payout": 1.06,
+   "profit": 0.159,
+   "split": {
+    "reserve": 0.159,
+    "main": 0.0,
+    "rollover": 0.0
+   },
    "loss_from": null,
-   "buckets_after": null,
-   "record_after": null,
+   "buckets_after": {
+    "reserve": 2.7448,
+    "rollover": 1.2008,
+    "main": 11.7972,
+    "backup": 0.0,
+    "locked": 1.2771,
+    "working": 0.0576
+   },
+   "record_after": {
+    "w": 424,
+    "l": 122,
+    "win_pct": 77.7
+   },
    "learn": null,
    "sealed_play": true,
-   "sealed_settle": false,
+   "sealed_settle": true,
    "terry_first_call": {
     "side": "up",
     "pct": 86.4,
@@ -382,7 +1927,35 @@
    "price_run_cents": null,
    "trigger_mode_used": "first_call",
    "terry_verify": null,
-   "trigger": null,
+   "trigger": {
+    "first_call": {
+     "would_fire": true,
+     "reason": null,
+     "fire_at_et": "8:46:30 AM ET",
+     "fire_elapsed_s": 90,
+     "ask": 0.84,
+     "result": "WIN",
+     "pnl": 0.1692
+    },
+    "lock": {
+     "would_fire": false,
+     "reason": "stack did not agree with the lock",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    },
+    "ours": {
+     "would_fire": false,
+     "reason": "pocket not reached",
+     "fire_at_et": null,
+     "fire_elapsed_s": null,
+     "ask": null,
+     "result": null,
+     "pnl": null
+    }
+   },
    "reaction": {
     "event": "first_call",
     "lock_print_at": "2026-12-01T13:46:30Z",
@@ -401,12 +1974,26 @@
     "at": "2026-12-01T13:46:32Z",
     "source": "lane_live_read"
    },
-   "lock_after": null,
+   "lock_after": {
+    "side": "up",
+    "pct": 94.5,
+    "at": "2026-12-01T13:48:21Z",
+    "at_et": "8:48:21 AM ET",
+    "against_us": false,
+    "note": "lock confirmed the first-call side"
+   },
    "slug": "cpc-btc-updown-5m-2026-12-01-1345z",
    "stake_rule": "GROWTH priced $0.8882 \u2014 solve on whole bank $16.92 (2 tokens) at ladder TF 1.00%, ask 0.84, win streak 0, succession x1.000, overdue x1.00 (q 0.2239, due >=5, deep >=9), run cum_pl -1.5233",
    "stake_from": {
     "reserve": 0.8882,
     "rollover": 0.0
+   },
+   "banked": 0.0,
+   "ladder_route": {
+    "pot_fill": 0.159,
+    "piggy_fill": 0.0,
+    "locked": 0.0,
+    "working": 0.0
    }
   },
   {
@@ -5600,1583 +7187,11 @@
    "sim10_stake": 11.98,
    "sim10_pnl": 0.31,
    "sim10_bank_after": 120.07
-  },
-  {
-   "window": "2026-12-01T11:20:00Z",
-   "window_et": "6:20 AM\u20136:25 AM ET",
-   "side": "down",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T11:22:07Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "down",
-     "pct": 76.98,
-     "seconds_in": 127,
-     "created_at": "2026-12-01T11:22:07Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": {
-     "side": "down",
-     "pct": 95.5,
-     "seconds_in": 172,
-     "created_at": "2026-12-01T11:22:52Z",
-     "seq": 68039,
-     "seal_ts": "2026-12-01T11:23:07+0000"
-    }
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.85,
-   "limit_price": 0.02,
-   "stake": 0.5724,
-   "shares": 0.65,
-   "cost": 0.5525,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E28PXZ2015PB",
-   "settlement_side": "down",
-   "result": "WIN",
-   "payout": 0.65,
-   "profit": 0.0975,
-   "split": {
-    "reserve": 0.0975,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 1.4105,
-    "rollover": 1.1903,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 405,
-    "l": 114,
-    "win_pct": 78.0
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "down",
-    "pct": 76.98,
-    "seconds_in": 127,
-    "created_at": "2026-12-01T11:22:07Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.88,
-    "at": "2026-12-01T11:22:12Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": "confirmed",
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "6:22:07 AM ET",
-     "fire_elapsed_s": 127,
-     "ask": 0.88,
-     "result": "WIN",
-     "pnl": 0.0781
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": "6:22:52 AM ET",
-     "fire_elapsed_s": 172,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T11:22:07Z",
-    "lock_print_et": "6:22:07 AM ET",
-    "decision_at": "2026-12-01T11:22:07Z",
-    "lag_s": 0.22,
-    "lag_ms": 216,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T11:22:07Z",
-   "ask_at_decision": {
-    "price": 0.88,
-    "at": "2026-12-01T11:22:12Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": {
-    "side": "down",
-    "pct": 95.5,
-    "at": "2026-12-01T11:22:52Z",
-    "at_et": "6:22:52 AM ET",
-    "against_us": false,
-    "note": "lock confirmed the first-call side"
-   },
-   "slug": "cpc-btc-updown-5m-2026-12-01-1120z",
-   "stake_rule": "GROWTH priced $0.5724 \u2014 solve on whole bank $15.61 (2 tokens) at ladder TF 1.00%, ask 0.88, win streak 7, succession x1.000 (confidence floor: Terry 76.98% < 80%), overdue x0.50 (q 0.2201, due >=5, deep >=10), run cum_pl -2.2974",
-   "stake_from": {
-    "reserve": 0.5724,
-    "rollover": 0.0
-   },
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.0975,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   },
-   "sim20_pnl": 0.94,
-   "sim10_stake": 12.01,
-   "sim10_pnl": 0.57,
-   "sim10_bank_after": 120.63
-  },
-  {
-   "window": "2026-12-01T11:15:00Z",
-   "window_et": "6:15 AM\u20136:20 AM ET",
-   "side": "up",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T11:17:15Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "up",
-     "pct": 77.92999999999999,
-     "seconds_in": 134,
-     "created_at": "2026-12-01T11:17:14Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": null
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.76,
-   "limit_price": 0.83,
-   "stake": 0.2101,
-   "shares": 0.29,
-   "cost": 0.2204,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E28MNKJ015P2",
-   "settlement_side": "up",
-   "result": "WIN",
-   "payout": 0.29,
-   "profit": 0.0696,
-   "split": {
-    "reserve": 0.0696,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 1.2931,
-    "rollover": 1.1903,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 404,
-    "l": 114,
-    "win_pct": 78.0
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "up",
-    "pct": 77.92999999999999,
-    "seconds_in": 134,
-    "created_at": "2026-12-01T11:17:14Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.73,
-    "at": "2026-12-01T11:17:18Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": null,
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "6:17:14 AM ET",
-     "fire_elapsed_s": 134,
-     "ask": 0.73,
-     "result": "WIN",
-     "pnl": 0.0777
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T11:17:14Z",
-    "lock_print_et": "6:17:14 AM ET",
-    "decision_at": "2026-12-01T11:17:15Z",
-    "lag_s": 1.37,
-    "lag_ms": 1372,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T11:17:14Z",
-   "ask_at_decision": {
-    "price": 0.73,
-    "at": "2026-12-01T11:17:18Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": {
-    "side": "up",
-    "pct": 93.5,
-    "at": "2026-12-01T11:18:26Z",
-    "at_et": "6:18:26 AM ET",
-    "against_us": false,
-    "note": "lock confirmed the first-call side"
-   },
-   "slug": "cpc-btc-updown-5m-2026-12-01-1115z",
-   "stake_rule": "GROWTH priced $0.2101 \u2014 solve on whole bank $15.54 (2 tokens) at ladder TF 1.00%, ask 0.73, win streak 6, succession x1.000 (confidence floor: Terry 77.93% < 80%), overdue x0.50 (q 0.2205, due >=5, deep >=10), run cum_pl -2.3670",
-   "stake_from": {
-    "reserve": 0.2101,
-    "rollover": 0.0
-   },
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.0696,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   }
-  },
-  {
-   "window": "2026-12-01T11:05:00Z",
-   "window_et": "6:05 AM\u20136:10 AM ET",
-   "side": "up",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T11:07:52Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "up",
-     "pct": 82.15,
-     "seconds_in": 169,
-     "created_at": "2026-12-01T11:07:49Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": {
-     "side": "up",
-     "pct": 98.5,
-     "seconds_in": 153,
-     "created_at": "2026-12-01T11:07:33Z",
-     "seq": 68018,
-     "seal_ts": "2026-12-01T11:09:07+0000"
-    }
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.7,
-   "limit_price": 0.85,
-   "stake": 0.6849,
-   "shares": 0.91,
-   "cost": 0.637,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E28GBV3G15P7",
-   "settlement_side": "up",
-   "result": "WIN",
-   "payout": 0.91,
-   "profit": 0.273,
-   "split": {
-    "reserve": 0.273,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 1.2235,
-    "rollover": 1.1903,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 403,
-    "l": 114,
-    "win_pct": 77.9
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "up",
-    "pct": 82.15,
-    "seconds_in": 169,
-    "created_at": "2026-12-01T11:07:49Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.75,
-    "at": "2026-12-01T11:07:54Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": "confirmed",
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "6:07:49 AM ET",
-     "fire_elapsed_s": 169,
-     "ask": 0.75,
-     "result": "WIN",
-     "pnl": 0.2283
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": "6:07:33 AM ET",
-     "fire_elapsed_s": 153,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T11:07:49Z",
-    "lock_print_et": "6:07:49 AM ET",
-    "decision_at": "2026-12-01T11:07:52Z",
-    "lag_s": 3.22,
-    "lag_ms": 3224,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T11:07:49Z",
-   "ask_at_decision": {
-    "price": 0.75,
-    "at": "2026-12-01T11:07:54Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": {
-    "side": "up",
-    "pct": 98.5,
-    "at": "2026-12-01T11:07:33Z",
-    "at_et": "6:07:33 AM ET",
-    "against_us": false,
-    "note": "lock confirmed the first-call side"
-   },
-   "slug": "cpc-btc-updown-5m-2026-12-01-1105z",
-   "stake_rule": "GROWTH priced $0.6849 \u2014 solve on whole bank $15.22 (2 tokens) at ladder TF 1.00%, ask 0.75, win streak 5, succession x3.000, overdue x0.50 (q 0.2209, due >=5, deep >=10), run cum_pl -2.6400",
-   "stake_from": {
-    "reserve": 0.6849,
-    "rollover": 0.0
-   },
-   "ridge_skip": {
-    "fire_price": 0.885,
-    "venue_price": 0.69,
-    "deviation": 0.195,
-    "at": "2026-12-01T11:07:59Z"
-   },
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.273,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   }
-  },
-  {
-   "window": "2026-12-01T11:00:00Z",
-   "window_et": "6:00 AM\u20136:05 AM ET",
-   "side": "up",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T11:01:41Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "up",
-     "pct": 77.18,
-     "seconds_in": 94,
-     "created_at": "2026-12-01T11:01:34Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": null
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.81,
-   "limit_price": 0.84,
-   "stake": 0.4277,
-   "shares": 0.58,
-   "cost": 0.4698,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E28DJMVG15P1",
-   "settlement_side": "up",
-   "result": "WIN",
-   "payout": 0.58,
-   "profit": 0.1102,
-   "split": {
-    "reserve": 0.1102,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 0.9026,
-    "rollover": 1.1903,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 402,
-    "l": 114,
-    "win_pct": 77.9
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "up",
-    "pct": 77.18,
-    "seconds_in": 94,
-    "created_at": "2026-12-01T11:01:34Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.74,
-    "at": "2026-12-01T11:01:47Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": null,
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "6:01:34 AM ET",
-     "fire_elapsed_s": 94,
-     "ask": 0.74,
-     "result": "WIN",
-     "pnl": 0.1503
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T11:01:34Z",
-    "lock_print_et": "6:01:34 AM ET",
-    "decision_at": "2026-12-01T11:01:41Z",
-    "lag_s": 7.23,
-    "lag_ms": 7228,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T11:01:34Z",
-   "ask_at_decision": {
-    "price": 0.74,
-    "at": "2026-12-01T11:01:47Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": null,
-   "slug": "cpc-btc-updown-5m-2026-12-01-1100z",
-   "stake_rule": "GROWTH priced $0.4277 \u2014 solve on whole bank $15.03 (2 tokens) at ladder TF 1.00%, ask 0.74, win streak 4, succession x1.000 (confidence floor: Terry 77.18% < 80%), overdue x1.00 (q 0.2214, due >=5, deep >=10), run cum_pl -2.8316",
-   "stake_from": {
-    "reserve": 0.4277,
-    "rollover": 0.0
-   },
-   "dip_adds": [
-    {
-     "n": 1,
-     "stake": 0.1426,
-     "stake_from": {
-      "reserve": 0.1426,
-      "rollover": 0.0
-     },
-     "trigger_price": 0.71,
-     "fill_price": 0.44,
-     "shares": 0.33,
-     "open_shares": 0.0,
-     "cost": 0.1452,
-     "order_id": "E28E7WSG15P8",
-     "side": "up",
-     "at": "2026-12-01T11:03:18Z",
-     "sell_state": "filled",
-     "sold_qty": 0.33,
-     "proceeds": 0.2266,
-     "cost_booked": 0.1452,
-     "profit": 0.0814,
-     "sells": [
-      {
-       "kind": "safe",
-       "price": 0.54,
-       "qty": 0.22,
-       "mode": "resting",
-       "order_id": "E28E7Y0055PB",
-       "state": "filled",
-       "filled_qty": 0.22,
-       "proceeds": 0.1188,
-       "avg_px": 0.54
-      },
-      {
-       "kind": "top",
-       "price": 0.98,
-       "qty": 0.11,
-       "mode": "resting",
-       "order_id": "E28E8RE015P9",
-       "state": "filled",
-       "filled_qty": 0.11,
-       "proceeds": 0.1078,
-       "avg_px": 0.98
-      }
-     ],
-     "sell_last_px": 0.98
-    }
-   ],
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.1102,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   }
-  },
-  {
-   "window": "2026-12-01T10:55:00Z",
-   "window_et": "5:55 AM\u20136:00 AM ET",
-   "side": "up",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T10:56:34Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "up",
-     "pct": 85.9,
-     "seconds_in": 92,
-     "created_at": "2026-12-01T10:56:32Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": null
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.73,
-   "limit_price": 0.83,
-   "stake": 0.7728,
-   "shares": 1.06,
-   "cost": 0.7738,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E28B7XQ015P9",
-   "settlement_side": "up",
-   "result": "WIN",
-   "payout": 1.06,
-   "profit": 0.2862,
-   "split": {
-    "reserve": 0.2862,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 0.7084,
-    "rollover": 1.1903,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 401,
-    "l": 114,
-    "win_pct": 77.9
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "up",
-    "pct": 85.9,
-    "seconds_in": 92,
-    "created_at": "2026-12-01T10:56:32Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.73,
-    "at": "2026-12-01T10:56:40Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": null,
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "5:56:32 AM ET",
-     "fire_elapsed_s": 92,
-     "ask": 0.73,
-     "result": "WIN",
-     "pnl": 0.2858
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T10:56:32Z",
-    "lock_print_et": "5:56:32 AM ET",
-    "decision_at": "2026-12-01T10:56:34Z",
-    "lag_s": 1.74,
-    "lag_ms": 1736,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T10:56:32Z",
-   "ask_at_decision": {
-    "price": 0.73,
-    "at": "2026-12-01T10:56:40Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": {
-    "side": "up",
-    "pct": 95.5,
-    "at": "2026-12-01T10:57:48Z",
-    "at_et": "5:57:48 AM ET",
-    "against_us": false,
-    "note": "lock confirmed the first-call side"
-   },
-   "slug": "cpc-btc-updown-5m-2026-12-01-1055z",
-   "stake_rule": "GROWTH priced $0.7728 \u2014 solve on whole bank $14.63 (2 tokens) at ladder TF 1.00%, ask 0.73, win streak 3, succession x1.953, overdue x1.00 (q 0.2218, due >=5, deep >=10), run cum_pl -3.1888",
-   "stake_from": {
-    "reserve": 0.3512,
-    "rollover": 0.4216
-   },
-   "dip_adds": [
-    {
-     "n": 1,
-     "stake": 0.2576,
-     "stake_from": {
-      "reserve": 0.0,
-      "rollover": 0.2576
-     },
-     "trigger_price": 0.63,
-     "fill_price": 0.68,
-     "shares": 0.43,
-     "open_shares": 0.0,
-     "cost": 0.2924,
-     "order_id": "E28BBADG15P5",
-     "side": "up",
-     "at": "2026-12-01T10:56:59Z",
-     "sell_state": "filled",
-     "sold_qty": 0.43,
-     "proceeds": 0.3634,
-     "cost_booked": 0.2924,
-     "profit": 0.071,
-     "sells": [
-      {
-       "kind": "safe",
-       "price": 0.78,
-       "qty": 0.2867,
-       "mode": "resting",
-       "order_id": "E28BBGTG15P6",
-       "state": "filled",
-       "filled_qty": 0.29,
-       "proceeds": 0.2262,
-       "avg_px": 0.78
-      },
-      {
-       "kind": "top",
-       "price": 0.98,
-       "qty": 0.1433,
-       "mode": "resting",
-       "order_id": "E28BCWF015P4",
-       "state": "filled",
-       "filled_qty": 0.14,
-       "proceeds": 0.1372,
-       "avg_px": 0.98
-      }
-     ],
-     "sell_last_px": 0.98
-    }
-   ],
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.2862,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   }
-  },
-  {
-   "window": "2026-12-01T10:40:00Z",
-   "window_et": "5:40 AM\u20135:45 AM ET",
-   "side": null,
-   "status": "NO_PLAY",
-   "armed": true,
-   "decided_at": "2026-12-01T10:55:15Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": null,
-    "terry_lock": {
-     "side": "up",
-     "pct": 98.5,
-     "seconds_in": 153,
-     "created_at": "2026-12-01T10:42:33Z",
-     "seq": 67866,
-     "seal_ts": "2026-12-01T10:46:59+0000"
-    }
-   },
-   "ballot": {
-    "result": "NO_BALLOT",
-    "side": "up"
-   },
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": null,
-   "limit_price": null,
-   "stake": null,
-   "shares": null,
-   "cost": null,
-   "fill_status": "not_played",
-   "fill_reason": "Terry locked but our stack never formed",
-   "order_id": null,
-   "settlement_side": "up",
-   "result": null,
-   "payout": null,
-   "profit": null,
-   "split": null,
-   "loss_from": null,
-   "buckets_after": null,
-   "record_after": null,
-   "learn": null,
-   "sealed_play": false,
-   "sealed_settle": false,
-   "terry_first_call": null,
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": null,
-   "ask_at_first_call": null,
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": null,
-   "terry_verify": null,
-   "trigger": {
-    "first_call": {
-     "would_fire": false,
-     "reason": "Terry made no first call this window",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": "5:42:33 AM ET",
-     "fire_elapsed_s": 153,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": null,
-   "flip": null,
-   "prestaged": false,
-   "trigger_source": null,
-   "trigger_at": null,
-   "ask_at_decision": null,
-   "lock_after": null,
-   "sim20_pnl": 0.3,
-   "sim10_stake": 11.96,
-   "sim10_pnl": 0.18,
-   "sim10_bank_after": 119.76
-  },
-  {
-   "window": "2026-12-01T10:50:00Z",
-   "window_et": "5:50 AM\u20135:55 AM ET",
-   "side": "down",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T10:52:12Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "down",
-     "pct": 75.08,
-     "seconds_in": 131,
-     "created_at": "2026-12-01T10:52:11Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": null
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.82,
-   "limit_price": 0.07,
-   "stake": 0.7066,
-   "shares": 0.85,
-   "cost": 0.697,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E2897TPG15P7",
-   "settlement_side": "down",
-   "result": "WIN",
-   "payout": 0.85,
-   "profit": 0.153,
-   "split": {
-    "reserve": 0.153,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 0.3512,
-    "rollover": 1.1555,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 400,
-    "l": 114,
-    "win_pct": 77.8
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "down",
-    "pct": 75.08,
-    "seconds_in": 131,
-    "created_at": "2026-12-01T10:52:11Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.83,
-    "at": "2026-12-01T10:52:18Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": null,
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "5:52:11 AM ET",
-     "fire_elapsed_s": 131,
-     "ask": 0.83,
-     "result": "WIN",
-     "pnl": 0.1447
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T10:52:11Z",
-    "lock_print_et": "5:52:11 AM ET",
-    "decision_at": "2026-12-01T10:52:12Z",
-    "lag_s": 1.22,
-    "lag_ms": 1225,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T10:52:11Z",
-   "ask_at_decision": {
-    "price": 0.83,
-    "at": "2026-12-01T10:52:18Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": {
-    "side": "down",
-    "pct": 97.5,
-    "at": "2026-12-01T10:53:21Z",
-    "at_et": "5:53:21 AM ET",
-    "against_us": false,
-    "note": "lock confirmed the first-call side"
-   },
-   "slug": "cpc-btc-updown-5m-2026-12-01-1050z",
-   "stake_rule": "GROWTH priced $0.7066 \u2014 solve on whole bank $14.47 (2 tokens) at ladder TF 1.00%, ask 0.83, win streak 2, succession x1.000 (confidence floor: Terry 75.08% < 80%), overdue x1.00 (q 0.2222, due >=5, deep >=9), run cum_pl -3.3418",
-   "stake_from": {
-    "reserve": 0.1955,
-    "rollover": 0.5111
-   },
-   "ridge_skip": {
-    "fire_price": 0.655,
-    "venue_price": 0.9,
-    "deviation": 0.245,
-    "at": "2026-12-01T10:52:55Z"
-   },
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.153,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   }
-  },
-  {
-   "window": "2026-12-01T10:45:00Z",
-   "window_et": "5:45 AM\u20135:50 AM ET",
-   "side": "up",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T10:48:12Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "up",
-     "pct": 77.91,
-     "seconds_in": 191,
-     "created_at": "2026-12-01T10:48:11Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": null
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.92,
-   "limit_price": 0.92,
-   "stake": 0.6564,
-   "shares": 0.8,
-   "cost": 0.736,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E287D96G15P4",
-   "settlement_side": "up",
-   "result": "WIN",
-   "payout": 0.8,
-   "profit": 0.064,
-   "split": {
-    "reserve": 0.064,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 0.1955,
-    "rollover": 1.1486,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 399,
-    "l": 114,
-    "win_pct": 77.8
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "up",
-    "pct": 77.91,
-    "seconds_in": 191,
-    "created_at": "2026-12-01T10:48:11Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.82,
-    "at": "2026-12-01T10:48:17Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": null,
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "5:48:11 AM ET",
-     "fire_elapsed_s": 191,
-     "ask": 0.82,
-     "result": "WIN",
-     "pnl": 0.1441
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T10:48:11Z",
-    "lock_print_et": "5:48:11 AM ET",
-    "decision_at": "2026-12-01T10:48:12Z",
-    "lag_s": 0.99,
-    "lag_ms": 990,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T10:48:11Z",
-   "ask_at_decision": {
-    "price": 0.82,
-    "at": "2026-12-01T10:48:17Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": {
-    "side": "up",
-    "pct": 96.5,
-    "at": "2026-12-01T10:48:51Z",
-    "at_et": "5:48:51 AM ET",
-    "against_us": false,
-    "note": "lock confirmed the first-call side"
-   },
-   "slug": "cpc-btc-updown-5m-2026-12-01-1045z",
-   "stake_rule": "GROWTH priced $0.6564 \u2014 solve on whole bank $14.41 (2 tokens) at ladder TF 1.00%, ask 0.82, win streak 1, succession x1.000 (confidence floor: Terry 77.91% < 80%), overdue x1.00 (q 0.2227, due >=5, deep >=9), run cum_pl -3.4058",
-   "stake_from": {
-    "reserve": 0.1315,
-    "rollover": 0.5249
-   },
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.064,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   }
-  },
-  {
-   "window": "2026-12-01T10:30:00Z",
-   "window_et": "5:30 AM\u20135:35 AM ET",
-   "side": null,
-   "status": "NO_PLAY",
-   "armed": true,
-   "decided_at": "2026-12-01T10:45:10Z",
-   "signals": {
-    "early": {
-     "side": "up",
-     "pct": 77.9,
-     "at_elapsed_s": 100,
-     "open_px": 61025.845,
-     "index_px": 61073.88,
-     "seq": 67847,
-     "seal_ts": "2026-12-01T10:31:48+0000"
-    },
-    "plain": null,
-    "terry_call": null,
-    "terry_lock": {
-     "side": "up",
-     "pct": 97.5,
-     "seconds_in": 153,
-     "created_at": "2026-12-01T10:32:33Z",
-     "seq": 67855,
-     "seal_ts": "2026-12-01T10:38:18+0000"
-    }
-   },
-   "ballot": {
-    "result": "NO_BALLOT",
-    "side": null
-   },
-   "btc_open": 61025.845,
-   "index_at_entry": 61073.88,
-   "gap_at_entry": 48.03,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": null,
-   "limit_price": null,
-   "stake": null,
-   "shares": null,
-   "cost": null,
-   "fill_status": "not_played",
-   "fill_reason": "Terry locked but our stack never formed",
-   "order_id": null,
-   "settlement_side": "up",
-   "result": null,
-   "payout": null,
-   "profit": null,
-   "split": null,
-   "loss_from": null,
-   "buckets_after": null,
-   "record_after": null,
-   "learn": null,
-   "sealed_play": false,
-   "sealed_settle": false,
-   "terry_first_call": null,
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": null,
-   "ask_at_first_call": null,
-   "ask_at_ours_agree": null,
-   "ask_at_lock": {
-    "price": 0.96,
-    "at": "2026-12-01T10:32:47Z",
-    "source": "signal_seal"
-   },
-   "price_run_cents": null,
-   "trigger_mode_used": null,
-   "terry_verify": null,
-   "trigger": {
-    "first_call": {
-     "would_fire": false,
-     "reason": "Terry made no first call this window",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": "5:32:33 AM ET",
-     "fire_elapsed_s": 153,
-     "ask": 0.96,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": null,
-   "flip": null,
-   "prestaged": false,
-   "trigger_source": null,
-   "trigger_at": null,
-   "ask_at_decision": null,
-   "lock_after": null
-  },
-  {
-   "window": "2026-12-01T10:35:00Z",
-   "window_et": "5:35 AM\u20135:40 AM ET",
-   "side": "up",
-   "status": "PLAYED",
-   "armed": true,
-   "decided_at": "2026-12-01T10:36:32Z",
-   "signals": {
-    "early": null,
-    "plain": null,
-    "terry_call": {
-     "side": "up",
-     "pct": 88.63,
-     "seconds_in": 89,
-     "created_at": "2026-12-01T10:36:29Z",
-     "seq": null,
-     "seal_ts": null,
-     "source": "live_socket"
-    },
-    "terry_lock": {
-     "side": "up",
-     "pct": 94.5,
-     "seconds_in": 168,
-     "created_at": "2026-12-01T10:37:48Z",
-     "seq": 67857,
-     "seal_ts": "2026-12-01T10:38:24+0000"
-    }
-   },
-   "ballot": null,
-   "btc_open": null,
-   "index_at_entry": null,
-   "gap_at_entry": null,
-   "stack_completed_elapsed_s": null,
-   "agreement_elapsed_s": null,
-   "call_made_at": null,
-   "call_made_et": null,
-   "entry_price": 0.85,
-   "limit_price": 0.92,
-   "stake": 0.651,
-   "shares": 0.79,
-   "cost": 0.6715,
-   "fill_status": "filled",
-   "fill_reason": null,
-   "order_id": "E2821JKG15P4",
-   "settlement_side": "up",
-   "result": "WIN",
-   "payout": 0.79,
-   "profit": 0.1185,
-   "split": {
-    "reserve": 0.1185,
-    "main": 0.0,
-    "rollover": 0.0
-   },
-   "loss_from": null,
-   "buckets_after": {
-    "reserve": 0.1315,
-    "rollover": 1.1486,
-    "main": 11.7972,
-    "backup": 0.0,
-    "locked": 1.2771,
-    "working": 0.0538
-   },
-   "record_after": {
-    "w": 398,
-    "l": 114,
-    "win_pct": 77.7
-   },
-   "learn": null,
-   "sealed_play": true,
-   "sealed_settle": true,
-   "terry_first_call": {
-    "side": "up",
-    "pct": 88.63,
-    "seconds_in": 89,
-    "created_at": "2026-12-01T10:36:29Z",
-    "seq": null,
-    "seal_ts": null,
-    "source": "live_socket"
-   },
-   "ours_pocket": "none",
-   "ours_agree_at_s": null,
-   "agreement_at_first_call": "silent",
-   "ask_at_first_call": {
-    "price": 0.82,
-    "at": "2026-12-01T10:36:35Z",
-    "source": "lane_live_read"
-   },
-   "ask_at_ours_agree": null,
-   "ask_at_lock": null,
-   "price_run_cents": null,
-   "trigger_mode_used": "first_call",
-   "terry_verify": "confirmed",
-   "trigger": {
-    "first_call": {
-     "would_fire": true,
-     "reason": null,
-     "fire_at_et": "5:36:29 AM ET",
-     "fire_elapsed_s": 89,
-     "ask": 0.82,
-     "result": "WIN",
-     "pnl": 0.1429
-    },
-    "lock": {
-     "would_fire": false,
-     "reason": "stack did not agree with the lock",
-     "fire_at_et": "5:37:48 AM ET",
-     "fire_elapsed_s": 168,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    },
-    "ours": {
-     "would_fire": false,
-     "reason": "pocket not reached",
-     "fire_at_et": null,
-     "fire_elapsed_s": null,
-     "ask": null,
-     "result": null,
-     "pnl": null
-    }
-   },
-   "reaction": {
-    "event": "first_call",
-    "lock_print_at": "2026-12-01T10:36:29Z",
-    "lock_print_et": "5:36:29 AM ET",
-    "decision_at": "2026-12-01T10:36:32Z",
-    "lag_s": 2.16,
-    "lag_ms": 2155,
-    "source": "live_socket_first_call"
-   },
-   "flip": null,
-   "prestaged": true,
-   "trigger_source": "first_call",
-   "trigger_at": "2026-12-01T10:36:29Z",
-   "ask_at_decision": {
-    "price": 0.82,
-    "at": "2026-12-01T10:36:35Z",
-    "source": "lane_live_read"
-   },
-   "lock_after": {
-    "side": "up",
-    "pct": 94.5,
-    "at": "2026-12-01T10:37:48Z",
-    "at_et": "5:37:48 AM ET",
-    "against_us": false,
-    "note": "lock confirmed the first-call side"
-   },
-   "slug": "cpc-btc-updown-5m-2026-12-01-1035z",
-   "stake_rule": "GROWTH priced $0.6510 \u2014 solve on whole bank $14.29 (2 tokens) at ladder TF 1.00%, ask 0.82, win streak 0, succession x1.000, overdue x1.00 (q 0.2231, due >=5, deep >=9), run cum_pl -3.5243",
-   "stake_from": {
-    "reserve": 0.013,
-    "rollover": 0.638
-   },
-   "banked": 0.0,
-   "ladder_route": {
-    "pot_fill": 0.1185,
-    "piggy_fill": 0.0,
-    "locked": 0.0,
-    "working": 0.0
-   },
-   "sim20_pnl": 1.16,
-   "sim10_stake": 11.89,
-   "sim10_pnl": 0.69,
-   "sim10_bank_after": 119.58
   }
  ],
  "early_pocket": {
   "armed": true,
-  "net_pl": -4.5605,
+  "net_pl": -4.5196,
   "committed": 0.0,
   "profits_available": 0.0,
   "min_profits": 0.2,
@@ -7187,7 +7202,7 @@
    "min_conf_pct": 90.0,
    "min_profits": 0.2,
    "stake_frac": 0.25,
-   "net_pl": -4.5605,
+   "net_pl": -4.5196,
    "committed": 0.0,
    "profits_available": 0.0,
    "funding": "ladder_vault",
@@ -7197,7 +7212,7 @@
    "phase": 1,
    "cap": 3.0,
    "tf": 0.01,
-   "restore_remaining": 1.6655,
+   "restore_remaining": 1.215,
    "rule": "EARLY + PLAIN both >=90% and agreeing -> ONE early bet per window, funded ONLY from the WINNINGS LADDER vault working pool (gross win profits of both lanes, split 50/50 locked/working after token repair; never pot seed, piggy or backup; gate: working pool >= $0.20); Terry lane primary, opposite first call closes the early position first"
   },
   "record": {
