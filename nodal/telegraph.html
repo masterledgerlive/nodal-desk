@@ -427,6 +427,18 @@ function ticketHTML(r){
     +(miss.length?'<div class="small" style="margin-top:4px">not in the lane record: '+esc(miss.join(', '))+' — shown as missing, not filled in.</div>':'')
     +'</div>';
 }
+function ridgeBadge(win){ return win==null?'<span class="badge b-wait">OPEN</span>':(win?'<span class="badge b-win">✓ CORRECT</span>':'<span class="badge b-loss">✗ WRONG</span>'); }
+function ridgeRelText(rel){
+  if(rel==='AGREE') return 'agrees with the lane\'s played side';
+  if(rel==='OPPOSITE') return '<b class="dn">OPPOSITE the lane — signal only, the original direction stands</b>';
+  if(rel==='LANE-NO-PLAY') return 'the lane sat this window out';
+  return '';
+}
+function ridgeRowHTML(rb, whenLabel){
+  if(!rb) return '';
+  if(!rb.fired) return '<div class="rowline">🏔 <b>RIDGE</b> — no pre-call '+whenLabel+' (its rule fires ≥120s in, only on a clean one-sided path: ≤1 crossing, ≥75% of polls on the leader\'s side, leader ≥15¢ clear). <span class="small">A read, not a sealed call.</span></div>';
+  return '<div class="rowline">🏔 <b>RIDGE PRE-CALL</b> — <b class="'+(rb.side==='up'?'up':'dn')+'">'+sideWord(rb.side)+'</b> @ '+(rb.price!=null?Math.round(rb.price*100)+'¢':'—')+' · fired '+(rb.elapsed!=null?rb.elapsed+'s':'')+' in'+(rb.relation?' · '+ridgeRelText(rb.relation):'')+' &nbsp;'+ridgeBadge(rb.win)+'</div>';
+}
 function renderPipeNext(){
   const el=$('btcNext'), P=D.pipe; if(!P||!P.next) return;
   const L=P.live||{}, N=P.next, pred=N.prediction, fm=N.forming||{};
@@ -448,6 +460,12 @@ function renderPipeNext(){
     +'<div class="small">Left: the live window\'s real path vs its price-to-beat. Right: the predicted next window — '+(pred?(OV?'teal fan = the spread of possible paths (10–90th percentile of graded window moves); bold dashed = the central prediction.':'bold dashed = the central prediction (possibilities fan is OFF).'):'dashed = the forming read\'s direction only, until the stamp lands.')+' Path grain: desk polls ~1/min + this page\'s 5s tick — never smoothed.</div>';
   const rp=P.predictions_recent||[];
   if(rp.length){ h+='<div class="small" style="letter-spacing:1.5px;margin-top:8px">THE STAMP LOG — APPEND-ONLY, GRADED AS STAMPED</div>'+rp.map(p=>'<div class="trow"><span class="tt">'+esc(p.issued_et||'')+'</span><span>'+esc(p.window_et||'')+' → <b class="'+(p.side==='up'?'up':'dn')+'">'+sideWord(p.side)+'</b> '+Math.round(p.chance*100)+'%</span>'+(p.correct!=null?'<span class="badge '+(p.correct?'b-win':'b-loss')+'">'+(p.correct?'✓ CORRECT':'✗ WRONG')+'</span>':'<span class="badge b-wait">OPEN</span>')+'</div>').join(''); }
+  const R=P.ridge;
+  if(R&&R.recent&&R.recent.length){ const rec=R.record||{}, tr=R.trial||{};
+    h+='<div class="small" style="letter-spacing:1.5px;margin-top:8px">🏔 RIDGE PRE-CALLS — MID-WINDOW READS, GRADED AS THEY LAND</div>'
+      +R.recent.map(x=>'<div class="trow"><span class="tt">'+esc(x.window_et||'')+'</span><span>→ <b class="'+(x.side==='up'?'up':'dn')+'">'+sideWord(x.side)+'</b> '+(x.price!=null?Math.round(x.price*100)+'¢':'')+' @ '+(x.elapsed!=null?x.elapsed+'s':'')+(x.relation?' · '+esc(x.relation):'')+'</span>'+ridgeBadge(x.win)+'</div>').join('')
+      +'<div class="small">RIDGE library record: <b>'+(rec.pre_calls!=null?rec.pre_calls:'—')+'</b> pre-calls · <b>'+(rec.w!=null?rec.w:'—')+'W–'+(rec.l!=null?rec.l:'—')+'L</b> · '+(rec.pnl_1!=null?((rec.pnl_1>=0?'+':'')+money(rec.pnl_1)):'—')+' priced at $1 · sealed baby trial: '+(tr.graded!=null?tr.graded:'—')+' graded, '+(tr.w!=null?tr.w:'—')+'W–'+(tr.l!=null?tr.l:'—')+'L, '+(tr.pnl!=null?('+'+money(tr.pnl)):'—')+'. '+(R.layer_status?esc(R.layer_status):'')+'</div>';
+  }
   el.innerHTML=h;
 }
 function renderPipeLive(){
@@ -467,6 +485,7 @@ function renderPipeLive(){
     +'<div class="graphbox">'+graphSVG({path, target:L.open_px, markers:OV?markersOf(L.tape,false):[], elapsedNow})+'</div>';
   if(pred){ h+='<div class="basis"><b>THE CALL BEING GRADED:</b> stamped '+esc(pred.issued_et||'')+', before this window opened — <b class="'+(pred.side==='up'?'up':'dn')+'">'+sideWord(pred.side)+'</b> at '+Math.round(pred.chance*100)+'% · route '+esc(pred.family||'—')+'<br><span class="small">'+esc(pred.basis||'')+'</span></div>'; }
   else { h+='<div class="basis"><b>THE CALL BEING GRADED:</b> no stamped prediction exists for this window — the stamp feed began 2026-11-29 and this window predates a stamp landing. Nothing is back-filled; the graded card will say so.</div>'; }
+  if(P.ridge){ h+=ridgeRowHTML(P.ridge.live, 'yet this window'); }
   const rounds=(D.micro&&D.micro.rounds)||[];
   const tr=rounds.find(r=>r.window===L.window&&r.status==='PLAYED');
   const latest=rounds.filter(r=>r.status==='PLAYED').reduce((a,b)=>!a||(b.window||'')>(a.window||'')?b:a,null);
@@ -488,6 +507,7 @@ function renderPipeLast(){
     +'<div class="graphbox">'+graphSVG({path:G.path||[], target:G.open_px, fan, pred:predLine, markers:OV?markersOf(G.tape,true):[]})+'</div>';
   if(G.prediction){ h+='<div class="rowline">The stamped prediction said <b class="'+(G.prediction.side==='up'?'up':'dn')+'">'+sideWord(G.prediction.side)+'</b> at '+Math.round(G.prediction.chance*100)+'% (stamped '+esc(G.prediction.issued_et||'')+') &nbsp;<span class="badge '+(G.pred_correct?'b-win':'b-loss')+'">'+(G.pred_correct?'✓ PREDICTION CORRECT':'✗ PREDICTION WRONG')+'</span></div>'; }
   else { h+='<div class="rowline"><span class="badge b-wait">NO STAMPED PREDICTION FOR THIS WINDOW</span> <span class="small">— the stamp feed began 2026-11-29; older windows are never back-filled.</span></div>'; }
+  if(P.ridge&&P.ridge.by_window){ const rb=P.ridge.by_window[G.window]; if(rb){ h+=ridgeRowHTML({fired:true, side:rb.side, price:rb.price, elapsed:rb.elapsed, relation:rb.relation, win:rb.win}, ''); } else { h+=ridgeRowHTML({fired:false}, 'on that window'); } }
   h+='<div class="small" style="letter-spacing:1.5px;margin-top:8px">📼 THE FULL CALL TAPE — GRADED vs SETTLEMENT</div>'+tapeList(G.tape,true);
   if(G.signs&&G.signs.length){ h+='<div class="small" style="letter-spacing:1.5px;margin-top:10px">🧾 CHEAT-SHEET SIGNS THAT FIRED — GRADED</div>'+G.signs.map(s=>'<div class="trow"><span><b>'+esc(s.word||s.why)+'</b> <span class="small">'+esc(s.text||'')+'</span></span>'+(s.grade==='held'?'<span class="badge b-win">✓ LEADER HELD</span>':s.grade==='fell'?'<span class="badge b-loss">✗ LEADER FELL</span>':'<span class="badge b-wait">'+esc(s.grade||'fact')+'</span>')+'</div>').join('')+'<div class="small">'+esc((G.signs[0]||{}).grade_note||'')+'</div>'; }
   if(G.fade){ const f=G.fade; h+='<div class="small" style="letter-spacing:1.5px;margin-top:10px">📉 FADE RECORD — THIS ROUND</div><div class="trow"><span>Terry first-called <b class="'+(f.fc_side==='up'?'up':'dn')+'">'+sideWord(f.fc_side)+'</b> at '+(f.fc_pct!=null?(+f.fc_pct).toFixed(1)+'%':'—')+' · called side\'s lowest live chance <b>'+(f.min_chance!=null?(+f.min_chance).toFixed(1)+'%':'—')+'</b>'+(f.lock_side?' · LOCK '+sideWord(f.lock_side)+(f.lock_agree?' (agreed)':' <b class="dn">(FLIPPED)</b>'):'')+'</span>'+(f.won!=null?'<span class="badge '+(f.won?'b-win':'b-loss')+'">'+(f.won?'✓ CALL WON':'✗ CALL LOST')+'</span>':'')+'</div>'; }
