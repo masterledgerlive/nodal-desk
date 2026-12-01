@@ -1,11 +1,11 @@
 {
- "built_at": 1796093915,
- "window": "2026-12-01T02:55:00Z",
- "window_ends_in_s": 85,
+ "built_at": 1796094708,
+ "window": "2026-12-01T03:10:00Z",
+ "window_ends_in_s": 192,
  "daemon": {
   "state": "STALLED",
-  "updated": "2026-12-01T02:58:44Z",
-  "chain": 66965,
+  "updated": "2026-12-01T03:13:01Z",
+  "chain": 66997,
   "stall_components": [
    "btc_arena",
    "deploy_cycle",
@@ -15,40 +15,16 @@
   "note": "The live pipeline runs as one AI-free program (nodal/live_daemon.py). A stall shows here and in nodal/daemon_state.json \u2014 no agent run needed."
  },
  "wave": {
-  "state": "FLAT",
-  "plain": "going up and down in place \u2014 resting",
-  "drift": -7.0,
-  "range": 23.2,
-  "flips": 1,
-  "open": 60075.630000000005,
-  "last": 60068.615000000005
+  "state": "FALLING",
+  "plain": "going down and staying down",
+  "drift": -42.8,
+  "range": 42.8,
+  "flips": 0,
+  "open": 60324.005000000005,
+  "last": 60281.16
  },
  "chart": {
   "points": [
-   [
-    1796092246,
-    60266.744999999995
-   ],
-   [
-    1796092390,
-    60274.455
-   ],
-   [
-    1796092523,
-    60307.79
-   ],
-   [
-    1796092655,
-    60389.805
-   ],
-   [
-    1796092844,
-    60308.91499999999
-   ],
-   [
-    1796092947,
-    60255.785
-   ],
    [
     1796093167,
     60199.19
@@ -80,33 +56,57 @@
    [
     1796093915,
     60068.615000000005
+   ],
+   [
+    1796094041,
+    60187.045
+   ],
+   [
+    1796094143,
+    60260.875
+   ],
+   [
+    1796094347,
+    60287.505000000005
+   ],
+   [
+    1796094437,
+    60400.880000000005
+   ],
+   [
+    1796094645,
+    60324.005000000005
+   ],
+   [
+    1796094708,
+    60281.16
    ]
   ],
   "bounds": [
-   1796092200,
-   1796092500,
-   1796092800,
    1796093100,
    1796093400,
    1796093700,
-   1796094000
+   1796094000,
+   1796094300,
+   1796094600,
+   1796094900
   ],
-  "open": 60075.630000000005,
-  "wstart": 1796092200,
-  "wend": 1796094000
+  "open": 60324.005000000005,
+  "wstart": 1796093100,
+  "wend": 1796094900
  },
  "models": [
   {
    "name": "PLAIN",
    "mode": "REAL",
-   "streak": 4,
+   "streak": 6,
    "best": 22,
    "bank": 656167809.67,
    "savings": 0.0,
-   "graded": 2466,
-   "wins": 1965,
-   "call": null,
-   "chance": null,
+   "graded": 2468,
+   "wins": 1967,
+   "call": "down",
+   "chance": 0.6996,
    "ask": null,
    "follow": null,
    "sell_text": "Sell when the bid hits 95\u00a2 \u2014 or it rides to the end of the window.",
@@ -122,17 +122,27 @@
    "savings": 536894180.52,
    "graded": 1912,
    "wins": 1506,
-   "call": null,
-   "chance": null,
-   "ask": null,
-   "follow": null,
+   "call": "down",
+   "chance": 0.6203,
+   "ask": 0.65,
+   "follow": "FIRE",
    "sell_text": "Take the money at the 88\u00a2 value line \u2014 or it flips once if the wave turns.",
    "sell_mark": 0.88,
-   "payout": null,
-   "payout_value": null,
+   "payout": {
+    "stake": 0.5,
+    "win": 0.26,
+    "lose": -0.51,
+    "shares": 0.769
+   },
+   "payout_value": {
+    "stake": 0.5,
+    "win": 0.16,
+    "lose": -0.51,
+    "shares": 0.769
+   },
    "value_hit": false,
    "flipped": false,
-   "flip_state": "NO FLIP COMING \u2014 EARLY has not called this window"
+   "flip_state": "FLIP ARMED \u2014 one flip can still come before this window ends"
   },
   {
    "name": "RIPTIDE",
@@ -160,24 +170,16 @@
    "src": "order book (no poll yet)"
   },
   {
-   "text": "EARLY's read is getting stronger as the window goes on.",
-   "src": "EARLY's in-window samples"
+   "text": "All the models that have called are pointing the same way: DOWN.",
+   "src": "the sealed calls"
+  },
+  {
+   "text": "The price dropped $43 in the last two minutes \u2014 a real push, not a drift.",
+   "src": "price trail (last 2 minutes)"
   }
  ],
- "happening": "Bitcoin is FLAT \u2014 going up and down in place \u2014 resting (-7 dollars this window). No model has called yet this window; they usually speak 2\u20133 minutes in. 1 minutes 25 seconds left in the window.",
+ "happening": "Bitcoin is FALLING \u2014 going down and staying down (-43 dollars this window). PLAIN says BUY DOWN; EARLY says BUY DOWN. 3 minutes 12 seconds left in the window.",
  "history": [
-  {
-   "window": "2026-12-01T02:20:00Z",
-   "result": "up",
-   "plain": true,
-   "early": null
-  },
-  {
-   "window": "2026-12-01T02:25:00Z",
-   "result": "up",
-   "plain": true,
-   "early": null
-  },
   {
    "window": "2026-12-01T02:35:00Z",
    "result": "up",
@@ -187,6 +189,18 @@
   {
    "window": "2026-12-01T02:40:00Z",
    "result": "down",
+   "plain": true,
+   "early": null
+  },
+  {
+   "window": "2026-12-01T02:50:00Z",
+   "result": "down",
+   "plain": true,
+   "early": null
+  },
+  {
+   "window": "2026-12-01T03:00:00Z",
+   "result": "up",
    "plain": true,
    "early": null
   }
