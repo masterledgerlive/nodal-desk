@@ -821,6 +821,11 @@ function renderMicro(){
   const M=D.micro; if(!M) return;
   const B=M.buckets||{}, R=M.record||{};
   const live = M.mode==='LIVE';
+  const MD=M.models||[];
+  const modelsHtml=MD.length?('<div style="margin-top:6px"><div class="rowline">🧬 <b>MODELS</b> — every model this lane has run: retired models keep their frozen finals; the live model counts from zero from its swap</div>'
+    +'<table class="mtable"><thead><tr><th>MODEL</th><th>STATUS</th><th>RECORD</th><th>P/L</th><th>RULE</th></tr></thead><tbody>'
+    +MD.map(m=>'<tr><td><b>'+esc(m.name)+'</b></td><td>'+(m.status==='LIVE'?'<b style="color:var(--up)">LIVE</b>':'RETIRED')+'</td><td>'+((m.record||{}).w||0)+'W–'+((m.record||{}).l||0)+'L</td><td><b class="'+((m.pl||0)>=0?'up':'dn')+'">'+((m.pl||0)>=0?'+':'')+m4(m.pl)+'</b></td><td><span class="small">'+esc(m.rule||'')+'</span></td></tr>').join('')
+    +'</tbody></table></div>'):'';
   $('microPanel').innerHTML =
     '<div class="rowline" style="font-size:16.5px">🧪 MICRO TEST — $1.33 LIVE RECORD · '+(live?'<b style="color:var(--up)">LIVE MONEY</b>':'<b style="color:var(--gold)">PREVIEW</b> <span class="small">(record-only until MICRO-ARMED — would-be entries at the live ask, splits simulated)</span>')+'</div>'
     +'<div class="rowline">Pot <b style="color:var(--gold)">'+m4(M.pot)+'</b> of '+m4(M.pot_start)+' start · <b>SET STAKE '+(M.set_stake==null?'$0.20':m4(M.set_stake))+'</b> flat per trigger · stake now <b>'+m4(M.stake_now)+'</b> · ride to settlement — no 95c exit, no flip</div>'
@@ -828,7 +833,8 @@ function renderMicro(){
     +'<div class="rowline">Record: <b>'+(R.w||0)+'W–'+(R.l||0)+'L</b>'+(R.win_pct==null?'':' · win '+R.win_pct+'%')+' · played '+(R.played||0)+' · stack-only '+(R.stack_only||0)+' · no-play '+(R.no_play||0)+' · no-fill '+(R.no_fill||0)+' · rounds logged '+(R.rounds||0)+'</div>'
     +'<div class="rowline">🎯 <b>TRIGGER: Terry calls UP/DOWN → we buy/sell that side, that instant.</b> — the lane keys on the <b>earliest</b> directional call on his live feed (in practice his FIRST CALL) with <b>pre-staged params</b> · no lock wait, no agreement condition, no extra gate · his LOCK is recorded, never a gate, never a flip · lag measured per round below</div>'
     +'<div class="small">'+esc(M.rule||'')+'</div>'
-    +((M.model_change&&M.model_change.text)?'<div class="rowline" style="margin-top:4px">🔧 <b>WHAT CHANGED IN THIS MODEL</b> — '+esc(M.model_change.text)+'</div>':'');
+    +((M.model_change&&M.model_change.text)?'<div class="rowline" style="margin-top:4px">🔧 <b>WHAT CHANGED IN THIS MODEL</b> — '+esc(M.model_change.text)+'</div>':'')
+    +modelsHtml;
   const S=M.speed_vs_truth||{};
   const bandLine=(label,st)=>{
     if(!st||!st.n) return '';
