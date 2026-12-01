@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ENGINE STACK — how the model is built</title>
+<style>
+  :root{--bg:#0b0f14;--card:#131a22;--line:#243040;--txt:#eef3f8;--dim:#9db2c6;--acc:#37c978;--acc2:#2f9df6;--warn:#f6b73c;--gray:#54626f;--red:#ff6b6b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:32px;margin:10px 0 4px;line-height:1.15}
+  .sub{font-size:18px;color:var(--dim);margin:0 0 14px}
+  .pipe{border:2px solid var(--acc2);background:#0d141d;border-radius:14px;padding:14px 18px;font-size:18px;margin:14px 0}
+  .block{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:16px 18px}
+  .blk-live{border-color:var(--acc)}
+  .blk-paper{border-color:var(--warn)}
+  .blk-ret{border-color:var(--gray);opacity:.88}
+  .blk-copy{border-color:var(--acc2)}
+  .layer{font-size:13px;color:var(--dim);letter-spacing:.08em;font-weight:700}
+  .pill{display:inline-block;font-weight:800;border-radius:999px;padding:2px 12px;font-size:13.5px;letter-spacing:.05em;float:right}
+  .pill.live{background:var(--acc);color:#06130b}
+  .pill.paper{background:var(--warn);color:#1a1200}
+  .pill.ret{background:var(--gray);color:#dfe7ee}
+  h2{font-size:23px;margin:6px 0 6px;line-height:1.2}
+  p{font-size:17.5px;margin:8px 0}
+  .kv{font-size:16.5px}
+  .dial{background:#0a0e13;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;margin:10px 0}
+  .dial b{color:var(--acc2)}
+  .nums{font-size:18.5px;font-weight:700}
+  .pos{color:var(--acc)} .neg{color:var(--red)}
+  .subblk{border:2px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:12px 14px;margin-top:14px;background:#0d141d}
+  .subblk h3{margin:2px 0 6px;font-size:19px}
+  .honest{border-left:5px solid var(--warn);background:#1a1608;padding:10px 14px;border-radius:8px;margin-top:12px}
+  .honest p{font-size:16px;margin:4px 0}
+  ul.tweaks{margin:8px 0 4px;padding-left:22px;font-size:16.5px}
+  ul.tweaks li{margin:5px 0}
+  .link{display:flex;flex-direction:column;align-items:center;margin:3px 0}
+  .link .bar{width:4px;height:22px;background:#2c3e50;border-radius:2px}
+  .link .arr{color:var(--dim);font-size:19px;line-height:1.1}
+  .link .lab{font-size:12.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;text-align:center;margin-top:1px}
+  .link.paper .bar{background:var(--warn);opacity:.55}
+  .link.paper .arr,.link.paper .lab{color:var(--warn)}
+  .link.ret .bar{background:var(--gray);height:14px}
+  .sect{font-size:15px;color:var(--dim);letter-spacing:.08em;font-weight:700;text-align:center;margin:6px 0 2px}
+  footer{color:var(--dim);font-size:14px;margin-top:26px;text-align:center}
+  footer a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🌊 THE ENGINE STACK</h1>
+<p class="sub">The live model, taken apart. Every layer is its own block, stacked in the order it fires — what sits on top of what, what each piece does, the dial it's set to, and what it has earned.</p>
+
+<div class="pipe">Every engine enters the same way: <b>simulation → paper grades → David's word → live.</b> Nothing skips a step.</div>
+
+<div class="block blk-copy">
+  <span class="layer">ONE COPY</span>
+  <h2>📋 Everybody runs the same engine</h2>
+  <p>There is <b>one canonical copy</b> of this stack. Everyone who runs it grabs the same copy, so every result everywhere is the same code doing the same math — one set of data, open for anybody to study.</p>
+  <p class="kv">Canonical copy: <b>FIXPACK-1</b> · manifest v1<br>Pin (sha256): <b>44a25f97d49b…</b> — if your copy's pin doesn't match, it's not the same engine.</p>
+  <p class="kv" style="margin-bottom:2px"><b>THE TWEAKS — same dials in every copy</b> (the newest layer, bottom-catch):</p>
+  <ul class="tweaks">
+    <li>Catch tiers: 0.30 / <b>0.25</b> / 0.20 / 0.15 / 0.10</li>
+    <li>Clock gate: only with <b>60+ seconds</b> left in the window</li>
+    <li>Size: <b>$0.25 flat</b></li>
+    <li>Exit: <b>sell the bounce at 0.50</b></li>
+    <li>Side lock: <b>Terry's side only</b> — never any falling side</li>
+  </ul>
+</div>
+
+<div class="link"><div class="bar"></div><div class="arr">▼</div><div class="lab">the window opens — layer 1 fires first</div></div>
+
+<div class="block blk-live">
+  <span class="layer">LAYER 1 · THE TRIGGER</span> <span class="pill live">● LIVE</span>
+  <h2>🎯 TERRY BASE</h2>
+  <p>Nothing moves until Terry makes his <b>first call</b> in a 5-minute BTC window. His first call is the trade — later calls and locks never trigger us.</p>
+  <p class="kv"><b>Trigger:</b> Terry's FIRST CALL only, read live (his median call lands 98 seconds into the window).</p>
+  <div class="dial"><b>The dial:</b> first call only · the watcher polls every 2 seconds · run guard — the run ends <b>WON at +$11</b>, <b>BURNED at −$11</b>, and either flip parks the model back to safe staking.</div>
+  <p class="nums">FIXPACK-1 — running since Dec 01, 10:06 AM ET.<br>
+  This run: 25 windows on the board · 20 settled · 12W–8L · run P/L <span class="neg">-$3.49</span></p>
+</div>
+
+<div class="link"><div class="bar"></div><div class="arr">▼</div><div class="lab">a call lands — the stake gets sized</div></div>
+
+<div class="block blk-live">
+  <span class="layer">LAYER 2 · THE SIZING</span> <span class="pill live">● LIVE</span>
+  <h2>⚖️ GROWTH SOLVE</h2>
+  <p>The moment Terry calls, the solve decides how much of the bank rides — bigger when the streak is hot, braked when a loss is overdue.</p>
+  <p class="kv"><b>Trigger:</b> runs once, the moment the base entry is placed.</p>
+  <div class="dial"><b>The dial:</b> stake = token table (<b>≤3 tokens 1.00%</b> of the whole bank, +0.25% per extra token up to <b>2.00%</b>) × bank × ask/(1−ask) × streak succession (<b>×1.25 per win, max ×3</b>) × overdue brake (<b>×0.5, then ×0.25</b>). Terry under <b>80%</b> confidence → succession forced to ×1.0. Clamped: <b>$0.05–$3.00</b>, never more than 25% of the bank.</div>
+  <p class="nums">No separate P/L — this layer only sizes Layer 1's bet. Its money is Layer 1's money.</p>
+</div>
+
+<div class="link"><div class="bar"></div><div class="arr">▼</div><div class="lab">we're in — if the price dips, the ladder answers</div></div>
+
+<div class="block blk-live">
+  <span class="layer">LAYER 3 · THE ADD</span> <span class="pill live">● LIVE</span>
+  <h2>🪜 DIP LADDER</h2>
+  <p>If our side falls 10¢ under our entry, we buy <b>one</b> more piece of it, cheaper — with the sell ticket already attached, so the bounce pays us on the spot.</p>
+  <p class="kv"><b>Trigger:</b> our side's price ≤ our entry − 0.10. Once per round, never more.</p>
+  <div class="dial"><b>The dial:</b> <b>1 add max</b> · add = <b>⅓ of the original stake</b> · one sell ticket for the whole add at <b>fill + 15¢</b> (cap 0.99) · whatever the ticket doesn't sell rides to settlement.</div>
+  <p class="nums">This run: 11 adds fired · the ticket sold on 5, rode to settlement on 6 · the adds' own booked P/L: <span class="neg">-$0.62</span></p>
+  <p class="kv">The adds keep their own books — that line is theirs alone, apart from Layer 1's.</p>
+</div>
+
+<div class="link"><div class="bar"></div><div class="arr">▼</div><div class="lab">at the add moment — RIDGE checks in</div></div>
+
+<div class="block blk-live">
+  <span class="layer">LAYER 4 · THE CONFIDENCE WIRE</span> <span class="pill live">● LIVE</span>
+  <h2>📡 RIDGE CONFIDENCE WIRE</h2>
+  <p>RIDGE reads the same window its own way. When RIDGE has called <b>our side</b> at a strong price, the dip add sizes up. It can only add confidence — it never blocks, shrinks or stops a trade.</p>
+  <p class="kv"><b>Trigger:</b> a same-side RIDGE call, already fired by the add moment, priced inside the band.</p>
+  <div class="dial"><b>The dial:</b> RIDGE call priced <b>0.75–0.85</b> → the dip add goes <b>×1.2</b> · outside the band → the add stays ×1.0. The wire can never gate an add off.</div>
+  <p class="nums">This run: 0 boosted adds so far — the wire is live and grading. RIDGE did fire on our side during 2 add(s), priced 0.74, 0.65 — under the band, so the dial stayed at ×1.0. Still grading.</p>
+  <div class="subblk">
+    <h3>↳ RIDGE RIDER — its own separate bets</h3>
+    <p class="kv">Separate from the wire: when RIDGE calls a window we're already playing, the rider puts its <b>own</b> small bet the same way and rides it to settlement. No dips, no scalps, no early exits on the rider's money.</p>
+    <div class="dial"><b>The dial:</b> stake = the smallest of <b>the round's stake, $1.00, the working pool</b> · profits only · if the live price has moved more than <b>0.10</b> from RIDGE's call price when it tries to buy, it <b>skips</b> — and the skip is sealed and counted, never silent.</div>
+    <p class="nums">Lifetime: 22 fires · 18W–4L · <span class="neg">-$0.73</span> · 22 skips</p>
+  </div>
+</div>
+
+<div class="link"><div class="bar"></div><div class="arr">▼</div><div class="lab">while the position rides — the exit watches</div></div>
+
+<div class="block blk-live">
+  <span class="layer">LAYER 5 · THE EXIT</span> <span class="pill live">● LIVE</span>
+  <h2>🚪 EXIT-30</h2>
+  <p>Cheap entries don't get ridden to the death. Buy in under 70¢ and the whole position sells the moment it's up 30%.</p>
+  <p class="kv"><b>Trigger:</b> the live price reaches our entry × 1.30.</p>
+  <div class="dial"><b>The dial:</b> entries <b>under 0.70</b> only · sell <b>everything</b> at <b>entry × 1.30</b> · if the price is already <b>0.97</b> or better, it rides to settlement instead.</div>
+  <p class="nums">This run: 2 exits · 2 of them wins · <span class="pos">+$0.24</span></p>
+</div>
+
+<div class="link paper"><div class="bar"></div><div class="arr">▼</div><div class="lab">not in the live stack yet — earning its grades</div></div>
+
+<div class="block blk-paper">
+  <span class="layer">LAYER 6 · THE NEWEST</span> <span class="pill paper">● PAPER</span>
+  <h2>🎣 BOTTOM-CATCH</h2>
+  <p>David's newest piece: when Terry's side craters to <b>25¢ or less</b>, a resting 25¢ order catches the bottom nobody believes in — and its sell ticket at 50¢ is already attached, so the bounce pays in seconds. It fires on top of the same Terry call as everything above it.</p>
+  <p class="kv"><b>Trigger (in simulation):</b> our side touches ≤ 0.25 with <b>60+ seconds</b> left in the window.</p>
+  <div class="dial"><b>The dials:</b> tiers <b>0.30 / 0.25 / 0.20 / 0.15 / 0.10</b> · <b>$0.25 flat</b> · clock gate <b>60s</b> · exit <b>sell at 0.50</b> · <b>Terry's side only</b>.</div>
+  <p class="nums">Simulation grades (3,152 windows): 39 catches at the 0.25 tier · sell-at-0.50 line <span class="pos">+$4.21</span> · payoff 3.30-to-1 · catches with 60+ seconds left won 31% of settlements.</p>
+  <div class="honest">
+    <p><b>Read the warning on the box:</b> this only pays on Terry's side — catching any falling side in any window <b>lost -$164.63</b> across the same sim. And catches in the last 60 seconds won <b>0 of 62</b>. No real money touches this layer until the paper grades say so and David gives the word.</p>
+  </div>
+</div>
+
+<div class="link ret"><div class="bar"></div><div class="arr">▼</div><div class="lab">and underneath it all — every engine that ran before</div></div>
+
+<p class="sect">THE FOUNDATION — RETIRED MODELS · NOTHING DELETED</p>
+
+<div class="block blk-ret">
+  <span class="layer">RETIRED MODEL</span> <span class="pill ret">RETIRED</span>
+  <h2>GROWTH #1</h2>
+  <p class="nums">Final record: 6W–2L · P/L <span class="neg">-$1.62</span></p>
+  <p class="kv">Ran Nov 30, 06:14 PM ET → Nov 30, 06:54 PM ET. Its numbers stand exactly as it left them.</p>
+</div>
+<div class="link ret"><div class="bar"></div></div>
+<div class="block blk-ret">
+  <span class="layer">RETIRED MODEL</span> <span class="pill ret">RETIRED</span>
+  <h2>GROWTH #2</h2>
+  <p class="nums">Final record: 29W–8L · P/L <span class="neg">-$0.22</span></p>
+  <p class="kv">Ran Nov 30, 06:54 PM ET → Nov 30, 11:34 PM ET. Its numbers stand exactly as it left them.</p>
+</div>
+<div class="link ret"><div class="bar"></div></div>
+<div class="block blk-ret">
+  <span class="layer">RETIRED MODEL</span> <span class="pill ret">RETIRED</span>
+  <h2>GROWTH #3</h2>
+  <p class="nums">Final record: 8W–1L · P/L <span class="pos">+$0.69</span></p>
+  <p class="kv">Ran Nov 30, 11:34 PM ET → Dec 01, 12:29 AM ET. Its numbers stand exactly as it left them.</p>
+</div>
+<div class="link ret"><div class="bar"></div></div>
+<div class="block blk-ret">
+  <span class="layer">RETIRED MODEL</span> <span class="pill ret">RETIRED</span>
+  <h2>GROWTH #4</h2>
+  <p class="nums">Final record: 67W–19L · P/L <span class="neg">-$0.56</span></p>
+  <p class="kv">Ran Dec 01, 12:29 AM ET → Dec 01, 10:06 AM ET. Its numbers stand exactly as it left them.</p>
+</div>
+
+
+<footer>
+Built Dec 01, 2026, 12:44 PM ET from the lane's own books by build_stack.py — rebuilt fresh, never edited by hand.<br>
+<a href="telegraph.html">📡 The live board (Telegraph)</a> · <a href="start.html">🌊 New here? Start</a><br>
+All times ET.
+</footer>
+
+</div>
+</body>
+</html>
