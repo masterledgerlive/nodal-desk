@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodakai Liquidity Board — BTC 5-Minute Desk</title>
+<style>
+  :root{--bg:#0b0e14;--card:#141a26;--line:#26314a;--txt:#e8ecf4;--dim:#93a0b8;--gold:#f5c542;--teal:#37d0b0;--up:#2ecc71;--dn:#e74c3c;--btc:#f7931a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:16px 12px 60px}
+  h1{font-size:26px;margin:4px 0 2px;letter-spacing:1px}
+  h1 .wave{color:var(--teal)}
+  .sub{color:var(--dim);font-size:14px;line-height:1.5}
+  .small{font-size:12.5px;color:var(--dim);line-height:1.5}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  @media (max-width:760px){.strip{grid-template-columns:1fr 1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .box b.t{display:block;font-size:12px;letter-spacing:1.5px;color:var(--dim);margin-bottom:4px}
+  .big{font-size:26px;font-weight:800}
+  .mid{font-size:19px;font-weight:700}
+  .up{color:var(--up)} .dn{color:var(--dn)} .flat{color:var(--gold)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+  .panel b.t{display:block;font-size:12px;letter-spacing:1.5px;color:var(--dim);margin-bottom:6px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  canvas{width:100%;height:340px;display:block;background:#0d1119;border:1px solid var(--line);border-radius:10px}
+  .count{font-size:34px;font-weight:800;color:var(--btc)}
+  .rowline{font-size:15px;line-height:1.55;margin:6px 0}
+  .readout{font-size:15.5px;line-height:1.65}
+  .readout .wrong{color:var(--gold)}
+  .wallrow{display:flex;justify-content:space-between;font-size:14.5px;padding:5px 0;border-top:1px solid var(--line)}
+  .wallrow:first-of-type{border-top:none}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .on{background:var(--up)} .off{background:var(--dn)}
+  footer{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="wave">🌊</span> KODAKAI LIQUIDITY BOARD</h1>
+  <div class="sub">BTC 5-minute desk — live price, order-book walls and liquidation heat, read in plain words. Built by the Nodal Desk. All times ET · <span id="clock">—</span></div>
+
+  <div class="strip">
+    <div class="box"><b class="t">BTC / USDT</b><div class="big" id="tkPrice">—</div><div class="small" id="tkSrc">Binance spot · refreshes ~5s</div></div>
+    <div class="box"><b class="t">24H CHANGE</b><div class="big" id="tkChg">—</div><div class="small" id="tkChgUsd">—</div></div>
+    <div class="box"><b class="t">24H HIGH</b><div class="mid up" id="tkHigh">—</div><div class="small">rolling 24 hours</div></div>
+    <div class="box"><b class="t">24H LOW</b><div class="mid dn" id="tkLow">—</div><div class="small">rolling 24 hours</div></div>
+  </div>
+
+  <div class="panel">
+    <b class="t">PRICE · 1-MINUTE CANDLES · LAST 2 HOURS — LIQUIDATION HEAT BEHIND</b>
+    <canvas id="chart"></canvas>
+    <div class="small" style="margin-top:8px">
+      <span class="dot on" id="liqDot"></span><span id="liqStatus">liquidation feed: connecting…</span>
+      · <span style="color:var(--dn)">red bands</span> = long liquidations (forced sells) ·
+      <span style="color:var(--teal)">teal bands</span> = short liquidations (forced buys), per $250 price bucket.
+      Liquidation heat builds live while this page is open — it starts fresh each visit.
+      <span id="liqTotals"></span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel" style="margin-top:0">
+      <b class="t">⏱ THE 5-MINUTE WINDOW</b>
+      <div class="count" id="winCount">—</div>
+      <div class="rowline">Window <span id="winLabel">—</span> ET</div>
+      <div class="rowline">Open: <b id="winOpen">—</b></div>
+      <div class="rowline">Move so far: <b id="winMove">—</b></div>
+      <div class="small">Windows are wall-clock: :00, :05, :10 … The move is live price vs the window's opening print.</div>
+    </div>
+
+    <div class="panel" style="margin-top:0">
+      <b class="t">🧱 ORDER-BOOK WALLS · ±2.5% OF PRICE · $250 BUCKETS</b>
+      <div id="walls"><div class="rowline">Reading the book…</div></div>
+      <div class="rowline" id="wallVerdict"></div>
+      <div class="small">Binance spot depth, top 100 levels a side, refreshed ~10s. A wall is resting size — it can be pulled at any moment.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <b class="t">🌊 KODAKAI READS THE BOARD</b>
+    <div class="readout" id="readout">Warming up the feeds — the read appears when price, book and heat are all in.</div>
+    <div class="small" style="margin-top:6px">This readout is generated on your device from the live numbers above — pure math and rules, no AI call, no feed from anyone's server.</div>
+  </div>
+
+  <footer>
+    <div class="small">For education and entertainment. Not financial advice.</div>
+    <div class="small">Data: Binance public feeds · All times ET · <span id="clock2">—</span></div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+var BUCKET = 250, RANGE_PCT = 0.025;
+var S = {
+  price: null, chgPct: null, chgUsd: null, high: null, low: null,
+  klines: [],            // {t,o,h,l,c}
+  bidWalls: [], askWalls: [], bidTot: 0, askTot: 0, bookAt: 0,
+  liq: {},               // bucket -> {lng, sht} notional $
+  liqEvents: 0, liqLongTot: 0, liqShortTot: 0, wsOk: false,
+  winOpen: null, winStart: null
+};
+function $(id){ return document.getElementById(id); }
+function fmt$(n, dec){ return "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:(dec||0), maximumFractionDigits:(dec||0)}); }
+function fmtSign$(n){ return (n>=0?"+":"−") + fmt$(Math.abs(n)).slice(0); }
+function fmtSign2(n){ return (n>=0?"+$":"−$") + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function dist(p, ref){ var d = p - ref; return (d>=0?"+":"−") + "$" + Math.abs(d).toLocaleString("en-US",{maximumFractionDigits:0}); }
+function etTime(ts){ return new Date(ts).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hour12:true}); }
+function tickClock(){
+  var s = new Date().toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+  $("clock").textContent = s + " ET"; $("clock2").textContent = s + " ET";
+}
+setInterval(tickClock, 1000); tickClock();
+
+/* ---------- ticker ---------- */
+function fetchTicker(){
+  fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      S.price = parseFloat(d.lastPrice);
+      S.chgPct = parseFloat(d.priceChangePercent);
+      S.chgUsd = parseFloat(d.priceChange);
+      S.high = parseFloat(d.highPrice); S.low = parseFloat(d.lowPrice);
+      $("tkPrice").textContent = fmt$(S.price, 2);
+      var chg = $("tkChg");
+      chg.textContent = (S.chgPct>=0?"+":"") + S.chgPct.toFixed(2) + "%";
+      chg.className = "big " + (S.chgPct>0?"up":(S.chgPct<0?"dn":"flat"));
+      $("tkChgUsd").textContent = fmtSign2(S.chgUsd) + " on the day";
+      $("tkHigh").textContent = fmt$(S.high, 0);
+      $("tkLow").textContent = fmt$(S.low, 0);
+      updateWindow(); drawChart(); updateRead();
+    })
+    .catch(function(){ $("tkSrc").textContent = "Binance spot · last fetch failed, retrying"; });
+}
+setInterval(fetchTicker, 5000); fetchTicker();
+
+/* ---------- klines ---------- */
+function fetchKlines(){
+  fetch("https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=120")
+    .then(function(r){ return r.json(); })
+    .then(function(rows){
+      S.klines = rows.map(function(k){ return {t:k[0], o:+k[1], h:+k[2], l:+k[3], c:+k[4]}; });
+      updateWindow(); drawChart(); updateRead();
+    })
+    .catch(function(){});
+}
+setInterval(fetchKlines, 10000); fetchKlines();
+
+/* ---------- order book walls ---------- */
+function fetchDepth(){
+  fetch("https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=100")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!S.price) return;
+      var lo = S.price*(1-RANGE_PCT), hi = S.price*(1+RANGE_PCT);
+      function agg(levels){
+        var m = {};
+        levels.forEach(function(lv){
+          var p = +lv[0], q = +lv[1];
+          if (p < lo || p > hi) return;
+          var b = Math.floor(p/BUCKET)*BUCKET;
+          m[b] = (m[b]||0) + p*q;
+        });
+        return Object.keys(m).map(function(b){ return {bucket:+b, notional:m[b]}; })
+                   .sort(function(a,b){ return b.notional-a.notional; });
+      }
+      S.bidWalls = agg(d.bids); S.askWalls = agg(d.asks);
+      S.bidTot = S.bidWalls.reduce(function(a,w){ return a+w.notional; },0);
+      S.askTot = S.askWalls.reduce(function(a,w){ return a+w.notional; },0);
+      S.bookAt = Date.now();
+      renderWalls(); updateRead();
+    })
+    .catch(function(){});
+}
+setInterval(fetchDepth, 10000); fetchDepth();
+
+function renderWalls(){
+  var el = $("walls");
+  if (!S.bidWalls.length && !S.askWalls.length){ el.innerHTML = '<div class="rowline">Book is thin inside ±2.5% right now.</div>'; $("wallVerdict").textContent=""; return; }
+  var bw = S.bidWalls[0], aw = S.askWalls[0], h = "";
+  if (aw) h += '<div class="wallrow"><span>🔴 Biggest ask wall (above)</span><b>' + fmt$(aw.bucket,0) + "–" + fmt$(aw.bucket+BUCKET,0) + " · " + fmt$(aw.notional,0) + "</b></div>";
+  if (bw) h += '<div class="wallrow"><span>🟢 Biggest bid wall (below)</span><b>' + fmt$(bw.bucket,0) + "–" + fmt$(bw.bucket+BUCKET,0) + " · " + fmt$(bw.notional,0) + "</b></div>";
+  el.innerHTML = h;
+  var tot = S.bidTot + S.askTot, pct = tot? Math.round(100*Math.max(S.bidTot,S.askTot)/tot) : 0;
+  var v = $("wallVerdict");
+  if (S.bidTot > S.askTot*1.05){ v.innerHTML = "Heavier side: <b class='up'>BIDS</b> — " + fmt$(S.bidTot,0) + " resting to buy vs " + fmt$(S.askTot,0) + " to sell in range (" + pct + "% of the book)."; }
+  else if (S.askTot > S.bidTot*1.05){ v.innerHTML = "Heavier side: <b class='dn'>ASKS</b> — " + fmt$(S.askTot,0) + " resting to sell vs " + fmt$(S.bidTot,0) + " to buy in range (" + pct + "% of the book)."; }
+  else { v.innerHTML = "Book is <b class='flat'>balanced</b> in range — " + fmt$(S.bidTot,0) + " bid vs " + fmt$(S.askTot,0) + " ask."; }
+}
+
+/* ---------- liquidation feed ---------- */
+function liqNote(ok, msg){
+  S.wsOk = ok;
+  $("liqDot").className = "dot " + (ok?"on":"off");
+  $("liqStatus").textContent = "liquidation feed: " + msg;
+}
+function connectLiq(){
+  var ws;
+  try { ws = new WebSocket("wss://fstream.binance.com/ws/btcusdt@forceOrder"); }
+  catch(e){ liqNote(false, "offline — heat bands unavailable this visit"); return; }
+  ws.onopen = function(){ liqNote(true, "live (Binance futures force-order stream)"); };
+  ws.onmessage = function(ev){
+    try {
+      var o = JSON.parse(ev.data).o; if (!o) return;
+      var price = parseFloat(o.ap), qty = parseFloat(o.q), notional = price*qty;
+      var b = Math.floor(price/BUCKET)*BUCKET;
+      if (!S.liq[b]) S.liq[b] = {lng:0, sht:0};
+      if (o.S === "SELL"){ S.liq[b].lng += notional; S.liqLongTot += notional; }
+      else { S.liq[b].sht += notional; S.liqShortTot += notional; }
+      S.liqEvents++;
+      $("liqTotals").textContent = " · so far this visit: " + S.liqEvents + " liquidations, " +
+        fmt$(S.liqLongTot,0) + " longs / " + fmt$(S.liqShortTot,0) + " shorts forced out";
+      drawChart(); updateRead();
+    } catch(e){}
+  };
+  ws.onerror = function(){ liqNote(false, "offline — heat bands unavailable this visit"); };
+  ws.onclose = function(){
+    if (S.wsOk) liqNote(false, "dropped — heat paused, reconnecting…");
+    setTimeout(connectLiq, 15000);
+  };
+}
+connectLiq();
+
+/* ---------- 5-minute window ---------- */
+function updateWindow(){
+  var now = Date.now();
+  var start = Math.floor(now/300000)*300000;
+  if (S.winStart !== start){
+    S.winStart = start; S.winOpen = null;
+    for (var i=0;i<S.klines.length;i++){ if (S.klines[i].t === start){ S.winOpen = S.klines[i].o; break; } }
+    if (S.winOpen === null){
+      for (var j=0;j<S.klines.length;j++){ if (S.klines[j].t > start){ S.winOpen = S.klines[j].o; break; } }
+    }
+  }
+  $("winLabel").textContent = etTime(start) + " – " + etTime(start+300000);
+  if (S.winOpen !== null) $("winOpen").textContent = fmt$(S.winOpen, 2);
+  if (S.winOpen !== null && S.price){
+    var mv = S.price - S.winOpen, pct = 100*mv/S.winOpen;
+    var el = $("winMove");
+    el.textContent = fmtSign2(mv) + " (" + (pct>=0?"+":"") + pct.toFixed(3) + "%) " + (mv>0?"▲ UP":(mv<0?"▼ DOWN":"— FLAT"));
+    el.className = mv>0?"up":(mv<0?"dn":"flat");
+  }
+}
+setInterval(function(){
+  var remain = 300 - Math.floor((Date.now()/1000) % 300);
+  var mm = Math.floor(remain/60), ss = remain % 60;
+  $("winCount").textContent = mm + ":" + (ss<10?"0":"") + ss;
+  if (remain === 300 || remain === 299) updateWindow();
+}, 500);
+
+/* ---------- chart ---------- */
+function drawChart(){
+  var cv = $("chart"); if (!cv || !S.klines.length) return;
+  var dpr = window.devicePixelRatio || 1;
+  var W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== W*dpr){ cv.width = W*dpr; cv.height = H*dpr; }
+  var ctx = cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  var padR = 64, padT = 8, padB = 16;
+  var cw = W - padR, ch = H - padT - padB;
+  var hi = -Infinity, lo = Infinity;
+  S.klines.forEach(function(k){ hi = Math.max(hi,k.h); lo = Math.min(lo,k.l); });
+  Object.keys(S.liq).forEach(function(b){ b = +b; if (b >= lo-BUCKET && b <= hi+BUCKET){ hi = Math.max(hi,b+BUCKET); lo = Math.min(lo,b); } });
+  if (hi <= lo) return;
+  var pad = (hi-lo)*0.06; hi += pad; lo -= pad;
+  function Y(p){ return padT + (hi-p)/(hi-lo)*ch; }
+  // liquidation heat bands
+  var maxN = 0;
+  Object.keys(S.liq).forEach(function(b){ var v = S.liq[b]; maxN = Math.max(maxN, v.lng, v.sht); });
+  if (maxN > 0){
+    Object.keys(S.liq).forEach(function(b){
+      b = +b; var v = S.liq[b], y1 = Y(b+BUCKET), y2 = Y(b);
+      if (y2 < padT || y1 > padT+ch) return;
+      if (v.lng > 0){ ctx.fillStyle = "rgba(231,76,60," + (0.10 + 0.55*Math.log10(1+v.lng)/Math.log10(1+maxN)).toFixed(3) + ")"; ctx.fillRect(0, y1, cw, Math.max(1.5, y2-y1)); }
+      if (v.sht > 0){ ctx.fillStyle = "rgba(55,208,176," + (0.10 + 0.55*Math.log10(1+v.sht)/Math.log10(1+maxN)).toFixed(3) + ")"; ctx.fillRect(0, y1, cw, Math.max(1.5, y2-y1)); }
+    });
+  }
+  // grid + price labels
+  ctx.strokeStyle = "rgba(38,49,74,.8)"; ctx.fillStyle = "#93a0b8"; ctx.font = "11px system-ui"; ctx.lineWidth = 1;
+  for (var g=0; g<=4; g++){
+    var p = lo + (hi-lo)*g/4, y = Y(p);
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(cw,y); ctx.stroke();
+    ctx.fillText(fmt$(p,0), cw+6, y+4);
+  }
+  // candles
+  var n = S.klines.length, step = cw/n, bw = Math.max(1, step*0.62);
+  S.klines.forEach(function(k, i){
+    var x = i*step + step/2, up = k.c >= k.o;
+    ctx.strokeStyle = up ? "#2ecc71" : "#e74c3c"; ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath(); ctx.moveTo(x, Y(k.h)); ctx.lineTo(x, Y(k.l)); ctx.stroke();
+    var yO = Y(k.o), yC = Y(k.c);
+    ctx.fillRect(x-bw/2, Math.min(yO,yC), bw, Math.max(1, Math.abs(yC-yO)));
+  });
+  // live price line
+  if (S.price && S.price >= lo && S.price <= hi){
+    ctx.strokeStyle = "#f7931a"; ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(0, Y(S.price)); ctx.lineTo(cw, Y(S.price)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#f7931a"; ctx.fillText(fmt$(S.price,0), cw+6, Y(S.price)+4);
+  }
+}
+window.addEventListener("resize", drawChart);
+
+/* ---------- Kodakai reads the board (pure JS, no LLM) ---------- */
+function nearestWall(list, above){
+  if (!S.price || !list.length) return null;
+  var best = null;
+  list.forEach(function(w){
+    var mid = w.bucket + BUCKET/2;
+    if (above ? (mid > S.price) : (mid < S.price)){
+      if (!best || Math.abs(mid - S.price) < Math.abs(best.mid - S.price)) best = {mid:mid, bucket:w.bucket, notional:w.notional};
+    }
+  });
+  return best;
+}
+function biggestLiqNear(){
+  if (!S.price) return null;
+  var best = null;
+  Object.keys(S.liq).forEach(function(b){
+    b = +b; var v = S.liq[b], tot = v.lng + v.sht, mid = b + BUCKET/2;
+    if (Math.abs(mid - S.price) <= S.price*0.01 && (!best || tot > best.tot))
+      best = {mid:mid, tot:tot, side: v.lng >= v.sht ? "long" : "short"};
+  });
+  return best;
+}
+function updateRead(){
+  if (!S.price || !S.bookAt) return;
+  var up1 = nearestWall(S.askWalls, true), dn1 = nearestWall(S.bidWalls, false);
+  var parts = [];
+  if (up1) parts.push("Nearest wall above: " + fmt$(up1.bucket,0) + "–" + fmt$(up1.bucket+BUCKET,0) + " (" + fmt$(up1.notional,0) + " resting to sell), " + dist(up1.mid, S.price) + " from price.");
+  if (dn1) parts.push("Nearest wall below: " + fmt$(dn1.bucket,0) + "–" + fmt$(dn1.bucket+BUCKET,0) + " (" + fmt$(dn1.notional,0) + " resting to buy), " + dist(dn1.mid, S.price) + " from price.");
+  if (!up1 && !dn1) parts.push("No real walls inside ±2.5% right now — the book is thin and price can travel.");
+  if (S.bidTot > S.askTot*1.05) parts.push("The bid side is heavier in range (" + fmt$(S.bidTot,0) + " vs " + fmt$(S.askTot,0) + ") — more money is parked to buy dips than to sell rallies.");
+  else if (S.askTot > S.bidTot*1.05) parts.push("The ask side is heavier in range (" + fmt$(S.askTot,0) + " vs " + fmt$(S.bidTot,0) + ") — more money is parked to sell rallies than to buy dips.");
+  else parts.push("The book is close to balanced in range (" + fmt$(S.bidTot,0) + " bid vs " + fmt$(S.askTot,0) + " ask).");
+  var lq = biggestLiqNear();
+  if (lq) parts.push("Biggest liquidation cluster near price: " + fmt$(lq.tot,0) + " of " + lq.side + " liquidations around " + fmt$(lq.mid,0) + " since you opened this page — that fuel is already spent, not waiting.");
+  else if (S.wsOk) parts.push("No big liquidation cluster within 1% of price yet this visit — the heat map is still young.");
+  var wrong;
+  if (up1 && dn1){
+    wrong = (Math.abs(up1.mid - S.price) <= Math.abs(dn1.mid - S.price))
+      ? "price pushing through the " + fmt$(up1.bucket,0) + " ask wall and holding above it — that would mean the sell wall was eaten, not defended."
+      : "price dropping through the " + fmt$(dn1.bucket,0) + " bid wall and holding below it — that would mean the buy wall gave way instead of catching.";
+  } else if (up1){ wrong = "price clearing " + fmt$(up1.bucket,0) + " and holding above it."; }
+  else if (dn1){ wrong = "price clearing " + fmt$(dn1.bucket,0) + " and holding below it."; }
+  else { wrong = "a wall stacking up fast on either side — right now there is nothing near price to lean on."; }
+  $("readout").innerHTML = parts.join(" ") + ' <span class="wrong">What would prove this read wrong: ' + wrong + "</span>";
+}
+</script>
+</body>
+</html>
