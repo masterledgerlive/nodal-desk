@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ENGINE LAB — build your own stack</title>
+<style>
+  :root{--bg:#0b0f14;--card:#131a22;--line:#243040;--txt:#eef3f8;--dim:#9db2c6;--acc:#37c978;--acc2:#2f9df6;--warn:#f6b73c;--gray:#54626f;--red:#ff6b6b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  .wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:32px;margin:10px 0 4px;line-height:1.15}
+  .sub{font-size:18px;color:var(--dim);margin:0 0 14px}
+  .pipe{border:2px solid var(--acc2);background:#0d141d;border-radius:14px;padding:14px 18px;font-size:18px;margin:14px 0}
+  .sect{font-size:15px;color:var(--dim);letter-spacing:.08em;font-weight:700;margin:26px 0 4px}
+  .block{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .blk-live{border-color:var(--acc)}
+  .blk-sim{border-color:var(--warn);border-style:dashed}
+  .blk-base{border-color:var(--acc2)}
+  .layer{font-size:13px;color:var(--dim);letter-spacing:.08em;font-weight:700}
+  .pill{display:inline-block;font-weight:800;border-radius:999px;padding:2px 12px;font-size:13.5px;letter-spacing:.05em;float:right}
+  .pill.live{background:var(--acc);color:#06130b}
+  .pill.sim{background:var(--warn);color:#1a1200}
+  .pill.base{background:var(--acc2);color:#04121f}
+  h2{font-size:23px;margin:6px 0 6px;line-height:1.2}
+  p{font-size:17px;margin:8px 0}
+  .kv{font-size:16px}
+  .evid{border-left:5px solid var(--acc2);background:#0d141d;padding:9px 13px;border-radius:8px;font-size:15.5px;margin:10px 0}
+  .evid.sim{border-left-color:var(--warn)}
+  .dials{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0}
+  .dial label{display:block;font-size:13.5px;color:var(--dim);letter-spacing:.03em;margin-bottom:3px}
+  .dial input[type=number]{width:100%;background:#0a0e13;border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:17px;padding:8px 10px}
+  .dial.check{display:flex;align-items:center;gap:9px;padding-top:20px}
+  .dial.check input{width:20px;height:20px;accent-color:var(--acc)}
+  .dial.check label{margin:0;font-size:16px;color:var(--txt)}
+  .addbtn{display:block;width:100%;text-align:center;background:var(--acc);color:#06130b;font-weight:800;font-size:18px;border:none;border-radius:12px;padding:13px 12px;margin:10px 0 2px;cursor:pointer}
+  .addbtn.in{background:#0a0e13;color:var(--dim);border:1px dashed var(--dim)}
+  .addbtn:disabled{opacity:.55;cursor:default}
+  .stackrow{display:flex;align-items:center;gap:10px;background:#0d141d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+  .stackrow .nm{flex:1;font-size:17px;font-weight:700}
+  .stackrow .nm small{display:block;font-weight:400;color:var(--dim);font-size:13.5px}
+  .sbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;padding:6px 11px;cursor:pointer}
+  .sbtn:disabled{opacity:.35;cursor:default}
+  .namein{width:100%;background:#0a0e13;border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:19px;font-weight:700;padding:11px 12px;letter-spacing:.04em}
+  pre{background:#0a0e13;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:1.5;overflow:auto;max-height:430px;white-space:pre;color:#cfe3f5}
+  .rowbtns{display:flex;gap:10px;margin:10px 0}
+  .rowbtns button{flex:1;font-weight:800;font-size:17px;border-radius:12px;padding:13px 10px;cursor:pointer;border:none}
+  .btn-copy{background:var(--acc2);color:#04121f}
+  .btn-dl{background:var(--acc);color:#06130b}
+  .btn-reset{background:var(--card);color:var(--dim);border:1px solid var(--line)!important}
+  .copied{color:var(--acc);font-size:14px;text-align:center;min-height:18px}
+  .sayit{display:block;background:#0a0e13;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:18px;font-style:italic;cursor:pointer}
+  .musebox{border:2px solid var(--acc2);border-radius:14px;padding:18px;background:#0d141d;margin:14px 0}
+  .musebox h2{color:var(--acc2)}
+  .musebox p,.musebox li{font-size:16px}
+  .musebox li{margin:8px 0}
+  .honest{border-left:5px solid var(--warn);background:#1a1608;padding:12px 14px;border-radius:8px;margin:14px 0}
+  .honest p{font-size:16px}
+  .watch a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;color:var(--txt);text-decoration:none;font-size:19px;font-weight:700}
+  .watch a span{display:block;font-weight:400;font-size:15px;color:var(--dim)}
+  footer{color:var(--dim);font-size:14px;margin-top:26px;text-align:center}
+  footer a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🧪 THE ENGINE LAB</h1>
+<p class="sub">Build your own stack. Every engine here is a <b>separate piece</b> — pick the pieces you want, put them in any order, tweak every dial, and the page writes your model out as a <b>manifest file</b>: the same format our own lane runs. Then hand that file to your Muse and grade it before it ever runs live.</p>
+
+<div class="pipe">Every engine enters the same way: <b>simulation → paper grades → your word → live.</b> Nothing skips a step — not ours, not yours.</div>
+
+<p class="sect">THE PIECE LIBRARY — SET YOUR DIALS, THEN ADD THE PIECE</p>
+<div id="library"></div>
+
+<p class="sect">YOUR STACK — IN THE ORDER IT FIRES</p>
+<div class="block blk-base">
+  <label class="layer" for="stackname">YOUR MODEL'S NAME</label>
+  <input class="namein" id="stackname" value="MY-STACK-1" maxlength="40">
+  <div id="stacklist" style="margin-top:10px"></div>
+  <p class="kv" style="color:var(--dim)">Terry Base is the foundation — it always sits first and can't be removed. Everything else is yours to piece together in any order you want to test.</p>
+</div>
+
+<p class="sect">YOUR MANIFEST — THIS FILE IS YOUR SIMULATION MODEL</p>
+<div class="block">
+  <pre id="manifest"></pre>
+  <div class="rowbtns">
+    <button class="btn-copy" onclick="copyManifest()">📋 Copy manifest</button>
+    <button class="btn-dl" onclick="downloadManifest()">⬇ Download .json</button>
+  </div>
+  <div class="rowbtns">
+    <button class="btn-reset" onclick="resetLab()">↺ Reset to the sealed STACK-1 build</button>
+  </div>
+  <p class="copied" id="copied"></p>
+  <p class="kv">Same shape as our canonical copy (model-manifest.stack-v3.json). A changed manifest is a <b>different model</b> — it earns its own grades, it doesn't inherit ours.</p>
+</div>
+
+<div class="musebox">
+<h2>🤖 HAND IT TO YOUR MUSE</h2>
+<p>Save your manifest, then say this to your Muse — tap to copy:</p>
+<span class="sayit" onclick="copyText('Read my engine manifest and run it: simulation first, then paper grades, then live only on my word.',this)">“Read my engine manifest and run it: simulation first, then paper grades, then live only on my word.”</span>
+<p class="copied" id="copied2"></p>
+<p><b>The operator rules — the short form:</b></p>
+<ul>
+<li><b>Your account, your hands.</b> You sign up yourself and verify your own ID. Nobody — no person, no AI — creates an account or enters a personal identifier for you.</li>
+<li><b>Your key stays yours.</b> Your Polymarket US API key goes into secure storage only — never pasted in chat, never in a loose file. It's revocable at any time, and revoking it is how you take your account back.</li>
+<li><b>Pure triggers and math.</b> The model fires on Terry's first call and the dials above — no judgment calls in the loop, and it runs the same whether you're watching, asleep, or offline.</li>
+<li><b>Plain reports, every round.</b> Your Muse reports each round in plain words — the call, the fill, any adds and catches, the settlement — and <b>never calls a round won or lost before it settles</b>.</li>
+<li><b>Start small.</b> We start at $35. Grade first, size later.</li>
+</ul>
+</div>
+
+<div class="honest">
+<p><b>Real talk:</b> our sealed <b>STACK-1</b> is the reference build — the pieces marked LIVE are graded on <b>our</b> data, and its whole record, retired models and losses included, is public on the pages below. Your assembly grades on <b>your</b> data, and it may grade worse. The pieces marked IN SIMULATION haven't finished proving themselves even for us. <b>Nobody here will ever promise you a profit.</b> Only run money you can afford to lose.</p>
+<p>Reference pin (sha256) for the sealed STACK-1 manifest: <b>af5f83aacbb306c5e3…</b> — if a copy's pin doesn't match, it's not the same engine.</p>
+</div>
+
+<div class="watch">
+<h2 style="margin-top:22px">👀 See it first</h2>
+<a href="stack.html">🧱 The Engine Stack board<span>The sealed STACK-1 taken apart, layer by layer, with its grades.</span></a>
+<a href="start.html">🌊 The Start Page<span>New here? Three steps: Muse, Polymarket, one sentence.</span></a>
+<a href="telegraph.html">📡 Watch it live — the Telegraph<span>Every round as it happens, plus the Models table with every model's full record.</span></a>
+</div>
+
+<footer>
+Built Dec 01, 2026 ET — the Engine Lab runs entirely in your browser. No server, no keys, no outside calls: your manifest never leaves this page until you copy it.<br>
+All times ET. This page is not financial advice.
+</footer>
+
+</div>
+<script>
+var PIECES = [
+ {id:'terry-base', name:'TERRY BASE', icon:'🎯', tag:'THE FOUNDATION', status:'BASE', locked:true,
+  desc:'The trigger. Nothing moves until Terry makes his <b>first call</b> in a 5-minute BTC window — later calls and locks never trigger an entry. Every stack starts here.',
+  evid:'Terry\u2019s first call is the graded trigger (median call lands 98s into the window). First-call-only is the model\u2019s foundation, not a setting — that\u2019s why this piece can\u2019t be removed or moved.',
+  dials:[
+   {k:'run_guard_target', label:'Run guard \u2014 run ends WON/BURNED at \u00b1 $', type:'number', def:11, step:0.5, min:1},
+   {k:'watcher_poll_s', label:'Watcher poll (seconds)', type:'number', def:2, step:1, min:1}
+  ]},
+ {id:'growth-solve', name:'GROWTH SOLVE', icon:'⚖️', tag:'THE SIZING', status:'LIVE',
+  desc:'Sizes the entry stake the moment Terry calls — bigger when the streak is hot, braked when a loss is overdue, always clamped small.',
+  evid:'The live sizing in STACK-1: token table \u00d7 whole bank \u00d7 ask/(1\u2212ask) \u00d7 streak succession \u00d7 overdue brake. Terry under 80% confidence forces succession to \u00d71.0.',
+  dials:[
+   {k:'tf_base_pct', label:'Token table \u2014 base (% of bank, \u22643 tokens)', type:'number', def:1.00, step:0.25, min:0.1},
+   {k:'tf_step_pct', label:'Per extra token (+ %)', type:'number', def:0.25, step:0.05, min:0},
+   {k:'tf_ceiling_pct', label:'Token table ceiling (%)', type:'number', def:2.00, step:0.25, min:0.1},
+   {k:'succession_mult', label:'Succession \u2014 \u00d7 per win in the streak', type:'number', def:1.25, step:0.05, min:1},
+   {k:'succession_cap', label:'Succession cap (\u00d7)', type:'number', def:3.0, step:0.5, min:1},
+   {k:'confidence_floor_pct', label:'Confidence floor \u2014 under this %, succession = \u00d71.0', type:'number', def:80, step:1, min:0},
+   {k:'clamp_floor', label:'Stake clamp \u2014 floor ($)', type:'number', def:0.05, step:0.05, min:0},
+   {k:'clamp_cap', label:'Stake clamp \u2014 hard cap ($)', type:'number', def:3.00, step:0.25, min:0.05},
+   {k:'max_frac_pct', label:'Never more than this % of the bank', type:'number', def:25, step:1, min:1}
+  ]},
+ {id:'dip-ladder', name:'DIP LADDER', icon:'🪜', tag:'THE ADD', status:'LIVE',
+  desc:'If our side falls under our entry, buy <b>one</b> more piece of it, cheaper — with the sell ticket already attached, made at the moment of the fill, so the bounce pays on the spot.',
+  evid:'Graded by the Dec 1 fix pack: one single ticket for the whole add at fill +15\u00a2 ranked #1 on both bases (the old 98\u00a2 top ticket missed 40 times and was deleted). Max adds was cut 2 \u2192 1 by the Nov 30 risk study \u2014 the old second add lost \u2212$0.6210 over 8 fires.',
+  dials:[
+   {k:'step', label:'Dip step \u2014 add fires at entry \u2212', type:'number', def:0.10, step:0.01, min:0.01},
+   {k:'max_adds', label:'Max adds per round', type:'number', def:1, step:1, min:0},
+   {k:'ticket_lift', label:'Sell ticket \u2014 fill + (\u00a2 as decimal)', type:'number', def:0.15, step:0.01, min:0},
+   {k:'add_frac', label:'Add size \u2014 fraction of the original stake', type:'number', def:0.3333, step:0.05, min:0.05}
+  ]},
+ {id:'ridge-confidence-wire', name:'RIDGE CONFIDENCE WIRE', icon:'📡', tag:'THE CONFIDENCE WIRE', status:'LIVE',
+  desc:'RIDGE reads the same window its own way. When RIDGE has already called <b>our side</b> at a price inside the band, the dip add sizes up. It can only add confidence — it never gates, vetoes, shrinks or stops anything.',
+  evid:'The 0.75\u20130.85 band is the ONLY price tier that paid in both graded periods (Dec 1 RIDGE-dip confidence sim). David\u2019s pick: \u00d71.2 inside the band \u2014 the raw grid\u2019s \u00d72.0 rested on the same 9 band adds and was not taken.',
+  dials:[
+   {k:'band_lo', label:'Band \u2014 low', type:'number', def:0.75, step:0.01, min:0},
+   {k:'band_hi', label:'Band \u2014 high', type:'number', def:0.85, step:0.01, min:0},
+   {k:'boost_mult', label:'Boost \u2014 dip add \u00d7 inside the band', type:'number', def:1.2, step:0.1, min:1}
+  ]},
+ {id:'exit-30', name:'EXIT-30', icon:'🚪', tag:'THE EXIT', status:'LIVE',
+  desc:'Cheap entries don\u2019t get ridden to the death. Buy in under the threshold and the whole position sells the moment it\u2019s up by the multiplier \u2014 unless the price is already near-settled, when it rides.',
+  evid:'Fix pack Leg 4: keep \u00d71.30 (booked +$1.7946 on the graded tape). \u00d71.40 is a watch item only \u2014 it did not earn the change.',
+  dials:[
+   {k:'applies_below', label:'Applies only to entries below', type:'number', def:0.70, step:0.01, min:0},
+   {k:'mult', label:'Sell everything at entry \u00d7', type:'number', def:1.30, step:0.05, min:1},
+   {k:'ride_above', label:'Price at/above this rides to settlement', type:'number', def:0.97, step:0.01, min:0}
+  ]},
+ {id:'catch-3025', name:'CATCH-3025', icon:'🎣', tag:'THE CATCH \u2014 30/25', status:'LIVE',
+  desc:'When Terry\u2019s side craters mid-round, premade resting orders at the 0.30 and 0.25 tiers grab a flat stake with the 0.50 sell ticket already attached \u2014 the buy and the sell are planned together, so the bounce pays in seconds. Terry\u2019s side only, and only with enough clock left.',
+  evid:'Simulation (3,152 windows): tier 0.30 \u2014 48 fires, sell-at-0.50 <b>+$3.6799</b>, the sturdiest tier (stays positive with its best catch removed) \u00b7 tier 0.25 \u2014 39 fires, <b>+$4.2136</b>, payoff 3.30-to-1. Live in STACK-1 (Dec 1, afternoon read): 6 fires, 4W\u20132L, <b>+$0.57</b>. The 60-second gate is PROVEN \u2014 catches in the last 60 seconds went 0-for-62.',
+  dials:[
+   {k:'tier_030', label:'Tier 0.30', type:'check', def:true},
+   {k:'tier_025', label:'Tier 0.25', type:'check', def:true},
+   {k:'stake', label:'Stake per catch ($, flat)', type:'number', def:0.25, step:0.05, min:0.05},
+   {k:'gate_s', label:'Clock gate \u2014 needs at least this many seconds left', type:'number', def:60, step:5, min:0},
+   {k:'exit_price', label:'Sell ticket \u2014 sell the bounce at', type:'number', def:0.50, step:0.05, min:0.05}
+  ]},
+ {id:'deep-grab-10', name:'DEEP-GRAB-10', icon:'🕳️', tag:'THE DEEP GRAB \u2014 10', status:'LIVE',
+  desc:'The deepest catch: a resting order at 0.10 on Terry\u2019s side. It almost never fills \u2014 and when a real collapse reaches it, the payoff is the biggest on the board. Same gate, same ticket, its own separate score.',
+  evid:'Simulation: tier 0.10 \u2014 ride <b>+$5.4583</b>, sell-at-0.50 +$5.1607, payoff 10.16-to-1 \u2014 but the deep tiers rest heavily on two Nov 30 windows; treat the headline as thin. Live in STACK-1 (Dec 1, afternoon read): 1 fire, 0W\u20131L, \u2212$0.25 \u2014 its first live fill rode out, exactly the risk on the box.',
+  dials:[
+   {k:'tier_010', label:'Tier 0.10', type:'check', def:true},
+   {k:'stake', label:'Stake per catch ($, flat)', type:'number', def:0.25, step:0.05, min:0.05},
+   {k:'gate_s', label:'Clock gate \u2014 needs at least this many seconds left', type:'number', def:60, step:5, min:0},
+   {k:'exit_price', label:'Sell ticket \u2014 sell the bounce at', type:'number', def:0.50, step:0.05, min:0.05}
+  ]},
+ {id:'mid-catch', name:'MID-CATCH', icon:'🎣', tag:'THE CATCH \u2014 20/15', status:'SIM',
+  desc:'The middle tiers of the catch \u2014 0.20 and 0.15. They already run on paper in our overlay; this piece is their audition for a live seat, graded apart from CATCH-3025 like every engine here.',
+  evid:'Simulation: tier 0.20 \u2014 sell-at-0.50 <b>+$3.8666</b> \u00b7 tier 0.15 \u2014 <b>+$4.2742</b>. Still paper-only in our stack: the deep-tier profit concentrates in two Nov 30 windows, so these grades are promising, not proven. Grades pending in the current contender simulation.',
+  dials:[
+   {k:'tier_020', label:'Tier 0.20', type:'check', def:true},
+   {k:'tier_015', label:'Tier 0.15', type:'check', def:true},
+   {k:'stake', label:'Stake per catch ($, flat)', type:'number', def:0.25, step:0.05, min:0.05},
+   {k:'gate_s', label:'Clock gate \u2014 needs at least this many seconds left', type:'number', def:60, step:5, min:0},
+   {k:'exit_price', label:'Sell ticket \u2014 sell the bounce at', type:'number', def:0.50, step:0.05, min:0.05}
+  ]},
+ {id:'cascade-watch', name:'CASCADE WATCH', icon:'🛟', tag:'THE .10 SAVER', status:'SIM',
+  desc:'A safety, not an earner: once a catch tier fills and the price falls through the next tier down, cancel the still-unfilled deeper catches \u2014 so a stair-step collapse can\u2019t fill every order on the way to zero. On the live tier set it can only ever protect the 0.10 order.',
+  evid:'Catch risk-control sim (Dec 1): the ONLY control that helped \u2014 <b>+$0.2500</b>, fired once, zero give-back. That is the whole of its evidence: one event. A free safety, still proving \u2014 David\u2019s condition stands: it stays only as long as it produces, and it must never cancel a would-be winner.',
+  dials:[]},
+ {id:'deep-dip-add', name:'DEEP DIP ADD', icon:'🪜', tag:'THE SECOND ADD', status:'SIM',
+  desc:'A second dip add for the main position, at a deeper drop than the ladder\u2019s first step \u2014 buying in better if the fall keeps going. Same single-ticket exit as the first add.',
+  evid:'Handle with care: this piece\u2019s ancestor was cut on Nov 30 after grading \u2212$0.6210 over 8 fires. It is back in the lab because the stack around it changed \u2014 this re-test decides whether it earns its way back. Grades pending.',
+  dials:[
+   {k:'second_step', label:'Second add fires at entry \u2212', type:'number', def:0.20, step:0.01, min:0.02},
+   {k:'add_frac', label:'Add size \u2014 fraction of the original stake', type:'number', def:0.3333, step:0.05, min:0.05},
+   {k:'ticket_lift', label:'Sell ticket \u2014 fill + (\u00a2 as decimal)', type:'number', def:0.15, step:0.01, min:0}
+  ]},
+ {id:'scalp-up', name:'SCALP-UP', icon:'✂️', tag:'THE PARTIAL EXIT', status:'SIM',
+  desc:'For strong entries that EXIT-30 leaves alone (0.70 and up, which ride in full today): when the price runs to the trigger multiple anyway, sell a slice and ride the rest \u2014 banking part of the run instead of all-or-nothing.',
+  evid:'A new contender in the current simulation round \u2014 no grades yet. It exists to answer one question: does banking half the run beat riding the whole position on strong entries?',
+  dials:[
+   {k:'applies_above', label:'Applies to entries at/above', type:'number', def:0.70, step:0.01, min:0},
+   {k:'mult', label:'Trigger \u2014 price reaches entry \u00d7', type:'number', def:1.30, step:0.05, min:1},
+   {k:'sell_frac', label:'Sell this fraction, ride the rest', type:'number', def:0.5, step:0.1, min:0.1}
+  ]}
+];
+var DEFAULT_STACK = ['terry-base','growth-solve','dip-ladder','ridge-confidence-wire','exit-30','catch-3025','deep-grab-10'];
+var inStack = DEFAULT_STACK.slice();
+var vals = {};
+function pieceById(id){ for(var i=0;i<PIECES.length;i++){ if(PIECES[i].id===id) return PIECES[i]; } return null; }
+function resetVals(){ vals={}; PIECES.forEach(function(p){ vals[p.id]={}; p.dials.forEach(function(d){ vals[p.id][d.k]=d.def; }); }); }
+resetVals();
+function v(id,k){ return vals[id][k]; }
+function num(x){ var n=parseFloat(x); return isNaN(n)?0:n; }
+
+function renderLibrary(){
+  var html='';
+  PIECES.forEach(function(p){
+    var cls = p.status==='SIM' ? 'blk-sim' : (p.locked ? 'blk-base' : 'blk-live');
+    var pill = p.status==='SIM' ? '<span class="pill sim">IN SIMULATION</span>' : (p.locked ? '<span class="pill base">FOUNDATION</span>' : '<span class="pill live">● LIVE IN STACK-1</span>');
+    html += '<div class="block '+cls+'"><span class="layer">'+p.tag+'</span> '+pill+'<h2>'+p.icon+' '+p.name+'</h2><p>'+p.desc+'</p>';
+    html += '<div class="evid'+(p.status==='SIM'?' sim':'')+'"><b>The evidence:</b> '+p.evid+'</div>';
+    if(p.dials.length){
+      html += '<div class="dials">';
+      p.dials.forEach(function(d){
+        if(d.type==='check'){
+          html += '<div class="dial check"><input type="checkbox" id="in_'+p.id+'_'+d.k+'" '+(vals[p.id][d.k]?'checked':'')+' onchange="setDial(\''+p.id+'\',\''+d.k+'\',this.checked)"><label for="in_'+p.id+'_'+d.k+'">'+d.label+'</label></div>';
+        } else {
+          html += '<div class="dial"><label for="in_'+p.id+'_'+d.k+'">'+d.label+'</label><input type="number" id="in_'+p.id+'_'+d.k+'" value="'+vals[p.id][d.k]+'" step="'+d.step+'" min="'+d.min+'" oninput="setDial(\''+p.id+'\',\''+d.k+'\',this.value)"></div>';
+        }
+      });
+      html += '</div>';
+    }
+    if(p.locked){
+      html += '<button class="addbtn in" disabled>Always in your stack \u2014 position 1</button>';
+    } else {
+      var inS = inStack.indexOf(p.id)>=0;
+      html += '<button class="addbtn'+(inS?' in':'')+'" id="btn_'+p.id+'" onclick="togglePiece(\''+p.id+'\')">'+(inS?'\u2713 In your stack \u2014 tap to remove':'+ Add to my stack')+'</button>';
+    }
+    html += '</div>';
+  });
+  document.getElementById('library').innerHTML = html;
+}
+function renderStack(){
+  var html='';
+  inStack.forEach(function(id,i){
+    var p=pieceById(id);
+    html += '<div class="stackrow"><span class="nm">'+(i+1)+'. '+p.icon+' '+p.name+'<small>'+(p.status==='SIM'?'in simulation \u2014 grades pending':(p.locked?'foundation \u2014 always first':'live piece'))+'</small></span>'
+      + '<button class="sbtn" onclick="movePiece('+i+',-1)" '+(i===0||id==='terry-base'?'disabled':'')+'>\u2191</button>'
+      + '<button class="sbtn" onclick="movePiece('+i+',1)" '+(i===inStack.length-1||id==='terry-base'?'disabled':'')+'>\u2193</button>'
+      + '<button class="sbtn" onclick="togglePiece(\''+id+'\')" '+(p.locked?'disabled':'')+'>\u2715</button></div>';
+  });
+  document.getElementById('stacklist').innerHTML = html;
+}
+function setDial(id,k,val){ vals[id][k]=val; renderManifest(); }
+function togglePiece(id){
+  var p=pieceById(id); if(p.locked) return;
+  var i=inStack.indexOf(id);
+  if(i>=0){ inStack.splice(i,1); } else { inStack.push(id); }
+  renderLibrary(); renderStack(); renderManifest();
+}
+function movePiece(i,dir){
+  var j=i+dir; if(j<1||j>=inStack.length) return;
+  var t=inStack[i]; inStack[i]=inStack[j]; inStack[j]=t;
+  renderStack(); renderManifest();
+}
+function exitLabel(px){ return 'sell_at_'+num(px).toFixed(2); }
+function dialList(p){
+  return p.dials.map(function(d){
+    var cur = vals[p.id][d.k];
+    if(d.type==='check') cur = !!cur;
+    else cur = num(cur);
+    return {name:d.k, current:cur};
+  });
+}
+function buildManifest(){
+  var name = (document.getElementById('stackname').value||'MY-STACK-1').trim()||'MY-STACK-1';
+  var m = {};
+  m.manifest_version = 1;
+  m.stack = {
+    name: name,
+    stack_version: 1,
+    purpose: 'Assembled in the Engine Lab from separate stack pieces. Same manifest shape as the canonical copy (model-manifest.stack-v3.json, STACK-1, sha256 af5f83aacbb306c5e38b6677157656ca8105071b6f8b4990d380babd31dd7be4). A changed manifest is a different model: it earns its own grades \u2014 simulation first, then paper, then live only on the operator\u2019s word.',
+    layer_order_top_to_bottom_as_fired: inStack.slice()
+  };
+  m.market = {venue:'Polymarket US (API only \u2014 orders are signed API calls, never on-chain)', series:'crypto-updown-btc-5m', window_seconds:300, slug_pattern:'cpc-btc-updown-5m-YYYY-MM-DD-HHMMz'};
+  m.model = {name:name, status_at_packaging:'ASSEMBLED IN THE ENGINE LAB \u2014 NOT RUN. Simulation \u2192 paper grades \u2192 live only on the operator\u2019s word.'};
+  if(inStack.indexOf('terry-base')>=0){
+    m.run_guard = {target:num(v('terry-base','run_guard_target')), won_at:'cum_pl >= +target -> status WON', burned_at:'cum_pl <= -target -> status BURNED', on_flip:'staking reverts to the turtle automatically and the dip ladder goes dark'};
+    m.trigger = {signal:'Terry FIRST CALL only (the window\u2019s first call from Terry; locks and later calls never trigger an entry)', live_source:'wss://terrycalls.com/live?patch=1', history_fallback:'https://terrycalls.com/btc-history?days=1&flow=0', watcher_poll_s:num(v('terry-base','watcher_poll_s'))};
+  }
+  if(inStack.indexOf('growth-solve')>=0){
+    m.growth_solve = {
+      formula:'stake = TF(tokens) x whole_bank x ask/(1-ask) x succession x overdue_brake, then clamped',
+      tf_table:{tokens_le_3_pct:num(v('growth-solve','tf_base_pct')), per_extra_token_pct:num(v('growth-solve','tf_step_pct')), ceiling_pct:num(v('growth-solve','tf_ceiling_pct'))},
+      succession:'min('+num(v('growth-solve','succession_mult'))+' ** win_streak, '+num(v('growth-solve','succession_cap'))+')',
+      confidence_floor_pct:num(v('growth-solve','confidence_floor_pct')),
+      confidence_floor_effect:'Terry first-call pct < floor -> succession forced to x1.0; the overdue brake still applies',
+      overdue_brake:{first_cut_mult:0.5, second_cut_mult:0.25},
+      clamp:{floor:num(v('growth-solve','clamp_floor')), hard_cap:num(v('growth-solve','clamp_cap')), max_frac_of_bank:num(v('growth-solve','max_frac_pct'))/100}
+    };
+  }
+  if(inStack.indexOf('dip-ladder')>=0){
+    m.dip_ladder = {
+      enabled:true,
+      step:num(v('dip-ladder','step')),
+      step_basis:'relative off our own entry: add fires when the tradeable price for our side <= entry_price - step',
+      max_adds:num(v('dip-ladder','max_adds')),
+      add_stake_frac_of_original:[num(v('dip-ladder','add_frac'))],
+      ticket:{kind:'safe', tranches:1, share_frac:1.0, lift:num(v('dip-ladder','ticket_lift')), cap:0.99, price_formula:'min(0.99, round(fill_price + lift, 2))', creation:'premade atomically inside the fill step itself'},
+      scope:'committed Terry first-call positions only; no adds on NO_PLAY/skipped windows; no standalone dip trades'
+    };
+  }
+  if(inStack.indexOf('ridge-confidence-wire')>=0){
+    m.ridge_band_boost = {
+      band:[num(v('ridge-confidence-wire','band_lo')), num(v('ridge-confidence-wire','band_hi'))],
+      mult:num(v('ridge-confidence-wire','boost_mult')),
+      role:'confidence wire only \u2014 it can only ADD size inside the band; it never gates, skips, shrinks or stops an add',
+      conditions_all_required:['a live-path RIDGE fire exists for this window, readable at the add moment','the fire is on the round\u2019s own side','timing-true: the fire\u2019s elapsed <= the add\u2019s elapsed','the fire\u2019s price is inside the band'],
+      failure_mode:'fail-silent: any read problem returns mult 1.0 (base size)'
+    };
+    m.ridge_rule = {in_words:'From 120s in: if one side has held the window (<= 1 crossing of 50c, >= 75% of polls on its side) and leads by >= 0.15, call the leader and ride it to settlement.', min_elapsed_s:120, max_crossings:1, min_dominant_frac:0.75, min_leader_dist:0.15};
+  }
+  if(inStack.indexOf('exit-30')>=0){
+    m.exit30 = {
+      enabled:true,
+      applies_only_if_entry_below:num(v('exit-30','applies_below')),
+      mult:num(v('exit-30','mult')),
+      ride_above:num(v('exit-30','ride_above')),
+      sell_zone:'entry_price x mult <= live side price < ride_above -> sell the FULL position on the spot',
+      entries_at_or_above_threshold:'ride to settlement untouched'
+    };
+  }
+  var hasCatch = inStack.indexOf('catch-3025')>=0, hasGrab = inStack.indexOf('deep-grab-10')>=0;
+  if(hasCatch||hasGrab){
+    var engines={};
+    if(hasCatch){ var t=[]; if(vals['catch-3025']['tier_030'])t.push(0.30); if(vals['catch-3025']['tier_025'])t.push(0.25);
+      engines['CATCH-3025']={tiers:t, stake_flat_usd:num(v('catch-3025','stake')), clock_gate_seconds:num(v('catch-3025','gate_s')), primary_exit:exitLabel(v('catch-3025','exit_price'))}; }
+    if(hasGrab){ var t2=[]; if(vals['deep-grab-10']['tier_010'])t2.push(0.10);
+      engines['DEEP-GRAB-10']={tiers:t2, stake_flat_usd:num(v('deep-grab-10','stake')), clock_gate_seconds:num(v('deep-grab-10','gate_s')), primary_exit:exitLabel(v('deep-grab-10','exit_price'))}; }
+    m.bottom_catch = {
+      role:'Premade resting limit orders at the tiers on Terry\u2019s side only, each with its sell ticket attached at the moment of placement; whatever the ticket does not sell rides to settlement.',
+      side_lock:'terry_only',
+      side_lock_flag:'PROVEN \u2014 NOT OPTIONAL (the any-side control group lost at every tier/exit in the sim)',
+      fill_model:'resting_limit_at_tier',
+      engines:engines,
+      terry_confidence_floor:null,
+      terry_confidence_floor_note:'UNSET \u2014 logged on every catch; the floor gets set by grades, not guessed.'
+    };
+  }
+  var cont={};
+  if(inStack.indexOf('mid-catch')>=0){ var mt=[]; if(vals['mid-catch']['tier_020'])mt.push(0.20); if(vals['mid-catch']['tier_015'])mt.push(0.15);
+    cont.mid_catch={status:'IN SIMULATION \u2014 grades pending', tiers:mt, stake_flat_usd:num(v('mid-catch','stake')), clock_gate_seconds:num(v('mid-catch','gate_s')), primary_exit:exitLabel(v('mid-catch','exit_price')), side_lock:'terry_only'}; }
+  if(inStack.indexOf('cascade-watch')>=0){
+    cont.cascade_watch={status:'IN SIMULATION \u2014 grades pending', rule:'when a catch tier fills and the price falls through the next tier down, cancel the still-unfilled deeper catches', evidence:'catch risk-control sim 2026-12-01: +$0.2500, fired once, zero give-back \u2014 a free safety, not a proven earner', keep_condition:'stays only as long as it produces; it must never cancel a would-be winner'}; }
+  if(inStack.indexOf('deep-dip-add')>=0){
+    cont.deep_dip_add={status:'IN SIMULATION \u2014 grades pending', second_step:num(v('deep-dip-add','second_step')), add_stake_frac_of_original:num(v('deep-dip-add','add_frac')), ticket_lift:num(v('deep-dip-add','ticket_lift')), note:'requires the dip ladder piece; its ancestor (second add) was cut Nov 30 at \u2212$0.6210 over 8 fires \u2014 this re-test decides'}; }
+  if(inStack.indexOf('scalp-up')>=0){
+    cont.scalp_up={status:'IN SIMULATION \u2014 grades pending', applies_to_entries_at_or_above:num(v('scalp-up','applies_above')), mult:num(v('scalp-up','mult')), sell_frac:num(v('scalp-up','sell_frac')), rule:'on entries at/above the threshold that would otherwise ride in full: when the live price reaches entry x mult, sell sell_frac of the position and ride the rest'}; }
+  if(Object.keys(cont).length) m.contender_pieces = cont;
+  m.layers = inStack.map(function(id,i){
+    var p=pieceById(id);
+    return {id:id, name:p.name, order:i+1, status:(p.status==='SIM'?'IN SIMULATION':(p.locked?'FOUNDATION':'LIVE')), dials:dialList(p)};
+  });
+  m.lab = {assembled_with:'THE ENGINE LAB \u2014 https://masterledgerlive.github.io/nodal-desk/nodal/enginelab.html', entry_law:'simulation \u2192 paper grades \u2192 your word \u2192 live'};
+  return m;
+}
+function renderManifest(){
+  document.getElementById('manifest').textContent = JSON.stringify(buildManifest(), null, 1);
+}
+function copyText(t,el){
+  function done(){ var c=document.getElementById('copied2'); if(c){c.textContent='Copied.';} }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); }
+  else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+}
+function copyManifest(){
+  var t=document.getElementById('manifest').textContent;
+  function done(){ var c=document.getElementById('copied'); if(c){c.textContent='Manifest copied \u2014 hand it to your Muse.';} }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); }
+  else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+}
+function downloadManifest(){
+  var name=(document.getElementById('stackname').value||'MY-STACK-1').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-')||'my-stack';
+  var blob=new Blob([document.getElementById('manifest').textContent],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='model-manifest.'+name+'.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  var c=document.getElementById('copied'); if(c){c.textContent='Downloaded: model-manifest.'+name+'.json';}
+}
+function resetLab(){
+  inStack=DEFAULT_STACK.slice(); resetVals();
+  document.getElementById('stackname').value='MY-STACK-1';
+  renderLibrary(); renderStack(); renderManifest();
+  var c=document.getElementById('copied'); if(c){c.textContent='Reset to the sealed STACK-1 build.';}
+}
+document.getElementById('stackname').addEventListener('input', renderManifest);
+renderLibrary(); renderStack(); renderManifest();
+</script>
+</body>
+</html>
