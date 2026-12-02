@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Poly Crew">
+<meta name="theme-color" content="#0e1420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app-icon-180.png">
+<title>Poly Crew — STACK-2 Paper Engine (Phone)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0; padding: 16px 14px 48px; background: #0e1420; color: #e8eef7;
+    line-height: 1.5; font-size: 18px;
+  }
+  main { max-width: 620px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 6px 0 2px; }
+  h2 { font-size: 20px; margin: 26px 0 8px; }
+  p, li { color: #c9d5e6; }
+  strong { color: #fff; }
+  .sub { color: #8fa6c4; font-size: 15px; margin: 0 0 6px; }
+  .card {
+    background: #16202f; border: 1px solid #2a3a52; border-radius: 12px;
+    padding: 14px 16px; margin: 14px 0;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+  .chip {
+    border: 1px solid #2a3a52; border-radius: 999px; padding: 6px 12px;
+    font-size: 15px; background: #0b111c; color: #c9d5e6;
+  }
+  .chip b { color: #fff; font-weight: 600; }
+  .ok { color: #9fd0a5 !important; }
+  .bad { color: #ff9d8a !important; }
+  .warn { color: #ffb86b !important; }
+  .big { font-size: 30px; font-weight: 700; color: #fff; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
+  button {
+    width: 100%; padding: 16px; margin-top: 12px; border: 0; border-radius: 12px;
+    background: #2f7cf6; color: #fff; font-size: 18px; font-weight: 700;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.secondary { background: #24344d; }
+  button.danger { background: #5a2b23; }
+  button:disabled { opacity: .45; }
+  #restartBtn { background: #b7791f; font-size: 20px; padding: 18px; }
+  input[type="password"], textarea {
+    width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #2a3a52;
+    background: #0b111c; color: #e8eef7; font-size: 16px; margin-top: 8px;
+  }
+  textarea { min-height: 90px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  label { display: block; font-size: 15px; margin: 14px 0 2px; color: #c9d5e6; }
+  #log { max-height: 46vh; overflow-y: auto; }
+  .round { border-top: 1px solid #22314a; padding: 10px 0; font-size: 16px; }
+  .round:first-child { border-top: 0; }
+  .round .w { color: #fff; font-weight: 700; }
+  .kv { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 17px; }
+  .kv span:first-child { color: #8fa6c4; }
+  #statusLine { min-height: 24px; font-size: 16px; margin-top: 10px; }
+  .filebtn {
+    display: block; text-align: center; width: 100%; padding: 16px; margin-top: 12px;
+    border-radius: 12px; background: #24344d; color: #fff; font-size: 18px; font-weight: 700;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  input[type="text"] {
+    width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #2a3a52;
+    background: #0b111c; color: #e8eef7; font-size: 16px; margin-top: 8px;
+  }
+  input[type="range"] { width: 150px; accent-color: #2f7cf6; vertical-align: middle; }
+  .hidden { display: none; }
+  /* WATCH TOP (v6): the live board at the very top */
+  .wtPrices { display: flex; gap: 10px; margin: 10px 0 4px; }
+  .wtSide {
+    flex: 1; background: #0b111c; border: 1px solid #2a3a52; border-radius: 12px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .wtLab { font-weight: 700; color: #8fa6c4; letter-spacing: 1px; }
+  #wtStory { font-size: 17px; color: #fff; margin: 6px 0 2px; }
+  #wtPop {
+    background: #123324; border: 1px solid #37c978; border-radius: 12px;
+    padding: 12px 14px; margin-top: 10px;
+  }
+  #wtBanner { font-size: 21px; font-weight: 800; color: #fff; }
+  #wtReaction { font-size: 16px; color: #c9f5da; margin-top: 4px; }
+  #wtWaiting { font-size: 16px; color: #8fa6c4; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🌊 Poly Crew — Phone Engine</h1>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
+
+  <div class="card" id="watchCard">
+    <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
+    <div class="wtPrices">
+      <div class="wtSide"><span class="wtLab">UP</span><span class="big" id="wtUp">—</span></div>
+      <div class="wtSide"><span class="wtLab">DOWN</span><span class="big" id="wtDown">—</span></div>
+    </div>
+    <div id="wtStory">waiting for the first price read…</div>
+    <div id="wtPop" class="hidden">
+      <div id="wtBanner"></div>
+      <div id="wtReaction"></div>
+    </div>
+    <div id="wtWaiting">waiting for Terry's call…</div>
+    <div class="chips">
+      <span class="chip">Door: <b id="stDoor">…</b></span>
+      <span class="chip">Signal: <b id="stSignal">…</b></span>
+      <span class="chip">Model: <b id="stModel">…</b></span>
+      <span class="chip">Guard: <b id="stGuard">…</b></span>
+    </div>
+  </div>
+
+  <div class="card" id="statusCard">
+    <div id="statusLine">Starting the engine…</div>
+  </div>
+
+  <div class="card">
+    <div class="kv"><span>Next window in</span><span class="big" id="countdown">–:––</span></div>
+    <div class="kv"><span>Current window (UTC)</span><span id="curWindow">—</span></div>
+    <div class="kv"><span>Terry's first call</span><span id="curCall">waiting…</span></div>
+    <div class="kv"><span>Our paper decision</span><span id="curDecision">—</span></div>
+    <div class="kv"><span>Live price (our side)</span><span id="curPrice">—</span></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:2px">Paper bank — PAPER money, not real</h2>
+    <div class="kv"><span>Bank (PAPER)</span><span><strong id="bankVal">$35.00</strong></span></div>
+    <div class="kv"><span>Run P/L (PAPER)</span><span id="cumVal">$0.00</span></div>
+    <div class="kv"><span>Record</span><span id="recordVal">0W – 0L</span></div>
+    <div class="kv"><span>Guard (±$11)</span><span id="guardVal">RUNNING</span></div>
+    <button id="restartBtn" type="button">⟳ RESTART ENGINE</button>
+    <p class="sub">The restart button starts the loop clean. It never changes your settings, your model, your bank record, or your vault.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:2px">Model</h2>
+    <div class="kv"><span>Running</span><span><strong id="modelName">STACK-2</strong></span></div>
+    <div class="kv"><span>Manifest hash</span><span class="mono" id="modelHash">—</span></div>
+    <p class="sub" id="modelNote">The model is baked into this page, so the engine runs even if our site is unreachable. Checking for a newer model is optional and safe: a replacement is only offered after its hash verifies in this page.</p>
+    <button id="checkModelBtn" type="button" class="secondary">Check for a newer model</button>
+    <div id="modelOffer" class="hidden">
+      <p><strong id="offerText"></strong></p>
+      <button id="replaceModelBtn" type="button">Replace model (one tap)</button>
+    </div>
+    <div id="modelStatus"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:2px">Round log</h2>
+    <div id="roadTiming" class="sub">Road timing so far — no rounds timed yet</div>
+    <div id="log"><p class="sub">No rounds yet. The first Terry call of a window starts a round.</p></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:2px">🔒 Key vault — built, parked</h2>
+    <p>This is where your Polymarket key will live when live fire arrives: sealed on this device, opened only in this page's memory. The private half of the vault key <strong>never leaves this phone</strong> (it is stored only in this browser's storage on this device).</p>
+    <p id="vaultNoCrypto" class="warn">Vault unavailable in this opening mode — this copy was opened as a file, and browsers only hand out the strong crypto tools on the real site address. Open the app from the site to use the vault.</p>
+    <div class="kv"><span>Vault keypair</span><span id="vaultState">not made yet</span></div>
+    <button id="makeVaultBtn" type="button" class="secondary" disabled>Make my vault keypair (on this phone)</button>
+    <button id="testVaultBtn" type="button" class="secondary" disabled>Test the vault with a fake key</button>
+    <div id="vaultTestOut"></div>
+    <label for="apiKeyInput">Seal a Polymarket API key (stored sealed, on this device only)</label>
+    <input type="password" id="apiKeyInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the API key here — it is wiped the moment it seals">
+    <button id="sealBtn" type="button" class="secondary" disabled>Seal it into the vault</button>
+    <div id="vaultStatus"></div>
+    <p class="sub">Kill it anytime, either way: revoke the API key at Polymarket (the sealed envelope becomes worthless), or delete this page's stored vault keypair (nothing can open the envelope again).</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:2px">🎵 Keep-alive music</h2>
+    <button id="keepAliveBtn" type="button">🎵 Keep-alive music: OFF</button>
+    <p class="sub">Music keeps the phone treating the app as awake and playing — the engine keeps washing data underneath.</p>
+    <div class="kv"><span>Now playing</span><span id="kaNow">—</span></div>
+    <div class="kv"><span>Volume</span><span><input type="range" id="kaVol" min="0" max="100" step="1" value="15"></span></div>
+    <div id="kaState" class="sub"></div>
+    <label class="filebtn" for="kaFiles">➕ Add my music</label>
+    <input type="file" id="kaFiles" accept="audio/*" multiple class="hidden">
+    <p class="sub">Your own songs, picked from this phone — they play from the device, no streaming, no cost. (Picked songs stay loaded for this session.)</p>
+    <div id="kaPlaylist" class="sub"></div>
+    <label for="kaRadioUrl">Kodakai Network Radio stream URL</label>
+    <input type="text" id="kaRadioUrl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Blank = the house default stream">
+    <button id="kaRadioSave" type="button" class="secondary">Save radio URL</button>
+    <p class="sub">The radio is the keep-alive default; your picked songs are next; the built-in loop is last. If a source can't be reached, the player falls back to the next one — and says so, never sits silent claiming to play.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:2px">Live fire</h2>
+    <p><strong>Live fire arrives with the proven order path + David's word — this copy runs paper.</strong> There is no order-placement code in this page at all. Same signal, same math, no money.</p>
+  </div>
+
+  <p class="sub">Honesty rules, same as the crew prompt: losses print at full size, no round is called won or lost before settlement data says so, and if the signal or the price cannot be reached from this browser the page says so plainly — it never invents a call or a price.</p>
+</main>
+
+<script>
+"use strict";
+/* =====================================================================
+   ENGINE CORE — a faithful port of the STACK-2 candidate decision math
+   (~/workspace/micro-math/candidates/stack2/micro_lane.py, md5
+   2aaed6cb39b957d5efaeb06ead985ac3 — itself the sealed STACK-1 code plus
+   MID-CATCH + CASCADE WATCH). Pure functions only: no DOM, no network.
+   The venue/executor halves of the Python (order placement, seals,
+   ledger) are NOT ported — this app is paper. Where the Python reads a
+   file or the venue, the port takes the same values as arguments.
+   ===================================================================== */
+// === ENGINE CORE START ===
+const ENGINE = (() => {
+  const WINDOW_S = 300;
+  const RUN_TARGET = 11.0;
+  // growth solve (micro_lane.py GROWTH block + _ridet_stake growth branch)
+  const RIDET_FLOOR = 0.05, GROWTH_HARD_CAP = 3.0, STAKE_CAP_FRAC = 0.25;
+  const ESC_STEP = 1.25, ESC_CAP = 3.0, OD_CUT_1 = 0.5, OD_CUT_2 = 0.25;
+  const GROWTH_CONF_FLOOR = 80.0;
+  const TF_BASE = 0.01, TF_STEP = 0.0025, TF_CEIL = 0.02; // ladder_tf table T2
+  // dip ladder (FIX PACK: one add, 1/3 of original, single ticket fill+0.15)
+  const DIP_STEP = 0.10, DIP_FRACS = [1.0 / 3.0, 0.5], DIP_MAX_ADDS = 1;
+  const DIP_TICKET_LIFT = 0.15, DIP_TICKET_CAP = 0.99;
+  // RIDGE confidence wire (dip boost only — never gates)
+  const RIDGE_BOOST_MULT = 1.2, RIDGE_BOOST_BAND_LO = 0.75, RIDGE_BOOST_BAND_HI = 0.85;
+  // RIDGE rider layer dials (agree-only extra bet; paper here books it
+  // exactly like the Python: min(original, $1 cap, working pool), floor
+  // $0.05, deviation guard |live ask - fire price| > 0.10 -> skip)
+  const RIDGE_CAP = 1.0, RIDGE_STAKE_FLOOR = 0.05, RIDGE_MAX_DEV = 0.10;
+  // RIDGE rule (manifest ridge_rule — the lane reads the overlay's fire;
+  // the app computes the same rule from its own price polls)
+  const RIDGE_MIN_ELAPSED = 120, RIDGE_MAX_CROSSINGS = 1,
+        RIDGE_MIN_DOMINANT_FRAC = 0.75, RIDGE_MIN_LEADER_DIST = 0.15;
+  // EXIT-30
+  const EXIT30_MULT = 1.30, EXIT30_ENTRY_MAX = 0.70, EXIT30_RIDE_ABOVE = 0.97;
+  // bottom catch (STACK-2: five tiers, three engines)
+  const CATCH_STAKE = 0.25, CATCH_SELL_PX = 0.50, CATCH_GATE_SECONDS = 60;
+  const CATCH_TIERS = [["catch-3025", 0.30], ["catch-3025", 0.25],
+                       ["mid-catch", 0.20], ["mid-catch", 0.15],
+                       ["deep-grab-10", 0.10]];
+
+  const r4 = x => Math.round((x + Number.EPSILON) * 10000) / 10000;
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+
+  // ladder_total(): the whole bank (pot + piggy + backup + vault)
+  function ladderTotal(b) {
+    return r4(["reserve", "rollover", "main", "backup", "locked", "working"]
+      .reduce((s, k) => s + (parseFloat(b[k]) || 0), 0));
+  }
+  // ladder_tokens(): completed tokens, half-cent dust tolerance
+  function ladderTokens(total, unit) {
+    if (!(unit > 0) || total <= 0) return 0;
+    return Math.floor((total + 0.005) / unit);
+  }
+  // ladder_tf(): <=3 tokens 1.00% / 4: 1.25% / 5: 1.50% / 6: 1.75% / 7+: 2.00%
+  function ladderTf(tokens) {
+    if (tokens < 3) return TF_BASE;
+    return Math.min(TF_CEIL, TF_BASE + TF_STEP * (tokens - 3));
+  }
+  // _win_streak(): consecutive WINs at the tail of the settled record
+  function winStreak(rounds) {
+    let n = 0;
+    const rs = (rounds || []).slice().reverse();
+    for (const r of rs) {
+      if (r.status !== "PLAYED" || r.result == null) continue;
+      if (r.result === "WIN") n++; else break;
+    }
+    return n;
+  }
+  // _rabbit_overdue(): q = l/(w+l), rule-of-three q = 3/n on zero losses
+  function rabbitOverdue(w, l) {
+    const n = (w || 0) + (l || 0);
+    if (n <= 0) return { q: null, od1: null, od2: null };
+    const q = l > 0 ? l / n : 3.0 / n;
+    return { q, od1: Math.ceil(1.0 / q), od2: Math.ceil(2.0 / q) };
+  }
+  // _ridet_stake(), GROWTH branch (the branch STACK-2 runs live):
+  // stake = TF(tokens) x whole_bank x ask/(1-ask) x succession x overdue,
+  // succession forced to x1.0 when Terry's first call is under the 80%
+  // confidence floor; clamped [0.05, $3.00, 25% of bank, bank].
+  function growthStake(o) {
+    const bank = o.bank, ask = o.ask, ws = o.winStreak || 0;
+    const tokens = ladderTokens(bank, o.unit), tf = ladderTf(tokens);
+    const raw = tf * bank * ask / (1.0 - ask);
+    let esc = Math.min(Math.pow(ESC_STEP, ws), ESC_CAP);
+    const floored = (o.terryPct != null && o.terryPct < GROWTH_CONF_FLOOR);
+    if (floored) esc = 1.0;
+    const od = rabbitOverdue(o.w || 0, o.l || 0);
+    let odMult = 1.0;
+    if (od.od2 != null && ws >= od.od2) odMult = OD_CUT_2;
+    else if (od.od1 != null && ws >= od.od1) odMult = OD_CUT_1;
+    const priced = raw * esc * odMult;
+    const stake = Math.max(RIDET_FLOOR,
+      Math.min(priced, GROWTH_HARD_CAP, STAKE_CAP_FRAC * bank, bank));
+    return { stake: r4(stake), tf, tokens, esc, od: odMult,
+             q: od.q, od1: od.od1, od2: od.od2, floored };
+  }
+  // _growth_run_book() flip logic: the ±$11 run guard
+  function guardBook(cumPl, profit, status, target) {
+    const t = (target == null ? RUN_TARGET : target);
+    if (status !== "RUNNING") return { cumPl, status };
+    const cum = r4(cumPl + profit);
+    if (cum >= t) return { cumPl: cum, status: "WON" };
+    if (cum <= -t) return { cumPl: cum, status: "BURNED" };
+    return { cumPl: cum, status: "RUNNING" };
+  }
+  // _dip_add_stake(): add n stakes DIP_FRACS[n-1] of the ORIGINAL stake;
+  // beyond DIP_MAX_ADDS there is no add (null)
+  function dipAddStake(origStake, n) {
+    if (n < 1 || n > DIP_MAX_ADDS) return null;
+    return r4(parseFloat(origStake) * DIP_FRACS[n - 1]);
+  }
+  // the FIX PACK single ticket: 100% of the add at fill + 0.15, cap 0.99
+  function dipTicketPrice(fillPrice) {
+    return Math.min(DIP_TICKET_CAP, r2(fillPrice + DIP_TICKET_LIFT));
+  }
+  function dipTriggerPrice(entryPrice) { return r4(entryPrice - DIP_STEP); }
+  // _ridge_band_boost(): (mult, why) — the wire only ever ADDS size
+  // inside [0.75, 0.85], same side, timing-true; anything else is 1.0
+  function ridgeBandBoost(fire, roundSide, addElapsed) {
+    if (!fire) return { mult: 1.0, why: "no RIDGE call yet" };
+    const px = (fire.price == null ? null : parseFloat(fire.price));
+    if (fire.side !== roundSide) return { mult: 1.0, why: "RIDGE called the other side" };
+    if (px == null) return { mult: 1.0, why: "RIDGE call carries no price" };
+    if (fire.elapsed != null && parseFloat(fire.elapsed) > addElapsed)
+      return { mult: 1.0, why: "RIDGE call lands after this add" };
+    if (px >= RIDGE_BOOST_BAND_LO && px <= RIDGE_BOOST_BAND_HI)
+      return { mult: RIDGE_BOOST_MULT, why: "in the band" };
+    return { mult: 1.0, why: "outside the band" };
+  }
+  // RIDGE rule (manifest): from 120s in — one side has held the window
+  // (<= 1 crossing of 50c, >= 75% of polls on its side) and leads by
+  // >= 0.15 -> call the leader. polls: [{elapsed, up}] in time order.
+  function ridgeRule(polls) {
+    let crossings = 0, prev = null;
+    const seen = [];
+    for (const p of polls) {
+      const side = p.up >= 0.5 ? "up" : "down";
+      if (prev && side !== prev) crossings++;
+      prev = side;
+      seen.push({ elapsed: p.elapsed, up: p.up, side });
+      if (p.elapsed < RIDGE_MIN_ELAPSED) continue;
+      const leaderPx = side === "up" ? p.up : 1.0 - p.up;
+      const dist = leaderPx - (1.0 - leaderPx);
+      const onSide = seen.filter(s => s.side === side).length;
+      const domFrac = onSide / seen.length;
+      if (crossings <= RIDGE_MAX_CROSSINGS &&
+          domFrac >= RIDGE_MIN_DOMINANT_FRAC && dist >= RIDGE_MIN_LEADER_DIST) {
+        return { side, price: r4(leaderPx), elapsed: p.elapsed };
+      }
+    }
+    return null;
+  }
+  // RIDGE rider stake: min(original, $1.00 cap, working pool); under the
+  // $0.05 floor there is no fire; deviation guard skips the fire
+  function ridgeRiderStake(origStake, workingPool) {
+    const s = Math.min(parseFloat(origStake), RIDGE_CAP, parseFloat(workingPool));
+    return s >= RIDGE_STAKE_FLOOR ? r4(s) : null;
+  }
+  function ridgeRiderSkip(liveAsk, firePrice) {
+    if (liveAsk == null || firePrice == null) return false; // unreadable: no fire, no skip
+    return Math.abs(parseFloat(liveAsk) - parseFloat(firePrice)) > RIDGE_MAX_DEV;
+  }
+  // EXIT-30: entries under 0.70 sell the FULL position when the live
+  // price reaches entry x 1.30 (and is under 0.97); >= 0.97 rides
+  function exit30(entryPrice, livePrice) {
+    if (entryPrice == null || livePrice == null) return { action: "hold", why: "no price" };
+    if (livePrice >= EXIT30_RIDE_ABOVE) return { action: "ride", why: "live >= 0.97 rides to settlement" };
+    if (entryPrice >= EXIT30_ENTRY_MAX) return { action: "hold", why: "entries at/above 0.70 ride untouched" };
+    if (livePrice >= entryPrice * EXIT30_MULT) return { action: "sell", why: "live >= entry x 1.30" };
+    return { action: "hold", why: "trigger zone not reached" };
+  }
+  // the catch ladder plan: one resting limit per tier, $0.25 flat,
+  // shares = stake / tier at 2dp venue precision (min 0.01)
+  function catchPlan(tiers, stake) {
+    const t = tiers || CATCH_TIERS, s = (stake == null ? CATCH_STAKE : stake);
+    return t.map(([engine, tier]) => ({
+      engine, tier, stake: s,
+      qty: Math.max(r2(s / tier), 0.01), state: "resting", shares: 0
+    }));
+  }
+  // the 60s clock gate: at <= gate seconds remaining, every unfilled
+  // catch order is cancelled (a fill detected inside the gate still
+  // books, flagged gated — the grades stay honest)
+  function catchGate(secondsLeft, gate) {
+    const g = (gate == null ? CATCH_GATE_SECONDS : gate);
+    return secondsLeft <= g ? "cancel-unfilled" : "rest";
+  }
+  function catchFill(o) {
+    if (!o.terrySide) return { fill: false, why: "side lock: catches ride Terry's side only" };
+    if (o.live == null) return { fill: false, why: "no price" };
+    if (o.live <= o.tier + 1e-9)
+      return { fill: true, gated: o.secondsLeft < (o.gate == null ? CATCH_GATE_SECONDS : o.gate) };
+    return { fill: false, why: "price above tier" };
+  }
+  // _cascade_pass(): a tier filled, the NEXT tier down filled at a
+  // LATER pass -> cancel every still-unfilled deeper catch. A deeper
+  // catch that already filled is a position, never touched here.
+  function cascadePass(catches, tiers) {
+    const tlist = (tiers || CATCH_TIERS).map(x => x[1]);
+    const byTier = {};
+    for (const c of catches) byTier[c.tier] = c;
+    const cancels = [];
+    for (let k = 1; k < tlist.length; k++) {
+      const a = byTier[tlist[k - 1]], b = byTier[tlist[k]];
+      if (!a || !b) continue;
+      if (!a.fillSeq || !b.fillSeq) continue;
+      if (!(parseFloat(a.shares) > 0) || !(parseFloat(b.shares) > 0)) continue;
+      if (a.fillSeq >= b.fillSeq) continue;
+      if (!((b.fillNow || 0) > (a.fillNow || 0))) continue;
+      for (const t of tlist.slice(k + 1)) {
+        const c = byTier[t];
+        if (!c) continue;
+        if (c.state !== "resting") continue;
+        if (parseFloat(c.shares) > 0) continue;
+        if (!cancels.includes(t)) cancels.push(t);
+      }
+    }
+    return cancels;
+  }
+  // _cascade_grade(): no money moves (the stake came home at the
+  // cancel); the grade feeds David's keep-condition counters
+  function cascadeGrade(c, roundSide, winSide, sellPx) {
+    const px = (sellPx == null ? CATCH_SELL_PX : sellPx);
+    const qty = parseFloat(c.qty) || 0, stake = parseFloat(c.stake) || 0;
+    if (!c.touched) return { verdict: "neutral_untouched", wouldPl: 0.0 };
+    if (c.ticketSeen) return { verdict: "winner_cancellation", wouldPl: r4(qty * px - stake) };
+    if (roundSide === winSide) return { verdict: "winner_cancellation", wouldPl: r4(qty * 1.0 - stake) };
+    return { verdict: "save", wouldPl: r4(-stake) };
+  }
+  // a catch's 0.50 ticket proceeds for qty shares
+  function catchTicketProceeds(qty, sellPx) {
+    return r4(qty * (sellPx == null ? CATCH_SELL_PX : sellPx));
+  }
+  // settlement payout: shares pay 1.00 each on a win, 0 on a loss
+  function settlePayout(shares, won) { return won ? r4(shares) : 0.0; }
+
+  return { WINDOW_S, RUN_TARGET, CATCH_TIERS, CATCH_STAKE, CATCH_SELL_PX,
+           CATCH_GATE_SECONDS, DIP_STEP, DIP_MAX_ADDS, EXIT30_MULT,
+           r2, r4, ladderTotal, ladderTokens, ladderTf, winStreak,
+           rabbitOverdue, growthStake, guardBook, dipAddStake,
+           dipTicketPrice, dipTriggerPrice, ridgeBandBoost, ridgeRule,
+           ridgeRiderStake, ridgeRiderSkip, exit30, catchPlan, catchGate,
+           catchFill, cascadePass, cascadeGrade, catchTicketProceeds,
+           settlePayout };
+})();
+// === ENGINE CORE END ===
+</script>
+
+<script type="application/json" id="embedded-manifest">{
+ "bottom_catch": {
+  "candidate_engines": {
+   "CATCH-3025": {
+    "tiers": [
+     0.3,
+     0.25
+    ]
+   },
+   "DEEP-GRAB-10": {
+    "tiers": [
+     0.1
+    ]
+   },
+   "MID-CATCH": {
+    "note": "paper-only in STACK-1; candidate-live here",
+    "tiers": [
+     0.2,
+     0.15
+    ]
+   },
+   "clock_gate_seconds": 60,
+   "primary_exit": "sell_at_0.50",
+   "side_lock": "terry_only",
+   "stake_flat_usd": 0.25
+  },
+  "cascade_watch": {
+   "graded": "cohort: +$0.2500 on the 3-tier stack, +$0.7500 under the 5-tier ladder, 0 winner-cancellations. Full tape (255 windows): 3 cancels, 3 saves (+$0.7500), 0 winner-cancellations \u2014 all 3 cancels in ONE window (2026-11-30T19:15Z): fired once, helped, hurt nothing; n=1 window, not a rate",
+   "keep_condition": "David's rule: stays only while saves > losses AND winner_cancels == 0 \u2014 one cancelled would-be winner voids it",
+   "rule": "when a catch tier fills and the next tier down fills at a later pass, cancel every still-unfilled deeper catch order; cancelled orders are price-tracked to settlement and graded (save / neutral / winner-cancellation)",
+   "state_block": "st['cascade_watch'] {cancels, graded, saves, saves_usd, winner_cancels, winner_value_lost_usd, neutral, records[]}"
+  },
+  "dials": [
+   {
+    "current": [
+     0.3,
+     0.25,
+     0.2,
+     0.15,
+     0.1
+    ],
+    "graded": "round-2 contender sim (48-window cohort): mid tiers add +$10.2241 (0.20 +$5.2833 / 0.15 +$4.9408, best per-fill of any tier). Full-tape head-to-head (255 windows): 0.20 \u2014 16 fills, +$6.0333 (+$0.3771/fill); 0.15 \u2014 13 fills, +$5.6908 (+$0.4378/fill); mid-catch increment +$11.2241. Concentration: 58% of the STACK-2 delta comes from the two big Nov 30 windows; the other 253 windows still add +$5.0575.",
+    "name": "tiers",
+    "options": "each tier independently on/off; a catch fires on the first touch at-or-below an enabled tier, one catch per window per tier"
+   },
+   {
+    "current": 60,
+    "graded": "the sim's most robust finding: lane touches with >=60s left won 31-40% of settlements and hold ALL the profit; touches with <60s left went 0-for-62 on settlements across all five tiers (win_rate 0.0 in every tier's <60s bucket)",
+    "name": "clock_gate_seconds",
+    "options": "touches with FEWER than this many seconds remaining in the window are gated out (recorded as gated, never caught)",
+    "status_flag": "PROVEN"
+   },
+   {
+    "current": "terry_only",
+    "graded": "the control group (catching any cratered side in any window) lost at every tier, exit and fill model: tier 0.25 fill A = -$164.63 (sell 0.50) / -$201.42 (+0.15) / -$123.66 (ride) over 2,930 fires; the caught side won only 4.6-18% of settlements",
+    "name": "side_lock",
+    "options": "terry_only is the ONLY graded option \u2014 the catch may fire solely on the side Terry called / the lane is playing",
+    "status_flag": "PROVEN \u2014 NOT OPTIONAL"
+   },
+   {
+    "current": 0.25,
+    "graded": "the sim's stake throughout (meta.stake = 0.25); every loss in every cell is exactly -$0.25 by construction",
+    "name": "stake_flat_usd",
+    "options": "flat stake per catch, independent of the growth solve"
+   },
+   {
+    "current": "sell_at_0.50",
+    "graded": "exit ranking consistent across cohorts: sell-at-0.50 >= ride > +0.15 scalp > x1.6 > x1.4. Tier 0.25 fill A: sell 0.50 +$4.2136 (payoff 3.30) vs ride +$2.2444 vs +0.15 +$2.1109; the grounding-dip-buy exits (x1.4/x1.6) are the WORST at extreme depths",
+    "name": "primary_exit",
+    "options": [
+     "sell_at_0.50",
+     "ride",
+     "scalp_+0.15",
+     "x1.4",
+     "x1.6"
+    ]
+   },
+   {
+    "current": [
+     "ride",
+     "scalp_+0.15"
+    ],
+    "graded": "tier 0.25 fill A: ride +$2.2444, scalp +0.15 +$2.1109 (39 catches each)",
+    "name": "secondary_exits",
+    "options": "graded alongside the primary on every catch so the exit ranking stays current as paper data accrues"
+   },
+   {
+    "current": "resting_limit_at_tier",
+    "graded": "model A (premade resting limit at the tier) is the only executable form: model B (react after seeing the bottom) missed ~77% of touches \u2014 at tier 0.25 only 9 of 39 touches filled (30 misses); its fat per-fire numbers rest on 4-11 fires",
+    "name": "fill_model",
+    "options": [
+     "resting_limit_at_tier (model A)",
+     "next_print (model B)"
+    ],
+    "status_flag": "PROVEN"
+   },
+   {
+    "current": null,
+    "name": "terry_confidence_floor",
+    "note": "Logged on every catch; floor to be set by paper grades, not guessed. No confidence gate is applied until the paper record says where it belongs.",
+    "status_flag": "UNSET"
+   }
+  ],
+  "evidence": {
+   "head_to_head": {
+    "delta_usd": 11.9742,
+    "results": "~/workspace/micro-math/candidates/stack2/stack2-headtohead-results-2026-12-01.json",
+    "shared_main_net_usd": 5.3796,
+    "stack1_catch_net_usd": 17.5543,
+    "stack1_net_usd": 22.9329,
+    "stack2_catch_net_usd": 29.5284,
+    "stack2_net_usd": 34.9071,
+    "study": "~/workspace/micro-math/stack2-vs-stack1-2026-12-01.md",
+    "tape_windows": 255,
+    "worst_round_catch_only": {
+     "stack1": -0.75,
+     "stack2": -1.25
+    },
+    "worst_round_combined": {
+     "both": -3.0,
+     "note": "a max-stake main loss; identical in both models"
+    }
+   },
+   "headline_grades": {
+    "control_group_any_side_tier_0.25_fill_A": {
+     "fires": 2930,
+     "net_pl_usd_ride": -123.6604,
+     "net_pl_usd_scalp_plus_0.15": -201.4228,
+     "net_pl_usd_sell_at_0.50": -164.6347,
+     "note": "catching ANY cratered side loses at every tier/exit \u2014 Terry's selection is the edge, not the bottom-fishing"
+    },
+    "tier_0.25_fill_A_ride": {
+     "fires": 39,
+     "net_pl_usd": 2.2444
+    },
+    "tier_0.25_fill_A_scalp_plus_0.15": {
+     "fires": 39,
+     "net_pl_usd": 2.1109
+    },
+    "tier_0.25_fill_A_sell_at_0.50": {
+     "fires": 39,
+     "net_pl_usd": 4.2136,
+     "payoff_ratio": 3.3,
+     "per_catch_usd": 0.108,
+     "settle_win_rate": 0.2051
+    },
+    "tier_0.30_fill_A_sell_at_0.50": {
+     "fires": 48,
+     "net_pl_usd": 3.6799,
+     "note": "sturdiest tier \u2014 the only tier that stays positive with its best catch removed"
+    }
+   },
+   "honesty_flags": [
+    "Deep-tier lane profits are concentrated in two Nov 30 windows (17:05Z fill 0.08 -> +$2.875; 19:30Z fill 0.03 -> +$8.0833); removing the single best catch flips tier 0.25's +0.15-scalp and ride results negative.",
+    "The lane cohort is ~25 hours / 242 rounds \u2014 one evening of lane tape. Paper-prove further before any real quarter rides on it.",
+    "Roughly half of lane catches overlap windows where the booked dip add already fired."
+   ],
+   "results": "~/workspace/micro-math/bottom-catch-results-2026-12-01.json",
+   "sample": "3,245 pathwatch windows (2026-11-19T19:05Z to 2026-12-01T17:35Z), 3,152 graded; headline cohort = 242 settled lane rounds; path prints cleaned with the re-arm study's three rules (29,328 of 65,956 prints dropped)",
+   "sim": "~/workspace/micro-math/bottom_catch_sim_20261201.py",
+   "study": "~/workspace/micro-math/bottom-catch-sim-2026-12-01.md"
+  },
+  "layer_id": "bottom-catch",
+  "live": false,
+  "name": "BOTTOM-CATCH (the grab model) \u2014 STACK-2: five tiers, three engines",
+  "paper_only": true,
+  "role": "Secondary grab set: on a window the lane is already playing, if our side's price craters to a tier print, a premade resting limit order at the tier buys a flat small stake of the same side with the sell ticket attached at the same moment \u2014 the buy and the sell are planned together so the scalp can react in the split second the bottom prints.",
+  "source": {
+   "implementation": "paper overlay engine 'bottom-catch' in paper_overlays",
+   "location": "~/workspace/goals/agentic-ai-earners-portfolio/hidden_files/paper-tennis/nodal/",
+   "summary_file": "paper_overlays_summary.json (engine key: bottom-catch)"
+  },
+  "status": "CANDIDATE \u2014 PAPER ONLY",
+  "warning": "CANDIDATE \u2014 not live. In STACK-1 the live tiers are 0.30/0.25 (CATCH-3025) + 0.10 (DEEP-GRAB-10); this candidate adds 0.20/0.15 as MID-CATCH and the cascade watch. Promotion needs David's word after paper grades (engine-entry law)."
+ },
+ "candidate_record": {
+  "built": "2026-12-01",
+  "built_from": "sealed/STACK-1-2026-12-01/micro_lane.py (md5 a065dcbca2d0bd0902606dc5bb4c03d0) \u2014 copied, never edited at the seal",
+  "head_to_head": "stack2_headtohead_20261201.py \u2014 cohort verification exact (+16.0543 / +27.0284); full tape 255 windows: STACK-2 +$34.9071 vs STACK-1 +$22.9329",
+  "paper_shadow": "stack2_shadow.py + shadow_state.json (candidates/stack2/) \u2014 standalone, own state file; first poll 2026-12-01T20:55Z recorded the Terry feed unreachable (egress outage) \u2014 it grades live windows once egress returns and it is run",
+  "swap_rule": "R8 + engine-entry law: a swap happens only if paper grades prove it better AND David gives the word",
+  "tests": "test_stack2_20261201.py 36/36 PASS (candidates/stack2/); test_stack1_20261201.py 35/35 re-confirmed against the untouched live/sealed code the same day"
+ },
+ "code": {
+  "based_on": "sealed STACK-1 micro_lane.py, copied byte-identical then extended by insertion only (no sealed function rewritten)",
+  "based_on_md5": "a065dcbca2d0bd0902606dc5bb4c03d0",
+  "executor": "real_executor.py (unchanged; the candidate is not wired to it)",
+  "file": "micro_lane.py (candidate copy)",
+  "location": "~/workspace/micro-math/candidates/stack2/",
+  "md5": "2aaed6cb39b957d5efaeb06ead985ac3",
+  "sha256": "e4f34d4a01beb78844592f2105691bff4673f1e0e3af546143fc8523118e1fe0"
+ },
+ "dip_ladder": {
+  "add_stake_frac_of_original": [
+   0.3333333333333333
+  ],
+  "enabled": true,
+  "fracs_constant": "DIP_FRACS = (1/3, 0.5); the 0.5 entry is unreachable while DIP_MAX_ADDS = 1 and is kept so the graded sizing math stays readable",
+  "max_adds": 1,
+  "scope": "committed Terry first-call positions only, only while the growth run is RUNNING; no adds on NO_PLAY/skipped windows; no standalone dip trades",
+  "step": 0.1,
+  "step_basis": "relative off our own entry: add fires when the tradeable price for our side <= entry_price - 0.10",
+  "ticket": {
+   "cap": 0.99,
+   "cap_note": "cap binds only on fills above 0.84; it is a venue-validity guard (the retired two-tranche design capped at 0.97 to keep tranches from colliding)",
+   "creation": "premade atomically inside the fill step itself (UP = resting GTC sell; DOWN = armed watched sell); the add's shares are never merged into the original position; whatever the ticket does not sell rides to settlement with the add",
+   "kind": "safe",
+   "lift": 0.15,
+   "price_formula": "min(0.99, round(fill_price + 0.15, 2))",
+   "share_frac": 1.0,
+   "tranches": 1
+  }
+ },
+ "exit30": {
+  "applies_only_if_entry_below": 0.7,
+  "enabled": true,
+  "entries_at_or_above_0.70": "ride to settlement untouched",
+  "mult": 1.3,
+  "ride_above": 0.97,
+  "ride_above_effect": "a live price already >= 0.97 rides to settlement even for an eligible position",
+  "sell_zone": "entry_price x 1.30 <= live side price < 0.97 -> sell the FULL position on the spot (marketable), unconditionally"
+ },
+ "growth_solve": {
+  "clamp": {
+   "floor": 0.05,
+   "hard_cap": 3.0,
+   "max_abs": "whole_bank",
+   "max_frac_of_bank": 0.25
+  },
+  "confidence_floor_effect": "Terry first-call pct < 80.0 -> succession forced to x1.0 (GROWTH_CONF_FLOOR); the overdue brake still applies",
+  "confidence_floor_pct": 80.0,
+  "formula": "stake = TF(tokens) x whole_bank x ask/(1-ask) x succession x overdue_brake, then clamped",
+  "overdue_brake": {
+   "first_cut": "win_streak >= ceil(1/q) -> stake x 0.50",
+   "first_cut_mult": 0.5,
+   "q": "lane's own Terry-lane loss rate l/(w+l) at solve time; rule-of-three q = 3/n while the record shows zero losses",
+   "second_cut": "win_streak >= ceil(2/q) -> stake x 0.25",
+   "second_cut_mult": 0.25
+  },
+  "succession": "min(1.25 ** win_streak, 3.0)",
+  "tf_table": {
+   "ceiling": 0.02,
+   "in_words": "<=3 tokens 1.00% / 4: 1.25% / 5: 1.50% / 6: 1.75% / 7+: 2.00%",
+   "per_extra_token": 0.0025,
+   "source": "ladder_tf(): LADDER_BASE_TF 0.01, LADDER_TF_STEP 0.0025, LADDER_TF_CEIL 0.02",
+   "tokens_3": 0.01,
+   "tokens_lt_3": 0.01
+  },
+  "whole_bank": "ladder_total = sum of all state buckets (pot + piggy + backup + vault)"
+ },
+ "layers": [
+  {
+   "canonical_fields": [
+    "run_guard"
+   ],
+   "dials": [
+    {
+     "current": 11.0,
+     "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+     "meaning": "the +/- $11 run guard (won_at +11.00 / burned_at -11.00)",
+     "name": "target_usd",
+     "source_field": "run_guard.target"
+    }
+   ],
+   "id": "run-guard",
+   "live": true,
+   "name": "RUN GUARD (frame, not a firing layer)",
+   "order": 0,
+   "role": "The frame around the whole run: cum_pl >= +target -> WON, cum_pl <= -target -> BURNED; on a flip, staking reverts to the turtle automatically and the dip ladder goes dark. Listed at order 0 because it frames the stack rather than firing inside a window.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "trigger",
+    "market"
+   ],
+   "dials": [],
+   "dials_note": "No tweakable dials by design \u2014 first-call-only is the model's foundation, not a setting.",
+   "id": "terry-base",
+   "live": true,
+   "name": "TERRY BASE",
+   "order": 1,
+   "role": "The trigger. Terry's FIRST CALL for the window (and only the first call) opens the round; locks and later calls never trigger an entry.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "growth_solve"
+   ],
+   "dials": [],
+   "dials_note": "Parameters carried verbatim in 'growth_solve'; the graded tweakables David named for this stack live in the dip, wire, exit and guard layers below.",
+   "id": "growth-solve",
+   "live": true,
+   "name": "GROWTH SOLVE",
+   "order": 2,
+   "role": "Sizes the entry stake: TF(tokens) x whole bank x ask/(1-ask) x succession x overdue brake, clamped; Terry first-call confidence under 80% forces succession to x1.0.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "dip_ladder"
+   ],
+   "dials": [
+    {
+     "current": 0.1,
+     "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+     "meaning": "add fires when our side's price <= entry_price - step (relative off our own entry)",
+     "name": "step",
+     "source_field": "dip_ladder.step"
+    },
+    {
+     "current": 1,
+     "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+     "meaning": "maximum dip adds per round (cut 2 -> 1 by the Nov 30 risk-fix)",
+     "name": "max_adds",
+     "source_field": "dip_ladder.max_adds"
+    },
+    {
+     "current": 0.15,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 1 ticket audit + Leg 2: 100% SAFE-ONLY @ fill+0.15 ranked #1 on both bases)",
+     "meaning": "the single sell ticket sits at fill + 0.15 (100% of the add, cap 0.99) \u2014 the retired 0.98 top tranche is deleted",
+     "name": "ticket_lift",
+     "source_field": "dip_ladder.ticket.lift"
+    },
+    {
+     "current": [
+      0.3333333333333333
+     ],
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md",
+     "meaning": "the add stakes 1/3 of the original round stake (before any RIDGE band boost)",
+     "name": "add_stake_frac_of_original",
+     "source_field": "dip_ladder.add_stake_frac_of_original"
+    }
+   ],
+   "id": "dip-ladder",
+   "live": true,
+   "name": "DIP LADDER",
+   "order": 3,
+   "role": "One dip add on a committed Terry position when our side's tradeable price falls to entry - step; the add carries ONE premade sell ticket for the whole add at fill + lift.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "ridge_band_boost",
+    "ridge_rule"
+   ],
+   "dials": [
+    {
+     "current": [
+      0.75,
+      0.85
+     ],
+     "graded": "~/workspace/micro-math/ridge-dip-confidence-sim-2026-12-01.md (the 0.75-0.85 band is the ONLY tier paying in both periods)",
+     "meaning": "RIDGE call-price band that arms the boost (inclusive in code; the study graded it half-open [0.75, 0.85) \u2014 see ridge_band_boost.band_edges)",
+     "name": "band",
+     "source_field": "ridge_band_boost.band"
+    },
+    {
+     "current": 1.2,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 3 boost grid)",
+     "meaning": "dip add stake multiplier inside the band (David's pick; the raw grid's x2.0 rests on the same 9 band adds and was not taken)",
+     "name": "boost_mult",
+     "source_field": "ridge_band_boost.mult"
+    }
+   ],
+   "id": "ridge-confidence-wire",
+   "live": true,
+   "name": "RIDGE CONFIDENCE WIRE",
+   "order": 4,
+   "role": "Confidence wire for the dip only: when RIDGE has fired on our side, timing-true, with its call price inside the band, the dip add sizes up by the boost mult. It never gates, skips, shrinks or stops anything; any read problem fails silent to base size.",
+   "status": "LIVE",
+   "sub_layers": [
+    {
+     "canonical_fields": [
+      "ridge_rider_layer"
+     ],
+     "dials": [
+      {
+       "current": 1.0,
+       "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+       "meaning": "hard cap on the rider's stake in USD",
+       "name": "cap",
+       "source_field": "ridge_rider_layer.cap"
+      },
+      {
+       "current": 0.1,
+       "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+       "meaning": "|live ask - fire price| > 0.10 at placement -> no order, MICRO_RIDGE_SKIP sealed, once per window",
+       "name": "max_dev",
+       "source_field": "ridge_rider_layer.deviation_guard.max_dev"
+      },
+      {
+       "current": 0.05,
+       "graded": "~/workspace/micro-math/ridge-rider-arming-2026-11-30.md",
+       "meaning": "minimum rider stake in USD",
+       "name": "stake_floor",
+       "source_field": "ridge_rider_layer.stake_floor"
+      }
+     ],
+     "id": "ridge-rider",
+     "live": true,
+     "name": "RIDGE RIDER (sub-layer)",
+     "role": "RIDGE's own separate bet layer (agree-only): one extra order on a window the lane PLAYED when RIDGE fired same-window/same-side; stake min(original, $1.00 cap, working pool), profits only; rides to settlement; deviation guard skips the fire if the live ask has moved more than max_dev from the fire price. Gated by the RIDGE-ARMED file.",
+     "status": "LIVE"
+    }
+   ]
+  },
+  {
+   "canonical_fields": [
+    "exit30"
+   ],
+   "dials": [
+    {
+     "current": 0.7,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 4)",
+     "meaning": "EXIT-30 applies only to entries below 0.70; entries at or above ride",
+     "name": "applies_only_if_entry_below",
+     "source_field": "exit30.applies_only_if_entry_below"
+    },
+    {
+     "current": 1.3,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 4: booked +$1.7946 at x1.30)",
+     "meaning": "sell the full position at entry x 1.30 (KEPT at x1.30 by the fix pack; x1.40 is a watch item only)",
+     "name": "mult",
+     "source_field": "exit30.mult"
+    },
+    {
+     "current": 0.97,
+     "graded": "~/workspace/micro-math/exit30-grading-2026-11-29.md",
+     "meaning": "a live price >= 0.97 rides to settlement even for an eligible position",
+     "name": "ride_above",
+     "source_field": "exit30.ride_above"
+    }
+   ],
+   "id": "exit-30",
+   "live": true,
+   "name": "EXIT-30",
+   "order": 5,
+   "role": "Entries priced below the threshold sell the FULL position on the spot when the live price reaches entry x mult (and stays below ride_above); a live price already >= ride_above rides to settlement untouched.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "bottom_catch"
+   ],
+   "dials_note": "All bottom-catch dials live in the top-level 'bottom_catch' block (dials array) so the paper layer is self-contained in this one copy.",
+   "id": "bottom-catch",
+   "live": false,
+   "name": "BOTTOM-CATCH (the grab model)",
+   "order": 6,
+   "role": "CANDIDATE form of the STACK-1 bottom-catch: FIVE tiers in three engines \u2014 CATCH-3025 (0.30/0.25), MID-CATCH (0.20/0.15, new), DEEP-GRAB-10 (0.10) \u2014 same $0.25 flat, 60s gate, 0.50 ticket, Terry-side lock. Full definition in the top-level 'bottom_catch' block.",
+   "status": "CANDIDATE \u2014 PAPER ONLY"
+  },
+  {
+   "canonical_fields": [
+    "bottom_catch.cascade_watch"
+   ],
+   "dials": [
+    {
+     "current": "fall_through_next_tier_after_fill",
+     "graded": "~/workspace/micro-math/contender-sim-2026-12-01.md + full-tape head-to-head",
+     "meaning": "the deeper tier must fill at a strictly later pass than the tier above it (the sim's later-poll rule); same-pass double fills never trigger",
+     "name": "trigger",
+     "source_field": "bottom_catch.cascade_watch.rule"
+    }
+   ],
+   "id": "cascade-watch",
+   "live": false,
+   "name": "CASCADE WATCH (the .10 watch)",
+   "order": 7,
+   "role": "Guard on the catch ladder: when a tier fills and the price falls through the next tier down (that tier fills at a later pass), cancel every still-unfilled deeper catch. Cancels are price-tracked to settlement and graded against David's keep-condition (saves > losses, zero winner-cancellations) on st['cascade_watch']. Worth $0.00 with no tier deeper than 0.25 beneath it \u2014 its value scales with ladder depth (+$0.25 3-tier, +$0.75 5-tier, both sim and full tape).",
+   "status": "CANDIDATE \u2014 PAPER ONLY"
+  }
+ ],
+ "manifest_version": 1,
+ "market": {
+  "series": "crypto-updown-btc-5m",
+  "slug_pattern": "cpc-btc-updown-5m-YYYY-MM-DD-HHMMz",
+  "venue": "Polymarket US (API only \u2014 orders are signed API calls, never on-chain)",
+  "window_seconds": 300
+ },
+ "model": {
+  "lineage": "FIXPACK-1 -> STACK-1 (sealed 2026-12-01T19:36Z) -> STACK-2 candidate",
+  "name": "STACK-2",
+  "rule_text": "STACK-1 unchanged, plus two pieces. MID-CATCH: the 0.20 and 0.15 catch tiers join the live catch set as their own engine \u2014 same $0.25 flat, resting limit at the tier, 60s clock gate, 0.50 sell ticket, remainder rides, Terry's side only. CASCADE WATCH (David's .10 watch): when a catch tier fills and the price then falls through the next tier down (that tier fills at a later pass), every still-unfilled deeper catch order is cancelled; every cancel is price-tracked to settlement and graded \u2014 the watch keeps its seat only while saves exceed losses and it never cancels a would-be winner (winner_cancels must stay 0).",
+  "status_at_packaging": "CANDIDATE \u2014 PAPER ONLY (not live)"
+ },
+ "provenance": {
+  "build_note": "~/workspace/micro-math/fixpack-build-2026-12-01.md",
+  "candidate_build": {
+   "code": "~/workspace/micro-math/candidates/stack2/micro_lane.py",
+   "head_to_head": "~/workspace/micro-math/candidates/stack2/stack2_headtohead_20261201.py",
+   "note": "~/workspace/micro-math/stack2-vs-stack1-2026-12-01.md",
+   "tests": "~/workspace/micro-math/candidates/stack2/test_stack2_20261201.py"
+  },
+  "study": "~/workspace/micro-math/model-fix-pack-2026-12-01.md",
+  "swap_script": "inject_growth_run5_20261201.py (executed 2026-12-01T15:06:13Z)",
+  "tests": "test_fixpack_20261201.py 30/30; test_riskfix_20261130.py and test_ridge_rider_20261130.py regressions green except assertions on the retired two-tranche ticket design"
+ },
+ "ridge_band_boost": {
+  "band": [
+   0.75,
+   0.85
+  ],
+  "band_edges": "inclusive in code (RIDGE_BOOST_BAND_LO <= px <= RIDGE_BOOST_BAND_HI). NOTE: the band study graded the band half-open [0.75, 0.85); a call priced exactly 0.85 boosts in the live build per David's build order but was not counted as a band add in the studies.",
+  "conditions_all_required": [
+   "a live-path RIDGE fire exists for this window, readable at the add moment",
+   "the fire is on the round's own side",
+   "timing-true: the fire's elapsed <= the add's elapsed",
+   "the fire's price is inside the band"
+  ],
+  "decision_logging": "the boost decision (mult, call price, why) is recorded on the add, in the MICRO_DIP_ADD seal, and in the booth log line",
+  "failure_mode": "fail-silent: any read problem returns mult 1.0 (base size), never an exception into the dip loop",
+  "mult": 1.2,
+  "price_field": "ridge_state.json fire['price'] \u2014 the overlay's leader price at the moment RIDGE's rule fired (the studies' pre-call price; same field the RIDGE rider reads via _ridge_fire)",
+  "role": "confidence wire only \u2014 it can only ADD size inside the band; it never gates, skips, shrinks or stops an add"
+ },
+ "ridge_rider_layer": {
+  "cap": 1.0,
+  "deviation_guard": {
+   "max_dev": 0.1,
+   "rule": "at placement, live venue ask vs fire price: |dev| > 0.10 -> no order, a MICRO_RIDGE_SKIP is sealed and ridge_layer.skips increments, once per window",
+   "unreadable_ask": "no fire and no skip (fail-silent)"
+  },
+  "exits": "rides to settlement; no dip adds, no scalps, no EXIT-30 on layer stake",
+  "gate_file": "RIDGE-ARMED (absent = layer dark)",
+  "lifetime_at_packaging": {
+   "cum_pl": -0.6684,
+   "fires": 20,
+   "losses": 3,
+   "skips": 19,
+   "wins": 17
+  },
+  "role": "RIDGE's own separate bet layer (agree-only), independent of the dip confidence wire",
+  "scope": "one extra order on a window the lane PLAYED, only when RIDGE fired on the same window and same side; an opposite fire changes nothing; the lane's original direction never changes",
+  "stake": "min(original round stake, 1.00, working pool); profits only",
+  "stake_floor": 0.05
+ },
+ "ridge_rule": {
+  "engine": "baby_engines.py CLEAN family (snapshot_lib.classify); the lane never re-implements the rule \u2014 it reads the overlay's live fire state",
+  "in_words": "From 120s in: if one side has held the window (<= 1 crossing of 50c, >= 75% of polls on its side) and leads by >= 0.15, call the leader and ride it to settlement.",
+  "max_crossings": 1,
+  "min_dominant_frac": 0.75,
+  "min_elapsed_s": 120,
+  "min_leader_dist": 0.15
+ },
+ "run_guard": {
+  "books": "Terry-lane bookings only (settles + EXIT-30 + dip bookings); pocket bookings never count",
+  "burned_at": "cum_pl <= -11.00 -> status BURNED",
+  "on_flip": "staking reverts to the turtle automatically and the dip ladder goes dark",
+  "target": 11.0,
+  "won_at": "cum_pl >= +11.00 -> status WON"
+ },
+ "stack": {
+  "base_manifest": {
+   "carry_over": "EXACT from stack-v3 \u2014 every field is present at the same path with an identical value, EXCEPT: (1) this stack header; (2) the model block (STACK-2 candidate record); (3) the code block (candidate copy + hashes); (4) the bottom_catch block \u2014 tiers 0.20/0.15 flip paper->candidate-live as engine MID-CATCH and the cascade watch dial is added; (5) the layers list \u2014 bottom-catch status CANDIDATE and a new cascade-watch guard layer at order 7; (6) swap_record replaced by candidate_record; (7) provenance extended with the candidate build.",
+   "file": "model-manifest.stack-v3.json (sealed STACK-1-2026-12-01)",
+   "sha256": "af5f83aacbb306c5e38b6677157656ca8105071b6e0a10768ada71ba5d071ba10"
+  },
+  "created": "2026-12-01",
+  "layer_order_top_to_bottom_as_fired": [
+   "terry-base",
+   "growth-solve",
+   "dip-ladder",
+   "ridge-confidence-wire",
+   "exit-30",
+   "bottom-catch",
+   "cascade-watch"
+  ],
+  "name": "STACK-2",
+  "purpose": "CANDIDATE stack manifest \u2014 STACK-1 plus the two contender pieces that earned a place in the round-2 sim (MID-CATCH + CASCADE WATCH), built as a separate copy so David can pick ONE model for the Start Page. Not live; paper grades first, David's word before any swap (R8: the sealed STACK-1 copy is never edited).",
+  "stack_version": 4
+ },
+ "state_schema": {
+  "buckets_at_packaging": {
+   "backup": 0.0,
+   "locked": 1.2771,
+   "main": 11.7972,
+   "reserve": 3.3029,
+   "rollover": 1.2008,
+   "working": 0.0576
+  },
+  "dip_add_fields": [
+   "n",
+   "stake",
+   "stake_from",
+   "trigger_price",
+   "fill_price",
+   "shares",
+   "open_shares",
+   "cost",
+   "order_id",
+   "side",
+   "at",
+   "sell_state",
+   "sold_qty",
+   "proceeds",
+   "cost_booked",
+   "profit",
+   "sells[]",
+   "boost_mult, ridge_call_price (recorded flat on the add under FIXPACK-1; boost_why goes to the MICRO_DIP_ADD seal and the booth log line)"
+  ],
+  "file": "micro_lane_state.json",
+  "growth_run_fields": [
+   "started_at",
+   "start_bank",
+   "start_net_pl",
+   "start_record{w,l}",
+   "cum_pl",
+   "status",
+   "target",
+   "model_name",
+   "model",
+   "rule",
+   "last_book_at"
+  ],
+  "retired_models_in_state": [
+   "GROWTH #1",
+   "GROWTH #2",
+   "GROWTH #3",
+   "GROWTH #4"
+  ],
+  "round_key_fields": [
+   "window",
+   "window_et",
+   "side",
+   "status",
+   "armed",
+   "decided_at",
+   "signals.terry_call{side,pct,seconds_in,created_at,source}",
+   "terry_first_call",
+   "entry_price",
+   "limit_price",
+   "stake",
+   "shares",
+   "cost",
+   "fill_status",
+   "order_id",
+   "slug",
+   "stake_rule",
+   "stake_from",
+   "settlement_side",
+   "result",
+   "payout",
+   "profit",
+   "sealed_play",
+   "sealed_settle",
+   "dip_adds[]",
+   "ridge_skip"
+  ]
+ },
+ "trigger": {
+  "history_fallback": "https://terrycalls.com/btc-history?days=1&flow=0",
+  "history_fallback_rule": "socket blind > 45s -> history poll every 30s",
+  "live_source": "wss://terrycalls.com/live?patch=1",
+  "measured_call_timing": "first call median 98s into the window (RIDGE signal study, 2026-12-01; study-measured, not a code constant)",
+  "signal": "Terry FIRST CALL only (the window's first call from Terry; locks and later calls never trigger an entry)",
+  "watcher_poll_s": 2
+ }
+}</script>
+<script>
+"use strict";
+/* ================= APP (paper loop) =================
+   Same signal, same math, no money. Signal: Terry's first call as
+   sealed in a Walrus blob (hash-verified in this page) first, the
+   direct Terry feed as fallback. Prices: the signal feed's own data
+   where present, else gamma-api, else the round is marked
+   "decided — ungraded (no price)". Rounds grade ONLY from settlement
+   data, never early; pending is a valid state. */
+const SITE_BASE = "https://masterledgerlive.github.io/nodal-desk/nodal/";
+const TERRY_URL = "https://terrycalls.com/btc-history?days=1&flow=0";
+const GAMMA_BASE = "https://gamma-api.polymarket.com";
+const EMBEDDED_SHA256 = "9fcae9b5c48c2c2583a0fcaf4796ec6fc735658a2ee6c898e71b985d9c1737df";
+const PAPER_START = 35.00;
+const LS_APP = "polycrew.app.v1", LS_MODEL = "polycrew.model.v1";
+const $ = id => document.getElementById(id);
+const fmt$ = x => (x < 0 ? "-$" : "$") + Math.abs(x).toFixed(2);
+const nowS = () => Math.floor(Date.now() / 1000);
+const winStartOf = t => Math.floor(t / 300) * 300;
+const isoOf = t => new Date(t * 1000).toISOString().replace(/\.\d+Z$/, "Z");
+
+let manifest = null, dials = null, state = null;
+let timers = [], wakeLock = null, pendingOffer = null;
+let doorOk = null, signalState = "…", livePrice = null, curRound = null, wtMkt = null;
+let blobSealedLabel = null, blobDown = false;
+
+function dialsFromManifest(m) {
+  const d = { tiers: ENGINE.CATCH_TIERS, catchStake: ENGINE.CATCH_STAKE,
+              sellPx: ENGINE.CATCH_SELL_PX, gate: ENGINE.CATCH_GATE_SECONDS,
+              target: ENGINE.RUN_TARGET, name: "STACK-2" };
+  try {
+    if (m && m.model && m.model.name) d.name = m.model.name;
+    if (m && m.run_guard && m.run_guard.target) d.target = m.run_guard.target;
+    const bc = m && m.bottom_catch;
+    if (bc) {
+      if (bc.candidate_engines) {
+        const t = [];
+        const map = [["CATCH-3025", "catch-3025"], ["MID-CATCH", "mid-catch"], ["DEEP-GRAB-10", "deep-grab-10"]];
+        for (const [key, eng] of map) {
+          const e = bc.candidate_engines[key];
+          if (e && Array.isArray(e.tiers)) for (const tier of e.tiers) t.push([eng, tier]);
+        }
+        if (t.length) d.tiers = t.sort((a, b) => b[1] - a[1]);
+      }
+      if (bc.stake_flat_usd) d.catchStake = bc.stake_flat_usd;
+      if (bc.clock_gate_seconds) d.gate = bc.clock_gate_seconds;
+    }
+  } catch (e) { /* fall back to the ported constants */ }
+  return d;
+}
+
+function defaultState() {
+  // Paper bank $35.00. unit = bank/3 so the ladder starts at 3 tokens
+  // (TF 1.00%) exactly as the graded model does at 3 tokens.
+  return { buckets: { reserve: 0, rollover: PAPER_START, main: 0, backup: 0, locked: 0, working: 0 },
+           unit: PAPER_START / 3, cumPl: 0, guard: "RUNNING",
+           counters: { w: 0, l: 0 }, rounds: [] };
+}
+function saveState() { try { localStorage.setItem(LS_APP, JSON.stringify(state)); } catch (e) {} }
+function loadState() {
+  try { const s = JSON.parse(localStorage.getItem(LS_APP)); if (s && s.buckets) return s; } catch (e) {}
+  return defaultState();
+}
+function bank() { return ENGINE.ladderTotal(state.buckets); }
+function deduct(amount) {
+  // paper deduction, reserve-first then rollover (the lane's split design)
+  let left = amount;
+  const fromR = Math.min(state.buckets.reserve, left); state.buckets.reserve = ENGINE.r4(state.buckets.reserve - fromR); left -= fromR;
+  const fromRo = Math.min(state.buckets.rollover, left); state.buckets.rollover = ENGINE.r4(state.buckets.rollover - fromRo); left -= fromRo;
+  if (left > 0) { state.buckets.main = ENGINE.r4(state.buckets.main - left); }
+}
+function credit(amount) { state.buckets.rollover = ENGINE.r4(state.buckets.rollover + amount); }
+function bookProfit(profit) {
+  // booked profit: net_pl + the run guard (Terry-lane bookings only —
+  // every booking in this paper app is Terry-lane by construction)
+  const g = ENGINE.guardBook(state.cumPl, profit, state.guard, dials.target);
+  state.cumPl = g.cumPl; state.guard = g.status;
+}
+
+async function fetchJSON(url, timeoutMs) {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), timeoutMs || 12000);
+  try {
+    const r = await fetch(url, { cache: "no-store", signal: ctl.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+
+// === SECURE CONTEXT START ===
+/* ---- SECURE-CONTEXT GUARD (v5). WebCrypto (crypto.subtle) exists
+   only in secure contexts — the real site address (https) or
+   localhost. A copy opened as a plain file gets NO crypto at all:
+   on David's iPhone (Dec 1, 22:43 EST) the vault's fake-key test
+   died raw — "undefined is not an object (evaluating
+   'crypto.subtle.generateKey')" — because the tools simply are
+   not handed out in that opening mode. The vault logic itself is
+   proven in proper contexts (keyseal cross-compat); what was
+   missing is DETECTION. This block is the ONE capability check
+   every crypto consumer in the page goes through:
+     available(isSecureContext, subtle) — the pure decision;
+     here() — the same decision for this page;
+     vaultUi(avail, hasKeypair) — the vault card's derived state;
+     blobRoad(avail, verified) — the blob road's honest verdict;
+     plainFail / plainTestLine — a raw crypto error that lands in
+       the vault's output areas becomes plain words, never a raw
+       JS error string like that night's.
+   Pure helpers live in this marked block so the Node tests
+   exercise exactly what the phone runs; the wiring (blob poll
+   guard, signal chip, vault card guard script) sits outside. ---- */
+const SECURECTX = (() => {
+  const VAULT_MSG = "Vault unavailable in this opening mode — this copy was opened as a file, and browsers only hand out the strong crypto tools on the real site address. Open the app from the site to use the vault.";
+  const FAIL_MSG = "That didn't work — the browser refused the crypto work. This usually means the app was opened as a file instead of from the site address. Open the app from the site and try again.";
+  const TEST_FAIL_MSG = "the vault test could not run here — the crypto tools it needs aren't available in this opening mode. Open the app from the site to run it.";
+  function available(isSecureContext, subtle) {
+    return isSecureContext === true && !!subtle;
+  }
+  function here() {
+    return available(
+      typeof window !== "undefined" ? window.isSecureContext : undefined,
+      typeof crypto !== "undefined" ? crypto.subtle : undefined);
+  }
+  function vaultUi(avail, hasKeypair) {
+    // unavailable: the plain-words notice shows and every vault
+    // button is disabled, keypair or not. available: exactly the
+    // v4 behavior (seal waits for a keypair; make/test are live).
+    if (!avail) return { notice: VAULT_MSG, make: true, test: true, seal: true };
+    return { notice: "", make: false, test: false, seal: !hasKeypair };
+  }
+  function blobRoad(avail, verified) {
+    // the blob road's verdict for one poll: without crypto the
+    // blob can never be verified in this opening mode — an honest
+    // "unverifiable", not a delivery and not a rejection. With
+    // crypto, a verified blob delivers; an unverified one is
+    // rejected (tamper/stale handling lives upstream of this).
+    if (!avail) return { deliver: false, state: "unverifiable" };
+    return verified ? { deliver: true, state: "verified" }
+                    : { deliver: false, state: "rejected" };
+  }
+  function plainFail(text) {
+    // the vault's status line prints raw JS errors on failure
+    // ("Keypair failed: <raw>", "Sealing failed: <raw>") — swap
+    // any such text for plain words; anything else passes.
+    if (typeof text !== "string") return null;
+    if (text.includes("Keypair failed:") || text.includes("Sealing failed:")) return FAIL_MSG;
+    return null;
+  }
+  function plainTestLine(text) {
+    // the fake-key test's own verdict lines are plain already; a
+    // FAIL line that is none of them is a raw crypto error wearing
+    // the test's clothes — swap it for plain words.
+    if (typeof text !== "string" || !text.startsWith("✘ FAIL — ")) return null;
+    if (text.endsWith("exact match") || text.endsWith("(tamper caught)")) return null;
+    return "✘ FAIL — " + TEST_FAIL_MSG;
+  }
+  return { VAULT_MSG, FAIL_MSG, TEST_FAIL_MSG, available, here,
+           vaultUi, blobRoad, plainFail, plainTestLine };
+})();
+// === SECURE CONTEXT END ===
+const CRYPTO_OK = SECURECTX.here();
+
+// === BLOB SIGNAL START ===
+/* ---- Blob-feed signal: Terry's first call, sealed in a Walrus blob.
+   The signal lives in the blobs, not in any Muse system: a dumb
+   thrower watches Terry's feed and, the moment a window's first call
+   appears, seals it into a free Walrus testnet blob and points the
+   fixed lookup (signal.json: {latest:{window, blob_id, sha256,
+   put_ts}}) at it. This page reads the lookup, fetches the blob from
+   a public aggregator, verifies its sha256 HERE (SubtleCrypto)
+   against the lookup, and only then treats the record as Terry's
+   call. A blob that fails the hash, or names another window, is
+   rejected/ignored — never trusted, never invented. Pure helpers
+   live in this marked block so the Node tests exercise exactly what
+   the phone runs; the fetch wiring sits outside it. ---- */
+const BLOBSIG = (() => {
+  const AGGREGATORS = [
+    "https://aggregator.walrus-testnet.walrus.space",
+    "https://walrus-testnet-aggregator.redundex.com",
+    "https://wal-aggregator-testnet.staketab.org",
+  ];
+  function parseIndex(data) {
+    const e = data && typeof data === "object" ? data.latest : null;
+    if (!e || typeof e !== "object") return null;
+    if (typeof e.window !== "number" || !isFinite(e.window)) return null;
+    if (typeof e.blob_id !== "string" || !e.blob_id) return null;
+    if (typeof e.sha256 !== "string" || !/^[0-9a-f]{64}$/i.test(e.sha256)) return null;
+    return { window: Math.floor(e.window), blob_id: e.blob_id,
+             sha256: e.sha256.toLowerCase(),
+             put_ts: typeof e.put_ts === "string" ? e.put_ts : null };
+  }
+  function parseSignalRecord(text) {
+    let r = null;
+    try { r = JSON.parse(text); } catch (e) { return null; }
+    if (!r || typeof r !== "object" || r.v !== 1) return null;
+    if (r.source !== "terrycalls") return null;
+    if (typeof r.window !== "number" || !isFinite(r.window)) return null;
+    const side = String(r.side || "").toLowerCase();
+    if (side !== "up" && side !== "down") return null;
+    const pct = parseFloat(r.pct);
+    if (isNaN(pct)) return null;
+    if (typeof r.terry_ts !== "number" || !isFinite(r.terry_ts)) return null;
+    return { window: Math.floor(r.window), side, pct,
+             terryTs: Math.floor(r.terry_ts),
+             caughtTs: typeof r.caught_ts === "string" ? r.caught_ts : null };
+  }
+  async function sha256Hex(buf, subtle) {
+    const s = subtle || (typeof crypto !== "undefined" ? crypto.subtle : null);
+    if (!s) return null;
+    const h = await s.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function verifyBlob(buf, expectedHex, subtle) {
+    if (!expectedHex) return false;
+    const got = await sha256Hex(buf, subtle);
+    return got != null && got === String(expectedHex).toLowerCase();
+  }
+  function forWindow(rec, wStart) {
+    return rec && rec.window === wStart ? rec : null;
+  }
+  function callFromRecord(rec) {
+    // the blob carries no price — the entry price comes from gamma,
+    // exactly as when the direct feed's call carries none
+    return { side: rec.side, pct: rec.pct, price: null };
+  }
+  function firstSignal(promises) {
+    // FIRST ARRIVAL WINS: resolves with the first promise that
+    // produces a signal; resolves null only once every source has
+    // settled without one. The slow road can never delay the fast
+    // road's call — the blob (~13s imprint) is the proof/fallback
+    // road, the direct watch (~1-2s) the fast road, and the app
+    // never waits for the blob when a direct call is in hand.
+    return new Promise(resolve => {
+      let left = promises.length;
+      if (!left) { resolve(null); return; }
+      for (const p of promises) {
+        p.then(v => {
+          if (v) resolve(v);
+          else if (--left === 0) resolve(null);
+        }, () => { if (--left === 0) resolve(null); });
+      }
+    });
+  }
+  return { AGGREGATORS, parseIndex, parseSignalRecord, sha256Hex,
+           verifyBlob, forWindow, callFromRecord, firstSignal };
+})();
+// === BLOB SIGNAL END ===
+
+// === SIGNAL TIMING START ===
+/* ---- Per-route RECEIVE TIMING (David, Dec 1 22:29 EST): "they
+   can actually like time all of them. So they're all just backups.
+   I mean just create the timing when we receive them too."
+   Every signal road is TIMED on arrival, per round. The first
+   arrival still fires the round (firstSignal above, unchanged);
+   the other road keeps being listened for until the window ends,
+   and its arrival is stamped too — a timed backup. Over days this
+   builds the proof table of which road is actually fastest.
+   A route's delay is measured against the call's own reference
+   time — Terry's call timestamp (terry_ts), which the sealed blob
+   record carries; until that reference is known, an arrival is
+   stamped with its detection time and its delay stays null
+   (honest unknown, never a guessed zero). A route that never
+   delivered stays null — honest absence, not zero.
+   Pure helpers live in this marked block so the Node tests
+   exercise exactly what the phone runs; the wiring (observers on
+   the race promises + a completion pass in tickSignal) sits
+   outside it and OBSERVES ONLY — timing never influences a
+   decision, a stake, a side, or the guard. ---- */
+const SIGTIME = (() => {
+  function newTiming() { return { direct: null, blob: null, ref_ts: null }; }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function delayFor(atMs, refTs) {
+    if (refTs == null || !isFinite(refTs)) return null;
+    return r1(atMs / 1000 - refTs);
+  }
+  function stamp(tm, route, atMs, refTs) {
+    if (!tm || (route !== "direct" && route !== "blob")) return tm;
+    if (refTs != null && isFinite(refTs)) tm.ref_ts = Math.floor(refTs);
+    if (!tm[route]) {          // the first stamp per route stands
+      tm[route] = { at: new Date(atMs).toISOString(),
+                    delay_s: delayFor(atMs, tm.ref_ts) };
+    }
+    // a reference learned with this stamp also times the other road
+    if (tm.ref_ts != null) {
+      for (const r of ["direct", "blob"]) {
+        const s = tm[r];
+        if (s && s.delay_s == null) s.delay_s = delayFor(Date.parse(s.at), tm.ref_ts);
+      }
+    }
+    return tm;
+  }
+  function fmtDelay(d) { return (d < 0 ? "" : "+") + d.toFixed(1) + "s"; }
+  function formatTiming(tm, final) {
+    if (!tm) return "";
+    const one = r => { const s = tm[r];
+      return s ? (s.delay_s != null ? fmtDelay(s.delay_s) : "✔") : null; };
+    const d = one("direct"), b = one("blob");
+    if (d && b) return "signal: direct " + d + " · blob " + b;
+    if (b) return "signal: blob" + (final ? " only" : "") + " " + b +
+                  (final ? " (direct silent)" : "");
+    if (d) return "signal: direct" + (final ? " only" : "") + " " + d +
+                  (final ? " (blob silent)" : "");
+    return "";
+  }
+  function median(xs) {
+    if (!xs.length) return null;
+    const s = [...xs].sort((a, b) => a - b), n = s.length;
+    return n % 2 ? s[(n - 1) / 2] : r1((s[n / 2 - 1] + s[n / 2]) / 2);
+  }
+  function summarize(rounds) {
+    const out = {};
+    for (const r of ["direct", "blob"]) {
+      const ds = [];
+      for (const rd of rounds || []) {
+        const s = rd && rd.signal_timing && rd.signal_timing[r];
+        if (s && s.delay_s != null && isFinite(s.delay_s)) ds.push(s.delay_s);
+      }
+      out[r] = { n: ds.length, median: median(ds) };
+    }
+    return out;
+  }
+  function summaryText(rounds) {
+    const s = summarize(rounds);
+    if (!s.direct.n && !s.blob.n) return "Road timing so far — no rounds timed yet";
+    const part = r => s[r].n
+      ? r + ": " + s[r].n + " rounds, median " + fmtDelay(s[r].median)
+      : r + ": none yet";
+    return "Road timing so far — " + part("direct") + " · " + part("blob");
+  }
+  return { newTiming, stamp, delayFor, fmtDelay, formatTiming,
+           median, summarize, summaryText };
+})();
+// === SIGNAL TIMING END ===
+
+// === WATCH TOP START ===
+/* ---- WATCH TOP (v6, display only). Pure derivations from state
+   the app already has: the last gamma prices the engine fetched
+   for the current window, and the round record the engine
+   produced. Nothing here fetches, decides, stakes, or feeds the
+   engine — it reads and speaks, so David can watch the live
+   5-minute market and see Terry's call pop the moment it lands. */
+const WATCHTOP = (() => {
+  const px = x => (x == null || !isFinite(x)) ? "—" : Number(x).toFixed(2);
+  const money = x => "$" + Number(x || 0).toFixed(2);
+  function fmtDelay(d) { return (d < 0 ? "" : "+") + Number(d).toFixed(1) + "s"; }
+  function story(up, down) {
+    if (up == null || down == null || !isFinite(up) || !isFinite(down))
+      return "waiting for the first price read…";
+    if (Math.abs(up - down) <= 0.04)
+      return "dead even so far — Up " + px(up) + " · Down " + px(down);
+    if (up > down) return "BTC pushing UP — Up priced " + px(up);
+    return "BTC pushing DOWN — Down priced " + px(down);
+  }
+  function pop(round) {
+    if (!round || !round.side) return null;
+    const side = String(round.side).toUpperCase();
+    let banner = "📣 TERRY CALL — " + side +
+                 (round.pct != null ? " " + round.pct + "%" : "");
+    const src = round.signal_source;
+    if (src) {
+      banner += " · via " + src;
+      const st = round.signal_timing && round.signal_timing[src];
+      if (st && st.delay_s != null && isFinite(st.delay_s))
+        banner += " " + fmtDelay(st.delay_s);
+    }
+    let reaction;
+    if (round.status === "UNGRADABLE") {
+      reaction = "engine: decided — ungraded (no price)";
+    } else if (round.status === "GUARD_STOP") {
+      reaction = "engine: sat out — " + (round.note || "guard stopped");
+    } else {
+      reaction = "engine: played " + side + " " + money(round.stake) +
+                 " @ " + px(round.entry);
+      const resting = (round.catches || [])
+        .filter(c => c.state === "resting")
+        .map(c => Math.round(c.tier * 100));
+      if (resting.length) reaction += " · catches resting " + resting.join("/");
+    }
+    return { banner, reaction };
+  }
+  function board(o) {
+    o = o || {};
+    const p = pop(o.round || null);
+    return { upTxt: px(o.up), downTxt: px(o.down),
+             story: story(o.up, o.down), pop: p, waiting: !p };
+  }
+  return { px, money, fmtDelay, story, pop, board };
+})();
+// === WATCH TOP END ===
+
+/* ---- Terry signal: tolerant reader over the history feed's shapes.
+   It NEVER invents a call: anything unreadable is "no call seen". ---- */
+function normSide(s) {
+  s = String(s || "").replace(/[^a-z]/gi, "").toLowerCase();
+  return (s === "up" || s === "down") ? s : null;
+}
+function normPct(v) {
+  if (v == null) return null;
+  const n = parseFloat(v);
+  if (isNaN(n)) return null;
+  return n <= 1 ? Math.round(n * 1000) / 10 : n;
+}
+function extractFirstCall(data, wStart) {
+  const lists = [];
+  if (Array.isArray(data)) lists.push(data);
+  if (data && typeof data === "object") {
+    for (const k of ["rounds", "history", "windows", "data", "calls"]) {
+      if (Array.isArray(data[k])) lists.push(data[k]);
+    }
+  }
+  for (const list of lists) {
+    for (const item of list) {
+      if (!item || typeof item !== "object") continue;
+      let t = null;
+      for (const k of ["window_start", "start", "epoch", "ts", "timestamp", "window", "time", "created_at"]) {
+        const v = item[k];
+        if (v == null) continue;
+        if (typeof v === "number") { t = v > 1e12 ? Math.floor(v / 1000) : v; break; }
+        const p = Date.parse(v); if (!isNaN(p)) { t = Math.floor(p / 1000); break; }
+      }
+      if (t == null || Math.abs(winStartOf(t) - wStart) > 0) continue;
+      const call = item.first_call || item.call || item.terry_call || item.firstCall || null;
+      if (!call) continue;
+      const side = normSide(call.side || call.direction || call.call);
+      const pct = normPct(call.pct != null ? call.pct : (call.confidence != null ? call.confidence : call.chance));
+      const price = (call.price != null ? parseFloat(call.price) : (call.ask != null ? parseFloat(call.ask) : null));
+      if (side) return { side, pct, price };
+    }
+  }
+  return null;
+}
+async function pollSignal(wStart) {
+  const data = await fetchJSON(TERRY_URL, 12000);
+  return extractFirstCall(data, wStart);
+}
+
+/* ---- Blob-feed signal source. It races the direct feed on every
+   tick (first verified arrival wins — see tickSignal); it is the
+   proof road and the fallback for browsers Terry's site won't
+   answer, never a gate in front of the fast road. The index URL is
+   configurable via localStorage ("polycrew.signal.index_url"); by
+   default it is the signal.json beside this app on our site — the
+   fixed lookup the thrower keeps current and the cloud workflow
+   publishes with the site. ---- */
+const LS_SIGNAL_INDEX = "polycrew.signal.index_url";
+function signalIndexUrl() {
+  try { const u = localStorage.getItem(LS_SIGNAL_INDEX); if (u) return u; } catch (e) {}
+  return SITE_BASE + "signal.json";
+}
+async function fetchBlobBytes(blobId) {
+  let lastErr = null;
+  for (const agg of BLOBSIG.AGGREGATORS) {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(agg + "/v1/blobs/" + encodeURIComponent(blobId),
+                            { cache: "no-store", signal: ctl.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.arrayBuffer();
+    } catch (e) { lastErr = e; } finally { clearTimeout(to); }
+  }
+  throw lastErr || new Error("no aggregator answered");
+}
+async function pollSignalBlob(wStart) {
+  // SECURE-CONTEXT GUARD (v5): without WebCrypto the blob's sha256
+  // cannot be verified in this opening mode, so the road reports
+  // itself unverifiable — no fetch, no throw — and the direct road
+  // carries the round, exactly as if the blob fetch had failed.
+  // The blob counts as not-delivered: it never verified here.
+  if (!CRYPTO_OK) return { unverifiable: true };
+  const idx = BLOBSIG.parseIndex(await fetchJSON(signalIndexUrl(), 8000));
+  if (!idx) return null;                 // no usable lookup — not an error
+  if (idx.window !== wStart) return null; // stale lookup — ignored
+  const buf = await fetchBlobBytes(idx.blob_id);   // throws: unreachable
+  if (!(await BLOBSIG.verifyBlob(buf, idx.sha256))) {
+    throw new Error("blob hash mismatch — rejected");
+  }
+  const rec = BLOBSIG.forWindow(
+    BLOBSIG.parseSignalRecord(new TextDecoder().decode(buf)), wStart);
+  if (!rec) return null;                 // record names another window
+  return { call: BLOBSIG.callFromRecord(rec), putTs: idx.put_ts,
+           terryTs: rec.terryTs };
+}
+
+/* ---- Prices + settlement from gamma (polymarket.com BTC 5m series).
+   Defensive: any failure returns null and the UI says so. ---- */
+async function gammaMarket(wStart) {
+  const slug = "btc-updown-5m-" + wStart;
+  const arr = await fetchJSON(GAMMA_BASE + "/markets?slug=" + encodeURIComponent(slug), 12000);
+  const m = Array.isArray(arr) ? arr[0] : null;
+  if (!m) return null;
+  let prices = [];
+  try { prices = JSON.parse(m.outcomePrices || "[]").map(Number); } catch (e) {}
+  if (prices.length < 2) return null;
+  let winner = null;
+  if (m.closed && prices[0] === 1 && prices[1] === 0) winner = "up";
+  if (m.closed && prices[0] === 0 && prices[1] === 1) winner = "down";
+  return { up: prices[0], down: prices[1], closed: !!m.closed, winner };
+}
+
+/* ---- the round engine (paper) ---- */
+function newRound(wStart, call, entryPrice) {
+  const ws = ENGINE.winStreak(state.rounds);
+  const s = ENGINE.growthStake({ bank: bank(), unit: state.unit, ask: entryPrice,
+                                 winStreak: ws, w: state.counters.w, l: state.counters.l,
+                                 terryPct: call.pct });
+  const r = { window: isoOf(wStart), wStart, side: call.side, pct: call.pct,
+              status: "PLAYED", entry: entryPrice, stake: s.stake,
+              shares: ENGINE.r4(s.stake / entryPrice), cost: s.stake,
+              stakeWhy: "TF " + (s.tf * 100).toFixed(2) + "% · " + s.tokens + " tokens · esc x" + s.esc.toFixed(3) + " · overdue x" + s.od,
+              dipAdds: [], catches: ENGINE.catchPlan(dials.tiers, dials.catchStake),
+              ridgeFire: null, polls: [], result: null, profit: null,
+              exit30: null, decided: true, passSeq: 0 };
+  deduct(s.stake);
+  for (const c of r.catches) deduct(c.stake); // resting limits: stake out at placement
+  return r;
+}
+function sidePrice(mkt, side) { return side === "up" ? mkt.up : mkt.down; }
+
+function manageRound(r, mkt, t) {
+  const elapsed = t - r.wStart, left = 300 - elapsed;
+  const live = sidePrice(mkt, r.side);
+  livePrice = live;
+  wtMkt = { wStart: r.wStart, up: mkt.up, down: mkt.down }; // watch top: display only
+  r.polls.push({ elapsed, up: mkt.up });
+  r.passSeq++;
+  // RIDGE fire (for the dip boost wire + rider record)
+  if (!r.ridgeFire) {
+    const f = ENGINE.ridgeRule(r.polls);
+    if (f) r.ridgeFire = f;
+  }
+  // EXIT-30 on the original (catches/dip adds are separate tickets)
+  if (!r.exit30 && r.status === "PLAYED") {
+    const x = ENGINE.exit30(r.entry, live);
+    if (x.action === "sell") {
+      const proceeds = ENGINE.r4(r.shares * live);
+      const profit = ENGINE.r4(proceeds - r.cost);
+      credit(proceeds); bookProfit(profit);
+      r.exit30 = { price: live, proceeds, profit };
+      r.status = "EXITED_30"; r.profit = profit; r.result = profit >= 0 ? "WIN" : "LOSS";
+      if (r.result === "WIN") state.counters.w++; else state.counters.l++;
+    }
+  }
+  // DIP LADDER: one add at entry - 0.10, premade ticket at fill + 0.15
+  if (state.guard === "RUNNING" && r.status === "PLAYED" && r.dipAdds.length < ENGINE.DIP_MAX_ADDS) {
+    if (live <= ENGINE.dipTriggerPrice(r.entry)) {
+      const base = ENGINE.dipAddStake(r.stake, r.dipAdds.length + 1);
+      if (base != null) {
+        const boost = ENGINE.ridgeBandBoost(r.ridgeFire, r.side, elapsed);
+        const stake = ENGINE.r4(base * boost.mult);
+        if (bank() >= stake) {
+          deduct(stake);
+          r.dipAdds.push({ n: r.dipAdds.length + 1, stake, fill: live,
+                           shares: ENGINE.r4(stake / live), cost: stake,
+                           ticket: ENGINE.dipTicketPrice(live), sold: false,
+                           boostMult: boost.mult, boostWhy: boost.why, state: "open" });
+        }
+      }
+    }
+  }
+  for (const a of r.dipAdds) {
+    if (a.state === "open" && live >= a.ticket) {
+      const proceeds = ENGINE.r4(a.shares * a.ticket);
+      const profit = ENGINE.r4(proceeds - a.cost);
+      credit(proceeds); bookProfit(profit);
+      a.state = "sold"; a.proceeds = proceeds; a.profit = profit;
+    }
+  }
+  // CATCHES: fills on Terry's side only; 60s gate cancels the unfilled
+  for (const c of r.catches) {
+    if (c.state === "resting") {
+      const f = ENGINE.catchFill({ tier: c.tier, live, secondsLeft: left, terrySide: true, gate: dials.gate });
+      if (f.fill) {
+        c.state = "filled"; c.shares = c.qty; c.fillPrice = c.tier;
+        c.fillSeq = r.passSeq; c.fillNow = t; c.gated = !!f.gated;
+        if (f.gated) c.gatedOut = true;
+      }
+    } else if (c.state === "filled") {
+      if (live >= dials.sellPx) { // the 0.50 ticket (watched-sell form)
+        const proceeds = ENGINE.catchTicketProceeds(c.shares, dials.sellPx);
+        const profit = ENGINE.r4(proceeds - c.stake);
+        credit(proceeds); bookProfit(profit);
+        c.state = "sold"; c.proceeds = proceeds; c.profit = profit;
+      }
+    } else if (c.state === "cascade_cancelled") {
+      if (!c.touched && live <= c.tier + 1e-9) c.touched = true;
+      if (c.touched && live >= dials.sellPx) c.ticketSeen = true;
+    }
+  }
+  // CASCADE WATCH: a tier filled, the next down filled at a later pass
+  if (state.guard === "RUNNING" || true) {
+    for (const tier of ENGINE.cascadePass(r.catches, dials.tiers)) {
+      const c = r.catches.find(x => x.tier === tier && x.state === "resting");
+      if (c) { c.state = "cascade_cancelled"; c.touched = false; c.ticketSeen = false; credit(c.stake); }
+    }
+  }
+  if (ENGINE.catchGate(left, dials.gate) === "cancel-unfilled") {
+    for (const c of r.catches) {
+      if (c.state === "resting") { c.state = "cancelled_gate"; credit(c.stake); }
+    }
+  }
+  saveState(); render();
+}
+
+function settleRound(r, winner) {
+  let total = 0;
+  if (r.status === "PLAYED") {
+    const payout = ENGINE.settlePayout(r.shares, winner === r.side);
+    credit(payout);
+    const profit = ENGINE.r4(payout - r.cost);
+    bookProfit(profit);
+    r.profit = profit; r.result = winner === r.side ? "WIN" : "LOSS";
+    if (r.result === "WIN") state.counters.w++; else state.counters.l++;
+    total += profit;
+    r.status = "SETTLED";
+  }
+  for (const a of r.dipAdds) {
+    if (a.state === "open") {
+      const payout = ENGINE.settlePayout(a.shares, winner === r.side);
+      credit(payout);
+      const profit = ENGINE.r4(payout - a.cost);
+      bookProfit(profit); a.state = "settled"; a.profit = profit; total += profit;
+    }
+  }
+  for (const c of r.catches) {
+    if (c.state === "filled") {
+      const payout = ENGINE.settlePayout(c.shares, winner === r.side);
+      credit(payout);
+      const profit = ENGINE.r4(payout - c.stake);
+      bookProfit(profit); c.state = "settled"; c.profit = profit; total += profit;
+    } else if (c.state === "cascade_cancelled") {
+      const g = ENGINE.cascadeGrade(c, r.side, winner, dials.sellPx);
+      c.cascadeVerdict = g.verdict; c.cascadeWouldPl = g.wouldPl;
+    } else if (c.state === "resting") {
+      c.state = "cancelled_gate"; credit(c.stake);
+    }
+  }
+  r.settledSide = winner;
+  saveState(); render();
+}
+
+/* ---- main loop ---- */
+async function tickPrices() {
+  if (!curRound || curRound.status !== "PLAYED" && curRound.status !== "EXITED_30") {
+    if (!curRound) return;
+  }
+  const t = nowS();
+  if (t - curRound.wStart >= 300) return;
+  try {
+    const mkt = await gammaMarket(curRound.wStart);
+    if (mkt) { doorOk = true; manageRound(curRound, mkt, t); }
+    else { livePrice = null; }
+  } catch (e) { /* price unreachable this pass — the round stays pending */ }
+  renderStatus();
+}
+/* ---- receive-timing wiring (observation only). stampTiming
+   records a road's arrival into the window's shared timing
+   object and persists + re-renders if the round record already
+   carries it. completeTiming runs after a round has fired: it
+   keeps listening for whichever road has NOT delivered yet until
+   the window ends, and stamps that arrival as a timed backup.
+   Neither function ever creates a round or touches a decision. ---- */
+function stampTiming(w, tm, route, refTs) {
+  if (!tm || tm[route]) return;
+  SIGTIME.stamp(tm, route, Date.now(), refTs);
+  const rec = state.rounds.find(r => r.wStart === w);
+  if (rec && rec.signal_timing === tm) { saveState(); render(); }
+}
+let timingPollFor = 0;
+async function completeTiming(rec, w) {
+  const tm = rec.signal_timing;
+  if (!tm || (tm.direct && tm.blob)) return;
+  if (nowS() >= w + 300) return;       // window over — the grace is bounded by the window itself
+  if (timingPollFor === w) return;     // a pass is already listening
+  timingPollFor = w;
+  try {
+    const jobs = [];
+    if (!tm.blob) jobs.push(pollSignalBlob(w).then(
+      b => { if (b && b.call) stampTiming(w, tm, "blob", b.terryTs); }, () => {}));
+    if (!tm.direct) jobs.push(pollSignal(w).then(
+      c => { if (c) stampTiming(w, tm, "direct", null); }, () => {}));
+    await Promise.all(jobs);
+  } finally { if (timingPollFor === w) timingPollFor = 0; }
+}
+async function tickSignal() {
+  const t = nowS(), w = winStartOf(t);
+  if (curRound && curRound.wStart < w) curRound = null;
+  // TIMING COMPLETION (observation only): if this window already
+  // has a round, keep listening for whichever road has not
+  // delivered yet until the window ends, and stamp its arrival
+  // as a timed backup. Never creates or changes a round.
+  const prior = state.rounds.find(r => r.wStart === w) || null;
+  if (prior && prior.signal_timing) completeTiming(prior, w);
+  if (curRound && curRound.wStart === w) return;
+  // FIRST ARRIVAL WINS (David, 22:03 EST): the direct Terry watch
+  // (fast road, ~1-2s) and the sealed-blob feed (proof road, ~13s
+  // imprint) race — the round fires on whichever VERIFIED call
+  // lands first, and the blob never sits in the firing line: the
+  // app never waits for the blob when a direct call is in hand.
+  // Same call either way; the round logic fires once per window
+  // regardless of source, and the winning source is recorded on
+  // the round as signal_source ("direct" | "blob").
+  let call = null, src = null, blobErr = false, blobUnverifiable = false;
+  // TIMING (observation only): both roads are stamped on arrival
+  // into this window's signal_timing. The race below still fires
+  // on the first verified arrival; the other road's stamp makes
+  // it a timed backup, never a second fire.
+  const tm = (prior && prior.signal_timing) || SIGTIME.newTiming();
+  const blobRaw = pollSignalBlob(w);
+  blobRaw.then(b => { if (b && b.call) stampTiming(w, tm, "blob", b.terryTs); }, () => {});
+  const directRaw = pollSignal(w);
+  directRaw.then(c => { if (c) stampTiming(w, tm, "direct", null); }, () => {});
+  const blobP = blobRaw.then(b => {
+    if (b && b.unverifiable) { blobUnverifiable = true; return null; }
+    if (b && b.call) {
+      blobDown = false;
+      blobSealedLabel = b.putTs ? String(b.putTs).slice(11, 19) : null;
+      return { call: b.call, source: "blob" };
+    }
+    return null;
+  }, e => { blobDown = true; blobErr = true; return null; });
+  const directP = directRaw.then(
+    c => (c ? { call: c, source: "direct" } : null),
+    e => null);
+  const won = await BLOBSIG.firstSignal([blobP, directP]);
+  if (won) { call = won.call; src = won.source; }
+  if (call) {
+      signalState = src === "blob" ? "blob" : "live";
+      let entry = call.price;
+      if (entry == null) {
+        try { const mkt = await gammaMarket(w); if (mkt) entry = sidePrice(mkt, call.side); } catch (e) {}
+      }
+      if (entry == null || entry <= 0 || entry >= 1) {
+        state.rounds.unshift({ window: isoOf(w), wStart: w, side: call.side, pct: call.pct,
+                               status: "UNGRADABLE", result: null, profit: null,
+                               signal_source: src, signal_timing: tm,
+                               note: "decided — ungraded (no price)" });
+        state.rounds = state.rounds.slice(0, 60);
+      } else if (state.guard !== "RUNNING") {
+        state.rounds.unshift({ window: isoOf(w), wStart: w, side: call.side, pct: call.pct,
+                               status: "GUARD_STOP", result: null, profit: null,
+                               signal_source: src, signal_timing: tm,
+                               note: "guard " + state.guard + " — no new plays" });
+        state.rounds = state.rounds.slice(0, 60);
+      } else {
+        curRound = newRound(w, call, entry);
+        curRound.signal_source = src;
+        curRound.signal_timing = tm;
+        state.rounds.unshift(curRound);
+        state.rounds = state.rounds.slice(0, 60);
+      }
+      saveState(); render();
+  } else {
+    // no verified call from either road this tick: if the blob leg
+    // itself failed, the chip says so (we are riding the direct
+    // road); otherwise a working road answered — no call yet
+    signalState = blobUnverifiable ? "blob-unverifiable" : blobErr ? "blob-down" : "no call yet";
+  }
+  renderStatus();
+}
+async function tickSettle() {
+  for (const r of state.rounds) {
+    if ((r.status === "PLAYED" || r.status === "EXITED_30") && nowS() - r.wStart >= 345) {
+      try {
+        const mkt = await gammaMarket(r.wStart);
+        if (mkt && mkt.winner) {
+          if (r.status === "EXITED_30") { r.settledSide = mkt.winner; r.status = "SETTLED"; saveState(); render(); }
+          else settleRound(r, mkt.winner);
+        }
+      } catch (e) { /* still pending — pending is a valid state */ }
+    }
+  }
+}
+async function tickDoor() {
+  try { await fetchJSON(SITE_BASE + "model-suggestion.json", 8000); doorOk = true; }
+  catch (e) { doorOk = false; }
+  renderStatus();
+}
+/* WATCH TOP wiring (display only): reads the last prices the
+   engine fetched for this window (wtMkt, stashed by manageRound)
+   and this window's round record; never fetches, never decides. */
+function renderWatchTop() {
+  const t = nowS(), w = winStartOf(t), left = w + 300 - t;
+  const mkt = (wtMkt && wtMkt.wStart === w) ? wtMkt : null;
+  const round = state.rounds.find(r => r.wStart === w) || null;
+  const b = WATCHTOP.board({ up: mkt ? mkt.up : null,
+                             down: mkt ? mkt.down : null, round });
+  $("wtWindow").textContent = isoOf(w);
+  $("wtCountdown").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  $("wtUp").textContent = b.upTxt;
+  $("wtDown").textContent = b.downTxt;
+  $("wtStory").textContent = b.story;
+  if (b.pop) {
+    $("wtPop").classList.remove("hidden");
+    $("wtWaiting").classList.add("hidden");
+    $("wtBanner").textContent = b.pop.banner;
+    $("wtReaction").textContent = b.pop.reaction;
+  } else {
+    $("wtPop").classList.add("hidden");
+    $("wtWaiting").classList.remove("hidden");
+  }
+}
+function tickClock() {
+  const t = nowS(), w = winStartOf(t), left = w + 300 - t;
+  $("countdown").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  $("curWindow").textContent = isoOf(w);
+  if (curRound && curRound.wStart === w) {
+    $("curCall").textContent = "Terry: " + curRound.side.toUpperCase() + (curRound.pct != null ? " " + curRound.pct + "%" : "");
+    $("curDecision").textContent = "PLAYED " + curRound.side.toUpperCase() + " @ " + curRound.entry + " — PAPER stake " + fmt$(curRound.stake);
+    $("curPrice").textContent = livePrice == null ? "unreachable" : livePrice.toFixed(3);
+  } else {
+    $("curCall").textContent = signalState === "unreachable from this browser" ? "signal unreachable from this browser" : signalState === "blob-down" ? "blob unreachable — watching the direct feed" : signalState === "blob-unverifiable" ? "blob can’t be verified in this opening mode — watching the direct feed" : "waiting…";
+    $("curDecision").textContent = "—";
+    $("curPrice").textContent = "—";
+  }
+  renderWatchTop();
+}
+function renderStatus() {
+  $("stDoor").innerHTML = doorOk == null ? "…" : (doorOk ? '<span class="ok">reachable</span>' : '<span class="bad">unreachable</span>');
+  $("stSignal").innerHTML = signalState === "blob" ? '<span class="ok">blob ✔ sealed' + (blobSealedLabel ? " " + blobSealedLabel : "") + "</span>"
+    : signalState === "blob-down" ? '<span class="warn">blob unreachable — trying direct</span>'
+    : signalState === "blob-unverifiable" ? '<span class="warn">blob can’t be verified in this opening mode — trying direct</span>'
+    : signalState === "live" ? '<span class="ok">live</span>'
+    : signalState === "unreachable from this browser" ? '<span class="bad">unreachable from this browser</span>'
+    : '<span class="warn">' + signalState + "</span>";
+  $("stModel").textContent = dials.name;
+  $("stGuard").innerHTML = state.guard === "RUNNING" ? '<span class="ok">RUNNING</span>' : '<span class="bad">' + state.guard + "</span>";
+  $("bankVal").textContent = fmt$(bank()) + " PAPER";
+  $("cumVal").textContent = fmt$(state.cumPl) + " PAPER";
+  $("recordVal").textContent = state.counters.w + "W – " + state.counters.l + "L";
+  $("guardVal").textContent = state.guard + " (target ±" + fmt$(dials.target) + ")";
+  $("roadTiming").textContent = SIGTIME.summaryText(state.rounds);
+}
+function render() {
+  renderStatus(); tickClock();
+  const log = $("log");
+  if (!state.rounds.length) return;
+  log.innerHTML = state.rounds.map(r => {
+    let head = '<span class="w">' + r.window + "</span> · Terry " + (r.side ? r.side.toUpperCase() : "—") +
+               (r.pct != null ? " " + r.pct + "%" : "");
+    let body = "";
+    if (r.status === "UNGRADABLE") body = "decided — ungraded (no price)";
+    else if (r.status === "GUARD_STOP") body = r.note;
+    else {
+      body = "PAPER stake " + fmt$(r.stake || 0) + " @ " + r.entry + " · " + r.status +
+             (r.profit != null ? " · P/L " + fmt$(r.profit) + " PAPER" : " · pending settlement") +
+             (r.result ? " · " + r.result : "") +
+             (r.signal_source ? " · via " + r.signal_source : "");
+      const fills = (r.catches || []).filter(c => ["filled", "sold", "settled"].includes(c.state));
+      if (fills.length) body += "<br>catches: " + fills.map(c => c.engine + " @" + c.tier + (c.profit != null ? " (" + fmt$(c.profit) + ")" : "")).join(", ");
+      const cc = (r.catches || []).filter(c => c.cascadeVerdict);
+      if (cc.length) body += "<br>cascade: " + cc.map(c => "@" + c.tier + " " + c.cascadeVerdict).join(", ");
+      if ((r.dipAdds || []).length) body += "<br>dip adds: " + r.dipAdds.map(a => "#" + a.n + " " + fmt$(a.stake) + " @ " + a.fill + " ticket " + a.ticket + " (" + a.state + ")").join(", ");
+    }
+    const tstr = SIGTIME.formatTiming(r.signal_timing, nowS() >= r.wStart + 300);
+    if (tstr) body += "<br>" + tstr;
+    return '<div class="round">' + head + "<br>" + body + "</div>";
+  }).join("");
+}
+function startLoop() {
+  for (const id of timers) clearInterval(id);
+  timers = [ setInterval(tickClock, 1000), setInterval(tickSignal, 15000),
+             setInterval(tickPrices, 10000), setInterval(tickSettle, 20000),
+             setInterval(tickDoor, 60000) ];
+  tickClock(); tickSignal(); tickDoor();
+  if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { wakeLock = w; }).catch(() => {});
+}
+$("restartBtn").addEventListener("click", () => {
+  startLoop();
+  $("statusLine").innerHTML = '<span class="ok">Engine restarted clean ✔</span> — model, bank record and vault untouched. The loop is running.';
+});
+
+/* ---- model: embedded by default; one-tap replace after hash verify ---- */
+function sha256Hex(buf) {
+  return crypto.subtle.digest("SHA-256", buf).then(h =>
+    Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, "0")).join(""));
+}
+function currentModel() {
+  try { const s = JSON.parse(localStorage.getItem(LS_MODEL)); if (s && s.manifest) return s; } catch (e) {}
+  return { manifest, sha256: EMBEDDED_SHA256, name: "STACK-2" };
+}
+function applyModel(m, sha) {
+  manifest = m; dials = dialsFromManifest(m);
+  $("modelName").textContent = dials.name;
+  $("modelHash").textContent = sha.slice(0, 12) + "…";
+  renderStatus();
+}
+$("checkModelBtn").addEventListener("click", async () => {
+  const out = $("modelStatus");
+  out.innerHTML = "Checking our site…";
+  try {
+    const sug = await fetchJSON(SITE_BASE + "model-suggestion.json", 12000);
+    doorOk = true;
+    if (!sug || !sug.manifest_sha256) { out.innerHTML = '<span class="warn">The suggestion file came back unreadable — keeping the current model.</span>'; return; }
+    if (sug.manifest_sha256 === currentModel().sha256) {
+      out.innerHTML = '<span class="ok">You are on the suggested model</span> (' + (sug.suggested_model || "") + "). Nothing to replace.";
+      return;
+    }
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
+    const resp = await fetch(SITE_BASE + (sug.manifest_url || ""), { cache: "no-store", signal: ctl.signal });
+    clearTimeout(to);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const text = await resp.text();
+    const hash = await sha256Hex(new TextEncoder().encode(text));
+    if (hash !== sug.manifest_sha256) {
+      out.innerHTML = '<span class="bad">The downloaded model does NOT match its published hash — refused.</span> Keeping the current model.';
+      return;
+    }
+    pendingOffer = { manifest: JSON.parse(text), sha256: hash, name: sug.suggested_model || "new model" };
+    $("offerText").textContent = "Newer suggested model found: " + pendingOffer.name + " — hash verified in this page ✔";
+    $("modelOffer").classList.remove("hidden");
+    out.textContent = (sug.note || "");
+  } catch (e) {
+    out.innerHTML = '<span class="warn">Could not reach our site from this browser (' + e.message + ")</span> — keeping the embedded model. The engine runs either way.";
+  }
+  renderStatus();
+});
+$("replaceModelBtn").addEventListener("click", () => {
+  if (!pendingOffer) return;
+  localStorage.setItem(LS_MODEL, JSON.stringify(pendingOffer));
+  applyModel(pendingOffer.manifest, pendingOffer.sha256);
+  $("modelOffer").classList.add("hidden");
+  $("modelStatus").innerHTML = '<span class="ok">Model replaced ✔</span> Now running ' + pendingOffer.name + ". The guard, bank and vault were not touched.";
+  pendingOffer = null;
+});
+
+/* ---- boot ---- */
+(function boot() {
+  manifest = JSON.parse($("embedded-manifest").textContent);
+  state = loadState();
+  const cur = currentModel();
+  applyModel(cur.manifest, cur.sha256);
+  // if the current (possibly replaced) model's window is live, re-attach
+  const w = winStartOf(nowS());
+  curRound = state.rounds.find(r => r.wStart === w && (r.status === "PLAYED" || r.status === "EXITED_30")) || null;
+  render();
+  startLoop();
+  $("statusLine").textContent = "Engine running — paper only. Watching for Terry's first call each window.";
+})();
+</script>
+
+<script>
+"use strict";
+/* ================= VAULT (built, parked) =================
+   Keyseal-compatible envelope, same format as the keyseal kit
+   (~/workspace/micro-math/mirror/keyseal/): RSA-OAEP-4096 wraps a fresh
+   AES-256-GCM key; ct = ciphertext || 16-byte GCM tag. The keypair is
+   made ON THIS DEVICE; the private key is stored ONLY in this
+   browser's local storage on this device. No order code exists here. */
+const LS_VAULT_PUB = "polycrew.vault.pub", LS_VAULT_PRIV = "polycrew.vault.priv",
+      LS_VAULT_ENV = "polycrew.vault.envelope";
+const ENVELOPE_LABEL = "mirror-runner-polymarket-us";
+const b64 = buf => { const b = new Uint8Array(buf); let s = ""; const C = 0x8000;
+  for (let i = 0; i < b.length; i += C) s += String.fromCharCode.apply(null, b.subarray(i, i + C)); return btoa(s); };
+const unb64 = str => { const bin = atob(String(str).replace(/\s+/g, ""));
+  const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; };
+
+async function vaultKeypair() {
+  const pub = localStorage.getItem(LS_VAULT_PUB), priv = localStorage.getItem(LS_VAULT_PRIV);
+  if (pub && priv) return { pubB64: pub, privB64: priv };
+  return null;
+}
+async function importPub(b) {
+  return crypto.subtle.importKey("spki", unb64(b), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+}
+async function importPriv(b) {
+  return crypto.subtle.importKey("pkcs8", unb64(b), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+}
+async function sealText(plaintext, pubB64) {
+  const pub = await importPub(pubB64);
+  const aes = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aes, new TextEncoder().encode(plaintext));
+  const rawAes = await crypto.subtle.exportKey("raw", aes);
+  const wrapped = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, pub, rawAes);
+  return { v: 1, alg: "RSA-OAEP-4096+A256GCM", label: ENVELOPE_LABEL,
+           created: new Date().toISOString(), wrapped_key: b64(wrapped),
+           iv: b64(iv), ct: b64(ct) };
+}
+async function unwrapText(env, privB64) {
+  const priv = await importPriv(privB64);
+  const rawAes = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, priv, unb64(env.wrapped_key));
+  const aes = await crypto.subtle.importKey("raw", rawAes, { name: "AES-GCM" }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(env.iv) }, aes, unb64(env.ct));
+  return new TextDecoder().decode(pt);
+}
+async function refreshVaultUI() {
+  const kp = await vaultKeypair();
+  $("vaultState").textContent = kp ? "made ✔ (on this phone only)" : "not made yet";
+  $("sealBtn").disabled = !kp;
+}
+$("makeVaultBtn").addEventListener("click", async () => {
+  const out = $("vaultStatus");
+  if (await vaultKeypair()) { out.textContent = "A vault keypair already lives on this phone — it is kept, not replaced."; return; }
+  out.textContent = "Making your keypair on this phone… (a few seconds)";
+  try {
+    const kp = await crypto.subtle.generateKey(
+      { name: "RSA-OAEP", modulusLength: 4096, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+      true, ["encrypt", "decrypt"]);
+    const pub = await crypto.subtle.exportKey("spki", kp.publicKey);
+    const priv = await crypto.subtle.exportKey("pkcs8", kp.privateKey);
+    localStorage.setItem(LS_VAULT_PUB, b64(pub));
+    localStorage.setItem(LS_VAULT_PRIV, b64(priv));
+    out.innerHTML = '<span class="ok">Vault keypair made ✔</span> The private half is stored only on this phone.';
+  } catch (e) { out.innerHTML = '<span class="bad">Keypair failed: ' + e.message + "</span>"; }
+  refreshVaultUI();
+});
+$("sealBtn").addEventListener("click", async () => {
+  const out = $("vaultStatus"), input = $("apiKeyInput");
+  const kp = await vaultKeypair();
+  if (!kp) { out.textContent = "Make the vault keypair first."; return; }
+  const keyText = input.value.trim();
+  if (!keyText) { out.textContent = "Paste the API key first."; return; }
+  try {
+    const env = await sealText(keyText, kp.pubB64);
+    localStorage.setItem(LS_VAULT_ENV, JSON.stringify(env));
+    input.value = ""; // wipe the plaintext the moment sealing succeeds
+    out.innerHTML = '<span class="ok">Sealed ✔</span> The key was wiped from the box and exists now only inside the sealed envelope, on this device. Live fire is parked — this copy runs paper.';
+  } catch (e) { out.innerHTML = '<span class="bad">Sealing failed: ' + e.message + "</span>"; }
+});
+$("testVaultBtn").addEventListener("click", async () => {
+  const out = $("vaultTestOut");
+  out.innerHTML = "Running the fake-key vault test…";
+  const lines = [];
+  try {
+    // ephemeral keypair, so the test never touches the real vault keys
+    const kp = await crypto.subtle.generateKey(
+      { name: "RSA-OAEP", modulusLength: 4096, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+      true, ["encrypt", "decrypt"]);
+    const pubB64 = b64(await crypto.subtle.exportKey("spki", kp.publicKey));
+    const privB64 = b64(await crypto.subtle.exportKey("pkcs8", kp.privateKey));
+    const fake = "FAKE-KEY-for-test-only-0123456789";
+    const env = await sealText(fake, pubB64);
+    const back = await unwrapText(env, privB64);
+    lines.push((back === fake ? "✔ PASS" : "✘ FAIL") + " — seal → open → exact match");
+    const bad = JSON.parse(JSON.stringify(env));
+    const raw = unb64(bad.ct); raw[0] = raw[0] ^ 1; bad.ct = b64(raw);
+    let threw = false;
+    try { await unwrapText(bad, privB64); } catch (e) { threw = true; }
+    lines.push((threw ? "✔ PASS" : "✘ FAIL") + " — one flipped byte → opening fails (tamper caught)");
+  } catch (e) { lines.push("✘ FAIL — " + e.message); }
+  out.innerHTML = lines.map(l => '<div>' + l + "</div>").join("");
+});
+refreshVaultUI();
+</script>
+
+<script>
+"use strict";
+/* ================= KEEP-ALIVE MUSIC (v3) =================
+   David's stealth mode: while keep-alive is ON the phone sees a
+   music player (lock screen / Now Playing included) and the engine
+   keeps washing data underneath. Source order: (1) Kodakai Network
+   Radio — the same stream the network page player plays
+   (https://radio.gamemaster.quest/koda-kai), overridable below and
+   stored on this device only; (2) songs picked from this phone
+   (object URLs, this session only); (3) a soft chord-pad loop
+   generated in this page with WebAudio — no files, no streaming.
+   A source that fails falls back to the next, and the page says so. */
+// === KEEP-ALIVE START ===
+const KEEPALIVE = (() => {
+  const LS_RADIO = "polycrew.radio.stream_url";
+  const LS_VOL = "polycrew.keepalive.volume";
+  const DEFAULT_RADIO_URL = "https://radio.gamemaster.quest/koda-kai";
+  const DEFAULT_VOLUME = 0.15; // low-low first (David's words)
+  const RADIO_TITLE = "Kodakai Network Radio";
+  const LOOP_TITLE = "Poly Crew — Keep-Alive Mix";
+  const ARTIST = "Koda Kai Network";
+  const ALBUM = "Poly Crew";
+  // the source ladder: radio beats picked songs beats the loop
+  function pickSource(radioUrl, trackCount) {
+    if (radioUrl) return "radio";
+    if (trackCount > 0) return "files";
+    return "loop";
+  }
+  return { LS_RADIO, LS_VOL, DEFAULT_RADIO_URL, DEFAULT_VOLUME,
+           RADIO_TITLE, LOOP_TITLE, ARTIST, ALBUM, pickSource };
+})();
+// === KEEP-ALIVE END ===
+
+const $ka = id => document.getElementById(id);
+let kaOn = false, kaSource = null, kaLock = null, kaFallbackBusy = false;
+let kaTracks = [], kaIdx = 0;
+let kaCtx = null, kaMaster = null, kaChordTimer = null;
+const kaAudio = new Audio();
+kaAudio.preload = "none";
+
+function kaVol() {
+  try { const v = parseFloat(localStorage.getItem(KEEPALIVE.LS_VOL)); if (isFinite(v) && v >= 0 && v <= 1) return v; } catch (e) {}
+  return KEEPALIVE.DEFAULT_VOLUME;
+}
+function kaRadioUrl() {
+  try { const u = localStorage.getItem(KEEPALIVE.LS_RADIO); if (u !== null) return u.trim(); } catch (e) {}
+  return KEEPALIVE.DEFAULT_RADIO_URL;
+}
+function kaState(msg) { $ka("kaState").textContent = msg || ""; }
+function kaSession(title, state) {
+  if (!("mediaSession" in navigator)) return;
+  if (title) { try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: KEEPALIVE.ARTIST, album: KEEPALIVE.ALBUM }); } catch (e) {} }
+  try { navigator.mediaSession.playbackState = state; } catch (e) {}
+}
+function kaRequestLock() {
+  if (!navigator.wakeLock) return;
+  navigator.wakeLock.request("screen").then(w => { kaLock = w; }).catch(() => {});
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && kaOn) kaRequestLock();
+});
+
+/* ---- the built-in loop: slow, quiet chord pads, pure WebAudio ---- */
+const KA_CHORDS = [
+  [130.81, 164.81, 196.00, 246.94],  // Cmaj7
+  [110.00, 130.81, 164.81, 196.00],  // Am7
+  [ 87.31, 110.00, 130.81, 164.81],  // Fmaj7
+  [ 98.00, 123.47, 146.83, 220.00],  // Gadd9
+];
+let kaChordStep = 0;
+function kaSwell() {
+  if (!kaCtx) return;
+  const t = kaCtx.currentTime, chord = KA_CHORDS[kaChordStep++ % KA_CHORDS.length];
+  for (const f of chord) {
+    const o = kaCtx.createOscillator(), g = kaCtx.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.05, t + 3);
+    g.gain.setValueAtTime(0.05, t + 7);
+    g.gain.linearRampToValueAtTime(0, t + 10.5);
+    o.connect(g); g.connect(kaMaster);
+    o.start(t); o.stop(t + 10.6);
+  }
+}
+function kaStartLoop() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  kaStopLoop();
+  kaCtx = new AC();
+  kaMaster = kaCtx.createGain(); kaMaster.gain.value = kaVol();
+  const filt = kaCtx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 850;
+  kaMaster.connect(filt); filt.connect(kaCtx.destination);
+  kaChordStep = 0; kaSwell();
+  kaChordTimer = setInterval(kaSwell, 8000);
+  return true;
+}
+function kaStopLoop() {
+  if (kaChordTimer) { clearInterval(kaChordTimer); kaChordTimer = null; }
+  if (kaCtx) { const c = kaCtx; kaCtx = null; kaMaster = null; c.close().catch(() => {}); }
+}
+
+/* ---- the three sources, with honest fallback down the ladder ---- */
+function kaPlayLoop(reason) {
+  if (!kaStartLoop()) { kaState("This browser can't generate the built-in loop, and no other source is playing."); return; }
+  kaSource = "loop";
+  $ka("kaNow").textContent = KEEPALIVE.LOOP_TITLE;
+  kaSession(KEEPALIVE.LOOP_TITLE, "playing");
+  kaState(reason ? reason + " Playing the built-in loop." : "Playing the built-in loop (generated in this page).");
+}
+function kaPlayFiles(reason) {
+  if (!kaTracks.length) { kaPlayLoop(reason); return; }
+  kaSource = "files";
+  const tr = kaTracks[kaIdx % kaTracks.length];
+  kaAudio.src = tr.url;
+  kaAudio.volume = kaVol();
+  $ka("kaNow").textContent = tr.name;
+  kaSession(tr.name, "playing");
+  kaState(reason || "Playing your songs from this phone.");
+  kaAudio.play().catch(() => kaFallback("That song wouldn't play."));
+}
+function kaPlayRadio(reason) {
+  kaSource = "radio";
+  kaAudio.src = kaRadioUrl();
+  kaAudio.volume = kaVol();
+  $ka("kaNow").textContent = KEEPALIVE.RADIO_TITLE;
+  kaSession(KEEPALIVE.RADIO_TITLE, "playing");
+  kaState(reason || "Tuning in to Kodakai Network Radio…");
+  kaAudio.play().catch(() => kaFallback("The radio stream didn't answer."));
+}
+function kaFallback(why) {
+  if (!kaOn || kaFallbackBusy) return;
+  kaFallbackBusy = true;
+  setTimeout(() => { kaFallbackBusy = false; }, 400);
+  if (kaSource === "radio") {
+    if (kaTracks.length) kaPlayFiles(why + " Falling back to your songs.");
+    else kaPlayLoop(why);
+  } else if (kaSource === "files") {
+    kaIdx++;
+    if (kaIdx < kaTracks.length) kaPlayFiles(why + " Skipping to the next song.");
+    else { kaIdx = 0; kaPlayLoop(why + " Your songs wouldn't play."); }
+  }
+}
+function kaPlay() {
+  const src = KEEPALIVE.pickSource(kaRadioUrl(), kaTracks.length);
+  if (src === "radio") kaPlayRadio("");
+  else if (src === "files") kaPlayFiles("");
+  else kaPlayLoop(kaRadioUrl() ? "" : "Radio stream not set yet — playing the built-in loop.");
+}
+kaAudio.addEventListener("playing", () => {
+  if (!kaOn) return;
+  if (kaSource === "radio") kaState("📻 Kodakai Network Radio is playing — the engine is washing data underneath.");
+  kaSession(null, "playing");
+});
+kaAudio.addEventListener("ended", () => {
+  if (!kaOn) return;
+  if (kaSource === "files") { kaIdx = (kaIdx + 1) % kaTracks.length; kaPlayFiles(""); }
+  else if (kaSource === "radio") kaFallback("The radio stream ended.");
+});
+kaAudio.addEventListener("error", () => {
+  if (!kaOn || !kaAudio.getAttribute("src")) return;
+  kaFallback(kaSource === "radio" ? "The radio stream didn't answer." : "That song wouldn't play.");
+});
+
+/* ---- the toggle ---- */
+function kaEnable() {
+  kaOn = true;
+  $ka("keepAliveBtn").textContent = "🎵 Keep-alive music: ON";
+  kaRequestLock();
+  kaPlay();
+}
+function kaDisable() {
+  kaOn = false;
+  $ka("keepAliveBtn").textContent = "🎵 Keep-alive music: OFF";
+  kaAudio.pause(); kaAudio.removeAttribute("src"); kaAudio.load();
+  kaStopLoop();
+  kaSource = null;
+  $ka("kaNow").textContent = "—";
+  kaSession(null, "none");
+  kaState("");
+  if (kaLock) { const l = kaLock; kaLock = null; l.release().catch(() => {}); }
+}
+$ka("keepAliveBtn").addEventListener("click", () => { if (kaOn) kaDisable(); else kaEnable(); });
+
+/* ---- volume: low-low (0.15) first, remembered on this device ---- */
+$ka("kaVol").value = Math.round(kaVol() * 100);
+$ka("kaVol").addEventListener("input", e => {
+  const v = Number(e.target.value) / 100;
+  try { localStorage.setItem(KEEPALIVE.LS_VOL, String(v)); } catch (err) {}
+  kaAudio.volume = v;
+  if (kaMaster && kaCtx) kaMaster.gain.setTargetAtTime(v, kaCtx.currentTime, 0.1);
+});
+
+/* ---- picked songs: object URLs, this session only ---- */
+$ka("kaFiles").addEventListener("change", e => {
+  const files = Array.from(e.target.files || []);
+  for (const f of files) kaTracks.push({ name: f.name, url: URL.createObjectURL(f) });
+  e.target.value = "";
+  $ka("kaPlaylist").textContent = kaTracks.length
+    ? "Your songs this session: " + kaTracks.map(t => t.name).join(" · ") : "";
+  if (kaOn && kaSource === "loop" && kaTracks.length) kaPlayFiles("Your songs outrank the loop.");
+});
+
+/* ---- radio URL setting (same config pattern as the signal.json URL) ---- */
+try { $ka("kaRadioUrl").value = localStorage.getItem(KEEPALIVE.LS_RADIO) || ""; } catch (e) {}
+$ka("kaRadioSave").addEventListener("click", () => {
+  const v = $ka("kaRadioUrl").value.trim();
+  try {
+    if (v) localStorage.setItem(KEEPALIVE.LS_RADIO, v);
+    else localStorage.removeItem(KEEPALIVE.LS_RADIO);
+  } catch (e) {}
+  kaState(v ? "Radio URL saved on this device." : "Radio URL cleared — back to the house default.");
+  if (kaOn) { kaAudio.pause(); kaStopLoop(); kaPlay(); }
+});
+
+/* ---- lock-screen play/pause drives the same toggle ---- */
+if ("mediaSession" in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler("play", () => { if (!kaOn) kaEnable(); });
+    navigator.mediaSession.setActionHandler("pause", () => { if (kaOn) kaDisable(); });
+  } catch (e) {}
+}
+</script>
+
+<script>
+"use strict";
+/* ================= SECURE-CONTEXT GUARD WIRING (v5) =================
+   Runs last, after the vault script has painted its initial state,
+   so this word is final at load. In an opening mode without
+   WebCrypto (the app opened as a file), the vault card shows its
+   plain-words notice and its three buttons stay disabled — the
+   fake-key test can never die raw the way it did on David's iPhone
+   (Dec 1, 22:43 EST). In a secure context the notice hides and the
+   buttons take exactly their v4 states (seal waits for a keypair).
+   The same guard keeps watch over the vault's two output areas:
+   if a crypto action ever fails unexpectedly and a raw JS error
+   lands there, it is swapped for plain words. The vault script
+   itself is untouched — this is the wrap around it. */
+(function () {
+  const avail = SECURECTX.here();
+  (function applyVault() {
+    let kp = false;
+    try { kp = !!(localStorage.getItem(LS_VAULT_PUB) && localStorage.getItem(LS_VAULT_PRIV)); } catch (e) {}
+    const ui = SECURECTX.vaultUi(avail, kp);
+    const note = $("vaultNoCrypto");
+    if (note) { note.hidden = !ui.notice; if (ui.notice) note.textContent = ui.notice; }
+    const mk = $("makeVaultBtn"), tv = $("testVaultBtn"), sl = $("sealBtn");
+    if (mk) mk.disabled = ui.make;
+    if (tv) tv.disabled = ui.test;
+    if (sl) sl.disabled = ui.seal;
+  })();
+  function scrubStatus() {
+    const el = $("vaultStatus");
+    if (!el) return;
+    const rep = SECURECTX.plainFail(el.textContent || "");
+    if (rep && el.textContent !== rep) el.innerHTML = '<span class="bad">' + rep + "</span>";
+  }
+  function scrubTest() {
+    const el = $("vaultTestOut");
+    if (!el) return;
+    for (const div of el.querySelectorAll("div")) {
+      const rep = SECURECTX.plainTestLine(div.textContent || "");
+      if (rep && rep !== div.textContent) div.textContent = rep;
+    }
+    if (!el.children.length) {
+      const rep = SECURECTX.plainTestLine(el.textContent || "");
+      if (rep && rep !== el.textContent) el.textContent = rep;
+    }
+  }
+  if (typeof MutationObserver !== "undefined") {
+    const vs = $("vaultStatus"), vt = $("vaultTestOut");
+    if (vs) new MutationObserver(scrubStatus).observe(vs, { childList: true, subtree: true, characterData: true });
+    if (vt) new MutationObserver(scrubTest).observe(vt, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
+<script>
+/* v6 PHONE SOVEREIGNTY: register the code-shell service worker
+   (app-sw.js, deployed beside this page). After the first load,
+   the phone's own cached copy boots the app — the site is only
+   the shelf. Guarded exactly like the vault: secure contexts
+   only, and any failure is silent — the app runs as before.
+   (A file-open copy has no worker, same as it has no crypto.) */
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("app-sw.js").catch(function () {});
+  });
+}
+</script>
+</main>
+</body>
+</html>
