@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<title>Poly Crew — STACK-2 Engine (Phone) v7.3.5</title>
+<title>Poly Crew — STACK-2 Engine (Phone) v7.3.6</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -117,8 +117,8 @@
 <body>
 <main>
   <h1>🌊 Poly Crew — Phone Engine</h1>
-  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3.5</p>
-  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes the Signal, the lane's book and its prices beside this app, so the board fills even when the Signal's source site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. v7.3.1 fixes the three things the first live night found: settled rounds now settle on the book (a closed market is read through gamma's events road when its markets index has already dropped it, so RUN FULL ENGINE unlocks the way it should), My Tickets reads the venue's open-orders path (the old read path only takes orders placed, never read — the venue answered it 501), and the keep-alive player leads with the network page's own built player songs — the site's hosted files, in its order — with the live radio stream next and the built-in loop last. Keep this page open and the screen on while you watch — a foreground page is never throttled. v7.3.2 takes the parked key vault card off the page (David's cleanup call, Dec 2) — the one key slot in the Go live card is the only place a key is ever pasted now; everything else stays exactly where it was. v7.3.3 adds the key-making help inside the Go live card — the developer link, the save-it-in-your-notes step, and the forgot-your-key path — for anyone who lands in the app first (David, Dec 2). v7.3.3 also gives the call its crew nickname — the Signal — on every label the app shows (David, Dec 2). v7.3.4 takes the radio stream out of the keep-alive player — the player now plays the site player's songs, then your picked songs, then the built-in loop, and nothing else (David, Dec 2). v7.3.5 makes the test gate honest (David, Dec 2): the desk feed is read from the fast shelf first — the same published file, read the moment the desk's push lands, with no page-build queue in front of it — and a watched test round now counts only when the venue itself proves a fill (a filled ticket, a position, or a balance that moved); a round the venue never filled is labeled paper wherever its result shows, is never counted, and the test re-arms for another try.</p>
+  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3.6</p>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes the Signal, the lane's book and its prices beside this app, so the board fills even when the Signal's source site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. v7.3.1 fixes the three things the first live night found: settled rounds now settle on the book (a closed market is read through gamma's events road when its markets index has already dropped it, so RUN FULL ENGINE unlocks the way it should), My Tickets reads the venue's open-orders path (the old read path only takes orders placed, never read — the venue answered it 501), and the keep-alive player leads with the network page's own built player songs — the site's hosted files, in its order — with the live radio stream next and the built-in loop last. Keep this page open and the screen on while you watch — a foreground page is never throttled. v7.3.2 takes the parked key vault card off the page (David's cleanup call, Dec 2) — the one key slot in the Go live card is the only place a key is ever pasted now; everything else stays exactly where it was. v7.3.3 adds the key-making help inside the Go live card — the developer link, the save-it-in-your-notes step, and the forgot-your-key path — for anyone who lands in the app first (David, Dec 2). v7.3.3 also gives the call its crew nickname — the Signal — on every label the app shows (David, Dec 2). v7.3.4 takes the radio stream out of the keep-alive player — the player now plays the site player's songs, then your picked songs, then the built-in loop, and nothing else (David, Dec 2). v7.3.5 makes the test gate honest (David, Dec 2): the desk feed is read from the fast shelf first — the same published file, read the moment the desk's push lands, with no page-build queue in front of it — and a watched test round now counts only when the venue itself proves a fill (a filled ticket, a position, or a balance that moved); a round the venue never filled is labeled paper wherever its result shows, is never counted, and the test re-arms for another try. v7.3.6 gives the main buy a venue verdict (David, Dec 2): seconds after a round fires, the app reads the main ticket back from the venue itself — if it never filled, the resting catches are cancelled, the round is marked NO_FILL (not our buy-in) and the book does not play it; a partial fill is noted on the round's line. The plug's order ledger now lives on this phone, so a reload no longer orphans its resting orders — on connect, and every minute while connected, orders from windows that have ended are swept and cancelled. And a round can never be booked twice: booking is once per window, and stored duplicate round entries collapse on load.</p>
 
   <div class="card" id="watchCard">
     <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
@@ -281,7 +281,7 @@
 
   <p class="sub">Honesty rules, same as the crew prompt: losses print at full size, no round is called won or lost before settlement data says so, and if the signal or the price cannot be reached from this browser the page says so plainly — it never invents a call or a price.</p>
 
-  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3.5 · shell polycrew-v7.3.5</p>
+  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3.6 · shell polycrew-v7.3.6</p>
 </main>
 
 <script>
@@ -1261,7 +1261,14 @@ function defaultState() {
 }
 function saveState() { try { localStorage.setItem(LS_APP, JSON.stringify(state)); } catch (e) {} }
 function loadState() {
-  try { const s = JSON.parse(localStorage.getItem(LS_APP)); if (s && s.buckets) return s; } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(LS_APP)); if (s && s.buckets) {
+    // BOOKING DEDUPE (v7.3.6): a round books once — collapse
+    // any stored duplicate entries for the same window + mode
+    // + signal + P/L (the 07:25Z artifact), keeping the first.
+    if (Array.isArray(s.rounds))
+      s.rounds = FILLGATE.dedupeRounds(s.rounds, w => (plugLedger[w] || {}).mode || null);
+    return s;
+  } } catch (e) {}
   return defaultState();
 }
 function bank() { return ENGINE.ladderTotal(state.buckets); }
@@ -2416,6 +2423,183 @@ const PLUG = (() => {
 })();
 // === PLUG END ===
 
+// === FILL GATE START ===
+/* ---- MAIN FILL VERDICT + ORDER-LEDGER KEEPING (v7.3.6, David
+   Dec 2): three repairs from the first live night's second
+   lesson. (1) An order id from the venue proves ACCEPTANCE,
+   not a fill: on a runaway window the main buy — a limit
+   pushed through the book, GOOD_TILL_CANCEL — can rest
+   0-filled while the engine's book fills itself at an assumed
+   price and plays the round. The wiring now reads the main
+   ticket back from the venue (GET /v1/order/<id>) seconds
+   after the fire and takes the venue's verdict: filled (a
+   partial fill is noted, and the round plays on what filled),
+   or NO_FILL — the catches are cancelled and the book does
+   not play the round at all. (2) The plug's order ledger used
+   to live in page memory only, so a reload orphaned every
+   resting GOOD_TILL_CANCEL order the plug had placed — the
+   ids were gone and nothing ever cancelled them. The ledger
+   now persists on this device (the LADDER pattern), restores
+   on load, and a sweep reconciles it against the venue's open
+   orders: any ledger order still open whose window has ended
+   is cancelled and pruned. ONLY the plug's own ledger orders
+   are ever swept — an order the app did not place is never
+   touched. (3) A round books once: stored duplicate round
+   entries (same window, mode, signal and P/L — the 07:25Z
+   artifact) collapse on load, keeping the first. Pure logic
+   over injected storage and plain rows — no DOM, no fetch;
+   the wiring drives the reads, the cancels and the clock. ---- */
+const FILLGATE = (() => {
+  const LEDGER_KEY = "polycrew.plugledger.v1";
+  const WINDOW_S = 300; // a BTC 5-minute window, seconds
+  const orderPath = id => "/v1/order/" + id;
+  const num = x => {
+    if (x == null) return null;
+    if (typeof x === "object") x = x.value;
+    const n = parseFloat(x);
+    return isFinite(n) ? n : null;
+  };
+  // One venue order, read back by id (GET /v1/order/<id>):
+  // tolerant like the account reads — an absent field reads
+  // as absent (null), never invented.
+  function parseOrder(j) {
+    if (!j || typeof j !== "object") return null;
+    let o = j;
+    if (Array.isArray(o)) o = o[0] || null;
+    else if (o.id == null && o.orderId == null) {
+      for (const k of ["order", "data", "result"])
+        if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) { o = o[k]; break; }
+    }
+    if (!o || typeof o !== "object") return null;
+    const id = o.id || o.orderId || null;
+    if (!id) return null;
+    return { id,
+             slug: o.marketSlug || o.slug || null,
+             qty: num(o.quantity != null ? o.quantity : o.qty),
+             filledQty: num(o.filledQuantity != null ? o.filledQuantity
+                            : (o.filledQty != null ? o.filledQty : o.executedQuantity)),
+             status: o.status || o.state || null };
+  }
+  // The venue's verdict on one order: "filled" (the whole
+  // quantity crossed), "partial" (some crossed, less than the
+  // whole), "open" (readable, nothing crossed), "unknown"
+  // (nothing readable — no verdict may be taken from silence).
+  function verdict(o) {
+    if (!o || o.filledQty == null)
+      return { state: "unknown", filledQty: null, qty: o ? o.qty : null };
+    if (o.filledQty > 0)
+      return { state: (o.qty != null && o.filledQty < o.qty) ? "partial" : "filled",
+               filledQty: o.filledQty, qty: o.qty };
+    return { state: "open", filledQty: 0, qty: o.qty };
+  }
+  // The ledger's id-bearing slots, in placement order.
+  const ID_MAPS = ["catches", "catchTicket", "dips", "dipTicket"];
+  function orderIds(e) {
+    const out = [];
+    if (!e || typeof e !== "object") return out;
+    if (e.main && e.main !== "pending") out.push({ kind: "main", id: e.main });
+    for (const m of ID_MAPS) {
+      const map = e[m];
+      if (map && typeof map === "object")
+        for (const k of Object.keys(map))
+          if (map[k] && map[k] !== "pending") out.push({ kind: m + "@" + k, id: map[k] });
+    }
+    return out;
+  }
+  // A restored entry: an id slot still reading "pending"
+  // belongs to a send whose answer died with the old page —
+  // no id exists to reconcile, so the slot reads as absent.
+  // (The persisted FIRED ledger still bars any re-fire of
+  // that window's opening set.)
+  function cleanEntry(e) {
+    if (!e || typeof e !== "object") return null;
+    const c = Object.assign({}, e);
+    if (c.main === "pending") c.main = null;
+    for (const m of ID_MAPS) {
+      if (c[m] && typeof c[m] === "object") {
+        const map = {};
+        for (const k of Object.keys(c[m])) if (c[m][k] !== "pending") map[k] = c[m][k];
+        c[m] = map;
+      }
+    }
+    return c;
+  }
+  function restoreLedger(storage) {
+    try {
+      const o = JSON.parse(storage.getItem(LEDGER_KEY));
+      if (o && typeof o === "object" && !Array.isArray(o)) {
+        const out = {};
+        for (const k of Object.keys(o)) {
+          const c = cleanEntry(o[k]);
+          if (c) out[k] = c;
+        }
+        return out;
+      }
+    } catch (e) {}
+    return {};
+  }
+  function saveLedger(storage, ledger) {
+    try { storage.setItem(LEDGER_KEY, JSON.stringify(ledger || {})); } catch (e) {}
+    return ledger;
+  }
+  function windowEnded(wStart, nowS) {
+    const w = Number(wStart);
+    return isFinite(w) && nowS > w + WINDOW_S;
+  }
+  // The sweep's work list: ledger orders the venue still
+  // shows open whose window has ended. An order not in the
+  // ledger is never listed; an order the venue no longer
+  // shows open needs no cancel.
+  function sweepPlan(ledger, openOrders, nowS) {
+    const openIds = new Set();
+    for (const o of (openOrders || [])) if (o && o.id) openIds.add(String(o.id));
+    const plan = [];
+    for (const w of Object.keys(ledger || {})) {
+      if (!windowEnded(w, nowS)) continue;
+      for (const it of orderIds(ledger[w]))
+        if (openIds.has(String(it.id)))
+          plan.push({ wStart: Number(w), kind: it.kind, id: it.id });
+    }
+    return plan;
+  }
+  // Remove one cancelled order from the ledger (its slot
+  // only — the entry's bookkeeping stays).
+  function prune(ledger, item) {
+    const e = ledger && item ? ledger[item.wStart] : null;
+    if (!e) return false;
+    if (item.kind === "main" && e.main === item.id) { e.main = null; return true; }
+    const at = String(item.kind || "").indexOf("@");
+    if (at > 0) {
+      const m = item.kind.slice(0, at), k = item.kind.slice(at + 1);
+      if (e[m] && e[m][k] === item.id) { delete e[m][k]; return true; }
+    }
+    return false;
+  }
+  // Booking dedupe: collapse stored round entries that share
+  // window + mode + signal (side and %) + P/L, keeping the
+  // first. Entries without a window start are never touched;
+  // same window but a different P/L is a different record and
+  // is kept — this collapses artifacts, never evidence.
+  function dedupeRounds(rounds, modeOf) {
+    const seen = new Set();
+    const out = [];
+    for (const r of (rounds || [])) {
+      if (!r || !r.wStart) { out.push(r); continue; }
+      const key = [r.wStart, modeOf ? (modeOf(r.wStart) || "") : "",
+                   r.side || "", r.pct == null ? "" : r.pct,
+                   r.profit == null ? "" : r.profit].join("|");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(r);
+    }
+    return out;
+  }
+  return { LEDGER_KEY, WINDOW_S, orderPath, parseOrder, verdict,
+           orderIds, restoreLedger, saveLedger, windowEnded,
+           sweepPlan, prune, dedupeRounds };
+})();
+// === FILL GATE END ===
+
 // === CHART START ===
 /* ---- LIVE CHART (v7.1 chart spec, David Dec 2 01:40 EST):
    "like any other graph made off the actual bitcoin movement…
@@ -2762,8 +2946,8 @@ const HEARTBEAT = (() => {
    build — the name on the screen IS the build that is running.
    Pure: tests pin the strings to the constant. ---- */
 const APPVER = (() => {
-  const VERSION = "v7.3.5";
-  const SHELL = "polycrew-v7.3.5";
+  const VERSION = "v7.3.6";
+  const SHELL = "polycrew-v7.3.6";
   function stamp() { return "Poly Crew app " + VERSION; }
   function foot() { return "build " + VERSION + " · shell " + SHELL; }
   return { VERSION, SHELL, stamp, foot };
@@ -3596,7 +3780,12 @@ $("replaceModelBtn").addEventListener("click", () => {
    then RUN FULL ENGINE with the ladder sizing the stakes. */
 const plugSlot = KEYSLOT.empty();
 const plugLines = [];
-const plugLedger = {};   // wStart -> the plug's own order ledger
+/* v7.3.6: the ledger persists on this device (FILL GATE block)
+   — a reload restores the plug's own order ids, so resting
+   orders are never orphaned, booking stays once-per-window,
+   and the orphan sweep can reconcile against the venue. */
+const plugLedger = FILLGATE.restoreLedger(localStorage);   // wStart -> the plug's own order ledger
+function savePlugLedger() { FILLGATE.saveLedger(localStorage, plugLedger); }
 let plugClaimCache = {}; // window ISO -> { at, ok } verdict cache
 const chartSeries = CHART.newSeries();
 let btcSpot = null;
@@ -3660,11 +3849,14 @@ const plugSubmitter = PLUG.makeSubmitter({
            mark: wIso => FIRED.mark(localStorage, wIso) }
 });
 function plugLedgerFor(r) {
-  if (!plugLedger[r.wStart]) plugLedger[r.wStart] = {
-    main: null, catches: {}, catchTicket: {}, catchCancel: {},
-    dips: {}, dipTicket: {}, exit: false,
-    mode: null, stakeRec: null, bankRec: null, scale: null,
-    booked: false, dipHeld: false };
+  if (!plugLedger[r.wStart]) {
+    plugLedger[r.wStart] = {
+      main: null, catches: {}, catchTicket: {}, catchCancel: {},
+      dips: {}, dipTicket: {}, exit: false,
+      mode: null, stakeRec: null, bankRec: null, scale: null,
+      booked: false, dipHeld: false };
+    savePlugLedger();
+  }
   return plugLedger[r.wStart];
 }
 function liveCtx() {
@@ -3709,7 +3901,11 @@ window.PLUW = {
       L.main = "pending";
       plugFire("MAIN BUY " + r.side.toUpperCase(), PLUG.ORDERS_PATH,
                PLUG.buyParams(slug, r.side, r.entry, shape.stake), r, true)
-        .then(res => { if (res && res.id) L.main = res.id; });
+        .then(res => { if (res && res.id) {
+          L.main = res.id;
+          savePlugLedger();
+          watchMainFill(r, L, res.id); // v7.3.6: the venue's fill verdict
+        } });
     }
     for (const c of r.catches) {
       if (L.catches[c.tier]) continue;
@@ -3718,13 +3914,39 @@ window.PLUW = {
                PLUG.catchBuyParams(slug, r.side, c.tier, c.stake), r, true)
         .then(res => { if (res && res.id) L.catches[c.tier] = res.id; });
     }
+    savePlugLedger();
     renderPlug();
   },
   syncRound(r, mkt, t) {
     const L = plugLedgerFor(r), slug = PLUG.slugFor(r.wStart);
     if (r.settledSide !== undefined && r.result != null && !L.booked) {
       L.booked = true; // settleRound's own pass: book exactly once
-      onPlugRoundSettled(r, L);
+      if (L.noFill) {
+        // FILL VERDICT (v7.3.6): the venue never filled the
+        // main buy, so this round is NOT our buy-in — the book
+        // does not play it. No test settle, no ladder booking,
+        // no P/L: the round is stamped NO_FILL for My rounds,
+        // and a watched test round re-arms (a round the venue
+        // never filled never spends the test — the venue-proof
+        // gate's own law, applied at the source).
+        r.noFill = true;
+        saveState();
+        if (L.mode === "test") {
+          const t = TESTRUN.load(localStorage);
+          if (t.state === "fired" && t.window === r.window) {
+            TESTRUN.clearFired(localStorage, r.window);
+            FIRED.clear(localStorage, r.window);
+            plugLogLine("Watched round was NO_FILL at the venue — the test is NOT counted; re-armed for another try.");
+          }
+        } else {
+          plugLogLine("Round " + r.window + " was NO_FILL at the venue — not booked into the ladder (not our buy-in).");
+        }
+        savePlugLedger();
+        renderPlug();
+        acctRefresh();
+      } else {
+        onPlugRoundSettled(r, L);
+      }
     }
     if (mkt) CHART.push(chartSeries, r.wStart, t, mkt.up, mkt.down); // chart feed
     if (r.exit30 && !L.exit) {
@@ -3783,6 +4005,7 @@ window.PLUW = {
                  PLUG.cancelBody(slug), r);
       }
     }
+    savePlugLedger(); // v7.3.6: ids that landed this pass persist with the ledger
   }
 };
 function renderPlug() {
@@ -3842,6 +4065,7 @@ $("plugLoadBtn").addEventListener("click", () => {
   plugLogLine("Key loaded into the slot (" + (plugSlot.keep ? "kept on this phone" : "memory only — gone when the app closes") + "), active — not paused. Pasting is not arming.");
   renderPlug();
   acctRefresh();
+  plugSweepOrphans(); // v7.3.6: connecting reconciles the plug's own ledger
 });
 $("plugPause").addEventListener("change", e => {
   plugSlot.paused = !!e.target.checked;
@@ -3941,6 +4165,95 @@ async function settleTestWithProof(r, total) {
   acctRefresh();
   render();
 }
+/* ---- MAIN FILL VERDICT (v7.3.6): the moment a round's main
+   buy is accepted, the venue gets asked what actually crossed.
+   The order is read back (GET /v1/order/<id>, the signed read
+   machinery) every ~2s for up to ~15s. A fill — full or
+   partial — lets the round proceed as a real buy-in, with a
+   partial noted on the round's line. Fifteen seconds of
+   readable zeros is a NO_FILL: the round's resting catches
+   are cancelled through the usual cancel path, and the ledger
+   entry is stamped so the settlement pass books NOTHING for
+   the round (see PLUW.syncRound) — the book never plays a
+   buy-in that never happened. If the venue never answers a
+   single read, there is no verdict: the round stands on the
+   settlement reads exactly as it did before this build —
+   silence is never read as a fill, nor as a miss. ---- */
+async function watchMainFill(r, L, mainId) {
+  const path = FILLGATE.orderPath(mainId);
+  const deadline = Date.now() + 15000;
+  let saw = null; // the last order state the venue actually showed us
+  for (;;) {
+    try {
+      const o = FILLGATE.parseOrder(await plugGet(path));
+      if (o) saw = o;
+    } catch (e) { /* unread this pass — the next one may answer */ }
+    const v = FILLGATE.verdict(saw);
+    if (v.state === "filled" || v.state === "partial") {
+      L.mainFill = { qty: v.filledQty, of: v.qty, partial: v.state === "partial" };
+      plugLogLine("MAIN FILL ✔ — the venue filled " + v.filledQty +
+                  (v.qty != null ? " of " + v.qty : "") + " on the main buy" +
+                  (v.state === "partial" ? " (partial fill — the round plays on what filled)" : "") + ".");
+      savePlugLedger();
+      return;
+    }
+    if (Date.now() >= deadline) break;
+    await new Promise(res => setTimeout(res, 2000));
+  }
+  if (!saw) {
+    L.fillUnknown = true;
+    plugLogLine("MAIN FILL — the venue wouldn't answer the fill check; no verdict taken, the round stands on the settlement reads as before.");
+    savePlugLedger();
+    return;
+  }
+  L.noFill = true;
+  const slug = PLUG.slugFor(r.wStart);
+  for (const tier of Object.keys(L.catches || {})) {
+    const oid = L.catches[tier];
+    if (oid && oid !== "pending" && !L.catchCancel[tier]) {
+      L.catchCancel[tier] = true;
+      plugFire("CATCH CANCEL @" + tier + " — main never filled",
+               PLUG.cancelPath(oid), PLUG.cancelBody(slug), r);
+    }
+  }
+  plugLogLine("MAIN NO_FILL — the venue never filled the main buy; the resting catches are cancelled and the book will not play this round (not our buy-in).");
+  savePlugLedger();
+  renderPlug();
+}
+/* ---- ORPHAN SWEEP (v7.3.6): the plug's resting orders used
+   to orphan on every reload — the ledger was page memory, so
+   the ids died with the page and the GOOD_TILL_CANCEL orders
+   sat until the venue swept them itself. The ledger now
+   persists (FILL GATE block); on connect, and every minute
+   while connected, the sweep reconciles it against the
+   venue's open orders and cancels every ledger order whose
+   window has ended, through the same one funnel and the same
+   cancel path as every other cancel. An order that is not in
+   the plug's own ledger is never touched. Cancels ride the
+   funnel's gates like any send: if the plug could not fire
+   right now (disarmed, paused, guard), the sweep stands down
+   this cycle rather than logging a held line every minute —
+   the venue's own settlement sweep remains the backstop, as
+   it was before this build. ---- */
+async function plugSweepOrphans() {
+  if (!KEYSLOT.present(plugSlot) || plugSlot.paused) return;
+  if (!PLUG.canFire(PLUG.gates(plugSlot, plugGuard()))) return;
+  let open = null;
+  try { open = ACCT.parseOrders(await plugGet(ACCT.ORDERS_PATH)); }
+  catch (e) { return; } // no read, no sweep — never cancel blind
+  const plan = FILLGATE.sweepPlan(plugLedger, open, Math.floor(Date.now() / 1000));
+  for (const item of plan) {
+    const res = await plugSubmitter.submit(
+      "SWEEP CANCEL " + item.id, PLUG.cancelPath(item.id),
+      PLUG.cancelBody(PLUG.slugFor(item.wStart)), {});
+    if (res && (res.fired || res.stub)) {
+      FILLGATE.prune(plugLedger, item);
+      plugLogLine("swept orphan " + item.id + " (" + item.kind + ", window " +
+                  isoOf(item.wStart) + " ended) — cancelled and pruned from the ledger.");
+    }
+  }
+  if (plan.length) { savePlugLedger(); renderPlug(); }
+}
 function onPlugRoundSettled(r, L) {
   const mainPl = (r.profit || 0) + r.dipAdds.reduce((a, x) => a + (x.profit || 0), 0);
   const catchPl = r.catches.reduce((a, c) => a + (c.profit || 0), 0);
@@ -3965,6 +4278,7 @@ function onPlugRoundSettled(r, L) {
       }
     }
   }
+  savePlugLedger(); // v7.3.6: the booked mark persists — a reload can never book this round twice
   renderPlug();
   acctRefresh();
 }
@@ -4167,15 +4481,18 @@ function renderAccount(parts) {
       return '<div class="round"><span class="w">' + escH(String(r.window || "").slice(11, 16)) + 'Z</span> · Signal ' +
         r.side.toUpperCase() + (r.pct != null ? " " + r.pct + "%" : "") +
         (r.signal_source ? " · via " + escH(r.signal_source) : "") + " · " + escH(r.status || "") +
-        (r.result ? " → " + escH(r.result) + (r.profit != null ? " " + fmt$(r.profit) : "") +
+        (r.noFill ? " → NO_FILL — not our buy-in (the venue never filled the main buy; the book did not play this round)"
+         : r.result ? " → " + escH(r.result) + (r.profit != null ? " " + fmt$(r.profit) : "") +
                     (roundProven(r) ? " · venue-filled" : " (paper)")
                   : " · pending settlement") +
+        (L.mainFill && L.mainFill.partial ? '<br><span class="t-sub">main buy partially filled — ' + L.mainFill.qty + " of " + L.mainFill.of + " shares crossed; the round played on what filled</span>" : "") +
         (ids.length ? '<br><span class="t-sub">tickets: ' + ids.map(escH).join(", ") + '</span>' : "") +
         '</div>';
     }).join("");
   }
 }
 setInterval(() => { if (KEYSLOT.present(plugSlot) && !plugSlot.paused) acctRefresh(); }, 60000);
+setInterval(() => { if (KEYSLOT.present(plugSlot) && !plugSlot.paused) plugSweepOrphans(); }, 60000);
 setInterval(renderAcctConn, 15000);
 acctRefresh();
 
@@ -4554,7 +4871,7 @@ if ("mediaSession" in navigator) {
 
 <script>
 /* PHONE SOVEREIGNTY: register the code-shell service worker
-   (app-sw.v7.3.5.js, deployed beside this page; cache polycrew-v7.3.5).
+   (app-sw.v7.3.6.js, deployed beside this page; cache polycrew-v7.3.6).
    After the first load, the phone's own cached copy boots the
    app — the site is only the shelf. Guarded exactly like the
    vault: secure contexts only, and any failure is silent — the
@@ -4562,7 +4879,7 @@ if ("mediaSession" in navigator) {
    it has no crypto.) */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("app-sw.v7.3.5.js").catch(function () {});
+    navigator.serviceWorker.register("app-sw.v7.3.6.js").catch(function () {});
   });
 }
 </script>
