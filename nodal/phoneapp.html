@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<title>Poly Crew — STACK-2 Paper Engine (Phone)</title>
+<title>Poly Crew — STACK-2 Engine (Phone) v7</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -87,12 +87,23 @@
   #wtBanner { font-size: 21px; font-weight: 800; color: #fff; }
   #wtReaction { font-size: 16px; color: #c9f5da; margin-top: 4px; }
   #wtWaiting { font-size: 16px; color: #8fa6c4; margin-top: 10px; }
+  /* LIVE CHART (v7) */
+  #wtChart { width: 100%; height: 120px; display: block; margin-top: 10px;
+             background: #0b111c; border: 1px solid #2a3a52; border-radius: 12px; }
+  .wtChartRow { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; }
+  .wtChartRow label { display: inline; margin: 0; font-size: 15px; }
+  /* GO LIVE (v7 plug) */
+  #plugLog { font-size: 14px; max-height: 30vh; overflow-y: auto; }
+  #plugLog .round { font-size: 14px; word-break: break-word; }
+  .switchRow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .switchRow input[type="checkbox"] { width: 26px; height: 26px; accent-color: #2f7cf6; flex: none; }
+  .switchRow label { display: inline; margin: 0; font-size: 16px; }
 </style>
 </head>
 <body>
 <main>
   <h1>🌊 Poly Crew — Phone Engine</h1>
-  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
 
   <div class="card" id="watchCard">
     <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
@@ -101,6 +112,11 @@
       <div class="wtSide"><span class="wtLab">DOWN</span><span class="big" id="wtDown">—</span></div>
     </div>
     <div id="wtStory">waiting for the first price read…</div>
+    <canvas id="wtChart" width="560" height="120"></canvas>
+    <div class="wtChartRow">
+      <span>BTC spot <strong id="wtBtc">—</strong></span>
+      <label><input type="checkbox" id="wtShowDown"> show Down line</label>
+    </div>
     <div id="wtPop" class="hidden">
       <div id="wtBanner"></div>
       <div id="wtReaction"></div>
@@ -136,6 +152,27 @@
     <p class="sub">The restart button starts the loop clean. It never changes your settings, your model, your bank record, or your vault.</p>
   </div>
 
+  <div class="card" id="plugCard">
+    <h2 style="margin-top:2px">🔌 Go live — your key, your switch</h2>
+    <p>One key slot. Paste your Polymarket US API key pair here — by itself that arms <strong>nothing</strong>. The plug can only fire when a key is in the slot, the ARM switch below is on, and the ±$11 guard is green. Your key is held in this page's memory only — close or reset the app and it is gone, and the slot is empty again.</p>
+    <label for="plugKeyId">Key ID</label>
+    <input type="text" id="plugKeyId" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your Polymarket US key ID">
+    <label for="plugSecret">Secret Key</label>
+    <input type="password" id="plugSecret" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your secret key — never shared, never sent anywhere by this page in stub mode">
+    <div class="switchRow">
+      <input type="checkbox" id="plugKeep">
+      <label for="plugKeep">Keep my key on this phone (off by default — only on this device, wiped by “Forget my key”)</label>
+    </div>
+    <button id="plugLoadBtn" type="button" class="secondary">Load key into the slot</button>
+    <button id="plugForgetBtn" type="button" class="danger">Forget my key</button>
+    <div class="switchRow">
+      <input type="checkbox" id="plugArm">
+      <label for="plugArm"><strong>ARM</strong> — let the plug fire when the engine plays</label>
+    </div>
+    <div class="kv"><span>Plug</span><span id="plugState">no key in the slot — watching on paper</span></div>
+    <div id="plugLog"><p class="sub">No plug activity yet. In stub mode every order the engine would place is built, signed, and printed here as WOULD FIRE — and sent nowhere.</p></div>
+  </div>
+
   <div class="card">
     <h2 style="margin-top:2px">Model</h2>
     <div class="kv"><span>Running</span><span><strong id="modelName">STACK-2</strong></span></div>
@@ -158,6 +195,7 @@
   <div class="card">
     <h2 style="margin-top:2px">🔒 Key vault — built, parked</h2>
     <p>This is where your Polymarket key will live when live fire arrives: sealed on this device, opened only in this page's memory. The private half of the vault key <strong>never leaves this phone</strong> (it is stored only in this browser's storage on this device).</p>
+    <p class="sub">Note (v7): this vault is the parked seal kit — it is <strong>not</strong> how this app goes live. Live fire uses the one key slot in the “Go live” card above, exactly as David specced it: paste, arm, fire — nothing sealed.</p>
     <p id="vaultNoCrypto" class="warn">Vault unavailable in this opening mode — this copy was opened as a file, and browsers only hand out the strong crypto tools on the real site address. Open the app from the site to use the vault.</p>
     <div class="kv"><span>Vault keypair</span><span id="vaultState">not made yet</span></div>
     <button id="makeVaultBtn" type="button" class="secondary" disabled>Make my vault keypair (on this phone)</button>
@@ -189,7 +227,7 @@
 
   <div class="card">
     <h2 style="margin-top:2px">Live fire</h2>
-    <p><strong>Live fire arrives with the proven order path + David's word — this copy runs paper.</strong> There is no order-placement code in this page at all. Same signal, same math, no money.</p>
+    <p><strong>The order plug is built — and compiled OFF.</strong> This copy carries the full signed order path (the same tickets the house lane places), but the live-send switch is a constant set to false in the code, reachable from no button: every order is built, signed, and printed as WOULD FIRE, and <strong>nothing is ever sent</strong>. Live fire arrives only with a new build + David's word, and its first round is a watched round with the VM lane standing down. Same signal, same math, no money moves from this page.</p>
   </div>
 
   <p class="sub">Honesty rules, same as the crew prompt: losses print at full size, no round is called won or lost before settlement data says so, and if the signal or the price cannot be reached from this browser the page says so plainly — it never invents a call or a price.</p>
@@ -1493,6 +1531,415 @@ const WATCHTOP = (() => {
 })();
 // === WATCH TOP END ===
 
+// === ED25519 START ===
+/* ---- ED25519 (v7): the Polymarket US signing primitive, ported
+   from the venue SDK's own auth (polymarket_us/auth.py, read line
+   for line): the signed message is "<timestamp_ms><METHOD><path>",
+   signed with the account's Ed25519 secret (base64; a 64-byte
+   secret is cut to its first 32 bytes — the seed), and the
+   signature is base64'd into the X-PM-Signature header.
+   Path order: WebCrypto Ed25519 where the browser offers it;
+   otherwise the vendored pure-JS implementation below (BigInt
+   extended twisted-Edwards arithmetic, RFC 8032 — its only
+   borrowed primitive is SHA-512 from crypto.subtle, which exists
+   wherever subtle exists at all). If subtle is missing entirely
+   (a file-open copy), signing is unavailable and the plug stays
+   dark — the same honest cage as the vault. Self-contained:
+   no DOM, no network, its own base64 helpers. ---- */
+const ED25519 = (() => {
+  const b64 = buf => { const b = new Uint8Array(buf); let s = ""; const C = 0x8000;
+    for (let i = 0; i < b.length; i += C) s += String.fromCharCode.apply(null, b.subarray(i, i + C)); return btoa(s); };
+  const unb64 = str => { const bin = atob(String(str).replace(/\s+/g, ""));
+    const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; };
+  const concat = (...arrs) => { let n = 0; for (const a of arrs) n += a.length;
+    const out = new Uint8Array(n); let o = 0; for (const a of arrs) { out.set(a, o); o += a.length; } return out; };
+
+  const P = (1n << 255n) - 19n;
+  const L = (1n << 252n) + 27742317777372353535851937790883648493n;
+  const mod = a => { const r = a % P; return r >= 0n ? r : r + P; };
+  const modL = a => { const r = a % L; return r >= 0n ? r : r + L; };
+  const pow = (a, e) => { let r = 1n; a = mod(a); while (e > 0n) { if (e & 1n) r = r * a % P; a = a * a % P; e >>= 1n; } return r; };
+  const inv = a => pow(a, P - 2n);
+  const D = mod(-121665n * inv(121666n));
+  const BX = 15112221349535400772501151409588531511454012693041857206046113283949847762202n;
+  const BY = 46316835694926478169428394003475163141307993866256225615783033603165251855960n;
+  const B = [BX, BY, 1n, mod(BX * BY)];
+  function add(Pt, Q) {
+    const A = mod((Pt[1] - Pt[0]) * (Q[1] - Q[0]));
+    const Bv = mod((Pt[1] + Pt[0]) * (Q[1] + Q[0]));
+    const C = mod(2n * D * Pt[3] * Q[3]);
+    const Dv = mod(2n * Pt[2] * Q[2]);
+    const E = mod(Bv - A), F = mod(Dv - C), G = mod(Dv + C), H = mod(Bv + A);
+    return [mod(E * F), mod(G * H), mod(F * G), mod(E * H)];
+  }
+  function dbl(Pt) {
+    const A = mod(Pt[0] * Pt[0]);
+    const Bv = mod(Pt[1] * Pt[1]);
+    const C = mod(2n * Pt[2] * Pt[2]);
+    const Dv = mod(-A);
+    const E = mod((Pt[0] + Pt[1]) * (Pt[0] + Pt[1]) - A - Bv);
+    const G = mod(Dv + Bv), F = mod(G - C), H = mod(Dv - Bv);
+    return [mod(E * F), mod(G * H), mod(F * G), mod(E * H)];
+  }
+  function mul(Pt, e) {
+    let Q = [0n, 1n, 1n, 0n];
+    let cur = Pt;
+    while (e > 0n) { if (e & 1n) Q = add(Q, cur); cur = dbl(cur); e >>= 1n; }
+    return Q;
+  }
+  function encode(Pt) {
+    const zi = inv(Pt[2]);
+    const x = mod(Pt[0] * zi), y = mod(Pt[1] * zi);
+    const out = new Uint8Array(32);
+    let v = y;
+    for (let i = 0; i < 32; i++) { out[i] = Number(v & 255n); v >>= 8n; }
+    if (x & 1n) out[31] |= 128;
+    return out;
+  }
+  const leInt = bytes => { let v = 0n; for (let i = bytes.length - 1; i >= 0; i--) v = (v << 8n) | BigInt(bytes[i]); return v; };
+  const leBytes = (v, n) => { const out = new Uint8Array(n); for (let i = 0; i < n; i++) { out[i] = Number(v & 255n); v >>= 8n; } return out; };
+  async function sha512(bytes, subtle) {
+    const s = subtle || (typeof crypto !== "undefined" ? crypto.subtle : null);
+    if (!s) throw new Error("signing unavailable in this opening mode");
+    return new Uint8Array(await s.digest("SHA-512", bytes));
+  }
+  function clampScalar(h) { // RFC 8032 clamp on H(seed)'s first half
+    let v = leInt(h.slice(0, 32));
+    v &= ~7n; v &= (1n << 254n) - 1n; v |= 1n << 254n;
+    return v;
+  }
+  async function keysFromSeed(seed, subtle) {
+    const h = await sha512(seed, subtle);
+    const a = clampScalar(h);
+    return { a, prefix: h.slice(32, 64), pub: encode(mul(B, a)) };
+  }
+  async function signPure(seed, msg, subtle) {
+    const { a, prefix, pub } = await keysFromSeed(seed, subtle);
+    const r = modL(leInt(await sha512(concat(prefix, msg), subtle)));
+    const R = encode(mul(B, r));
+    const k = modL(leInt(await sha512(concat(R, pub, msg), subtle)));
+    const S = modL(r + k * a);
+    const sig = new Uint8Array(64); sig.set(R, 0); sig.set(leBytes(S, 32), 32);
+    return { sig, pub };
+  }
+  async function pubPure(seed, subtle) { return (await keysFromSeed(seed, subtle)).pub; }
+  const PKCS8_HEAD = new Uint8Array([0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06,
+                                     0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20]);
+  async function signWebCrypto(seed, msg, subtle) {
+    const s = subtle || (typeof crypto !== "undefined" ? crypto.subtle : null);
+    if (!s) throw new Error("signing unavailable in this opening mode");
+    const key = await s.importKey("pkcs8", concat(PKCS8_HEAD, seed),
+                                  { name: "Ed25519" }, false, ["sign"]);
+    return { sig: new Uint8Array(await s.sign({ name: "Ed25519" }, key, msg)), pub: null };
+  }
+  function seedFromSecret(secretB64) {
+    const raw = unb64(secretB64);
+    if (raw.length === 64) return raw.slice(0, 32); // SDK law: first 32 bytes
+    if (raw.length === 32) return raw;
+    throw new Error("secret is not a 32- or 64-byte Ed25519 key");
+  }
+  async function sign(secretB64, msg, subtle) {
+    const seed = seedFromSecret(secretB64);
+    try { const r = await signWebCrypto(seed, msg, subtle); return { sig: r.sig, via: "webcrypto" }; }
+    catch (e) { const r = await signPure(seed, msg, subtle); return { sig: r.sig, via: "pure" }; }
+  }
+  return { sign, signPure, signWebCrypto, pubPure, seedFromSecret, b64, unb64 };
+})();
+// === ED25519 END ===
+
+// === KEYSLOT START ===
+/* ---- KEY SLOT (v7, David's spec Dec 2 00:43 + 00:46): ONE slot
+   for whoever runs the app. The pair (Key ID + Secret Key) lives
+   in page MEMORY ONLY by default — closing or resetting the app
+   destroys it and the slot is empty again. The ONLY exception is
+   the person's own choice: the "Keep my key on this phone"
+   toggle (OFF by default) stores the pair in this app's own
+   localStorage on this device and reloads it on open; "Forget
+   my key" wipes storage and memory instantly and completely.
+   Pure logic over an injected storage object — no DOM. ---- */
+const KEYSLOT = (() => {
+  const LS_KEY = "polycrew.keyslot.v1";
+  function empty() { return { keyId: "", secret: "", keep: false, armed: false }; }
+  function present(slot) { return !!(slot && slot.keyId && slot.secret); }
+  function loadStored(storage) {
+    try { const s = JSON.parse(storage.getItem(LS_KEY));
+      if (s && s.keyId && s.secret) return { keyId: String(s.keyId), secret: String(s.secret) };
+    } catch (e) {}
+    return null;
+  }
+  function persist(storage, slot) {
+    if (slot.keep && present(slot)) {
+      storage.setItem(LS_KEY, JSON.stringify({ keyId: slot.keyId, secret: slot.secret }));
+    }
+  }
+  function unpersist(storage) { try { storage.removeItem(LS_KEY); } catch (e) {} }
+  function forget(storage, slot) {
+    unpersist(storage);
+    slot.keyId = ""; slot.secret = ""; slot.armed = false;
+    return slot;
+  }
+  function wipeMemory(slot) { // a close/reset: memory dies, storage untouched
+    slot.keyId = ""; slot.secret = ""; slot.armed = false;
+    return slot;
+  }
+  return { LS_KEY, empty, present, loadStored, persist, unpersist, forget, wipeMemory };
+})();
+// === KEYSLOT END ===
+
+// === PLUG START ===
+/* ---- LIVE ORDER PLUG (v7): a faithful JS port of the house
+   lane's order path — real_executor.py's client/signing and
+   _MicroVenue adapter + micro_lane.py's catch builder, read line
+   for line (see BUILD-NOTE-V7.md for the mapping table).
+   STUB LAW: LIVE_SEND_ENABLED is a compile-time constant set to
+   false. It is reachable from NO UI control. While false, the
+   one submit funnel builds + signs every order, logs it as
+   WOULD FIRE, and sends NOTHING — the send function is never
+   called. Pure logic: DOM and fetch are injected by the wiring. ---- */
+const PLUG = (() => {
+  const HOST = "https://api.polymarket.us";
+  const ORDERS_PATH = "/v1/orders";
+  const PREVIEW_PATH = "/v1/order/preview";
+  const CLOSE_PATH = "/v1/order/close-position";
+  const LIVE_SEND_ENABLED = false; // COMPILED OFF — no UI reaches this
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  const r4 = x => Math.round((x + Number.EPSILON) * 10000) / 10000;
+
+  // slug_for (real_executor.py): cpc-btc-updown-5m-<date>-<HHMM>z
+  function slugFor(wStart) {
+    const iso = new Date(wStart * 1000).toISOString();
+    return "cpc-btc-updown-5m-" + iso.slice(0, 10) + "-" +
+           iso.slice(11, 13) + iso.slice(14, 16) + "z";
+  }
+  const amt = v => ({ value: Number(v).toFixed(2), currency: "USD" });
+
+  // _MicroVenue.buy_params: the instant buy — limit pushed through
+  // the book (live ask + 0.10, cap 0.99), qty sized off the live
+  // ask. DOWN submits the COMPLEMENT price as BUY_SHORT (the book
+  // is denominated in the long price — proven 2026-11-29).
+  function buyParams(slug, side, ask, stake) {
+    const limit = Math.min(0.99, r2(parseFloat(ask) + 0.10));
+    const intent = side === "up" ? "ORDER_INTENT_BUY_LONG" : "ORDER_INTENT_BUY_SHORT";
+    const qty = Math.max(r2(parseFloat(stake) / parseFloat(ask)), 0.01);
+    const submit = side === "up" ? limit : r2(1.0 - limit);
+    return { marketSlug: slug, intent, type: "ORDER_TYPE_LIMIT",
+             price: amt(submit), quantity: qty,
+             tif: "TIME_IN_FORCE_GOOD_TILL_CANCEL",
+             manualOrderIndicator: "MANUAL_ORDER_INDICATOR_AUTOMATIC",
+             synchronousExecution: true };
+  }
+  // micro_lane._catch_buy_params: a RESTING limit at exactly the
+  // tier (NOT pushed through the book); DOWN submits (1 - tier).
+  function catchBuyParams(slug, side, tier, stake) {
+    const qty = Math.max(r2(parseFloat(stake) / parseFloat(tier)), 0.01);
+    const intent = side === "up" ? "ORDER_INTENT_BUY_LONG" : "ORDER_INTENT_BUY_SHORT";
+    const submit = side === "up" ? r2(parseFloat(tier)) : r2(1.0 - parseFloat(tier));
+    return { marketSlug: slug, intent, type: "ORDER_TYPE_LIMIT",
+             price: amt(submit), quantity: qty,
+             tif: "TIME_IN_FORCE_GOOD_TILL_CANCEL",
+             manualOrderIndicator: "MANUAL_ORDER_INDICATOR_AUTOMATIC",
+             synchronousExecution: true };
+  }
+  // real_executor.sell_params: price in the side's own terms.
+  function sellParams(slug, side, price, qty) {
+    const intent = side === "up" ? "ORDER_INTENT_SELL_LONG" : "ORDER_INTENT_SELL_SHORT";
+    return { marketSlug: slug, intent, type: "ORDER_TYPE_LIMIT",
+             price: amt(price), quantity: r2(parseFloat(qty)),
+             tif: "TIME_IN_FORCE_GOOD_TILL_CANCEL",
+             manualOrderIndicator: "MANUAL_ORDER_INDICATOR_AUTOMATIC",
+             synchronousExecution: true };
+  }
+  // _MicroVenue.close_position, UP leg: marketable limit sell at
+  // (live up price - 0.15, floor 0.01) for exactly qty.
+  function exitCloseUpParams(slug, qty, liveUp) {
+    const base = liveUp != null && isFinite(liveUp) ? parseFloat(liveUp) : 0.50;
+    return sellParams(slug, "up", Math.max(0.01, r2(base - 0.15)), qty);
+  }
+  // _MicroVenue.close_position, DOWN leg: the venue's native
+  // market close — NO price field is sent at all.
+  function exitCloseDownBody(slug) {
+    return { marketSlug: slug,
+             manualOrderIndicator: "MANUAL_ORDER_INDICATOR_AUTOMATIC",
+             synchronousExecution: true };
+  }
+  const cancelPath = oid => "/v1/order/" + oid + "/cancel";
+  const cancelBody = slug => ({ marketSlug: slug });
+
+  // executions_of (real_executor.py): (qty, avg, cost) from a
+  // create response's executions.
+  function executionsOf(resp) {
+    const ex = (resp && resp.executions) || [];
+    let qty = 0, cost = 0;
+    for (const e of ex) {
+      let q = e.lastShares || e.quantity || e.shares || 0;
+      let p = e.lastPx || e.price || 0;
+      if (p && typeof p === "object") p = p.value || 0;
+      q = parseFloat(q); p = parseFloat(p);
+      if (q) { qty += q; cost += q * p; }
+    }
+    return { qty, avg: qty ? cost / qty : null, cost };
+  }
+  // buy()'s fill translation: BUY_SHORT fills come back in the
+  // book's LONG denomination — translate to the side's own terms.
+  function translateBuyFill(intent, qty, avg, cost) {
+    if (intent === "ORDER_INTENT_BUY_SHORT" && avg != null) {
+      const a2 = r4(1.0 - parseFloat(avg));
+      return { qty, avg: a2, cost: qty ? r4(qty * a2) : cost };
+    }
+    return { qty, avg, cost };
+  }
+
+  // The venue auth headers (auth.py): sign "<ts><METHOD><path>".
+  async function signHeaders(slot, method, path, tsMs, subtle) {
+    const msg = new TextEncoder().encode("" + tsMs + method + path);
+    const { sig } = await ED25519.sign(slot.secret, msg, subtle);
+    return { "X-PM-Access-Key": slot.keyId,
+             "X-PM-Timestamp": "" + tsMs,
+             "X-PM-Signature": ED25519.b64(sig) };
+  }
+
+  // The three gates (David's spec): a key present, the arm switch
+  // ON, and the ±$11 guard green. Paste alone never arms.
+  function gates(slot, guardStatus) {
+    return { key: KEYSLOT.present(slot), armed: !!(slot && slot.armed),
+             guard: guardStatus === "RUNNING" };
+  }
+  const canFire = g => !!(g.key && g.armed && g.guard);
+
+  // CLAIM LOCK verdict: true ONLY when a well-formed claim
+  // document affirmatively lists the desk's claimed windows and
+  // this window is not among them. Anything else — no document,
+  // malformed document, window listed — is NOT confirmed
+  // unclaimed, and the plug does not fire. Err toward silence.
+  function claimVerdict(data, wIso) {
+    if (!data || typeof data !== "object") return false;
+    let claimed = null;
+    if (Array.isArray(data.claimed_windows)) claimed = data.claimed_windows;
+    else if (Array.isArray(data.claimed)) claimed = data.claimed;
+    else if (data.windows && typeof data.windows === "object") claimed = Object.keys(data.windows);
+    if (!claimed) return false;
+    return !claimed.map(String).includes(String(wIso));
+  }
+
+  // THE ONE FUNNEL. Every order the plug ever makes goes through
+  // submit(). cfg: { slot, guard: () => status, claim: async
+  // (wIso) => bool, send: async (ticket) => resp, log: (line),
+  // live: bool } — the wiring passes live = LIVE_SEND_ENABLED.
+  function makeSubmitter(cfg) {
+    let seq = 0;
+    const sent = [];
+    async function submit(kind, path, body, meta) {
+      const g = gates(cfg.slot, cfg.guard());
+      if (!canFire(g)) {
+        const why = !g.key ? "no key in the slot" : !g.armed ? "plug not armed" : "guard " + cfg.guard();
+        cfg.log("HELD " + kind + " — " + why);
+        return { fired: false, held: true, gates: g };
+      }
+      if (meta && meta.windowIso) {
+        let okClaim = false;
+        try { okClaim = await cfg.claim(meta.windowIso); } catch (e) { okClaim = false; }
+        if (!okClaim) {
+          cfg.log("HELD " + kind + " — window " + meta.windowIso + " not confirmed unclaimed");
+          return { fired: false, held: true, claim: false };
+        }
+      }
+      const headers = await signHeaders(cfg.slot, "POST", path, Date.now(), cfg.subtle);
+      const ticket = { kind, method: "POST", path, body, headers };
+      if (!cfg.live) {
+        const id = "STUB-" + (++seq);
+        cfg.log("WOULD FIRE " + kind + " POST " + path + " " + JSON.stringify(body));
+        return { fired: false, stub: true, id, ticket };
+      }
+      const resp = await cfg.send(ticket);
+      sent.push(ticket);
+      return { fired: true, id: resp && resp.id, resp, ticket };
+    }
+    return { submit, sent };
+  }
+
+  return { HOST, ORDERS_PATH, PREVIEW_PATH, CLOSE_PATH, LIVE_SEND_ENABLED,
+           slugFor, buyParams, catchBuyParams, sellParams,
+           exitCloseUpParams, exitCloseDownBody, cancelPath, cancelBody,
+           executionsOf, translateBuyFill, signHeaders, gates, canFire,
+           claimVerdict, makeSubmitter };
+})();
+// === PLUG END ===
+
+// === CHART START ===
+/* ---- LIVE CHART (v7, David's ask Dec 2 00:55): the current
+   5-minute window drawn as a line chart, Polymarket-style, from
+   the prices the app already fetches each tick — no new price
+   feed for the market lines. A rolling in-memory series per
+   window; on rollover the finished window's line stays on the
+   chart FAINT until the new window has data of its own. The BTC
+   spot overlay is best-effort decoration: public read-only spot
+   endpoints are tried by the wiring and any failure is silent —
+   the market-price line alone is the chart, and the board never
+   wedges on a feed. Pure logic + a draw that speaks only basic
+   canvas calls; no DOM lookups in here. ---- */
+const CHART = (() => {
+  const MAXPTS = 600;
+  function newSeries() { return { wStart: null, pts: [], prev: [], btc: [] }; }
+  function push(s, wStart, tSec, up, down) {
+    if (s.wStart !== wStart) { // rollover: keep the old line faint
+      s.prev = s.pts; s.pts = []; s.wStart = wStart;
+      s.btc = s.btc.filter(p => p.t >= wStart - 300);
+    }
+    if (up == null && down == null) return s;
+    s.pts.push({ t: tSec - wStart, up: up != null ? up : null, down: down != null ? down : null });
+    if (s.pts.length > MAXPTS) s.pts.splice(0, s.pts.length - MAXPTS);
+    return s;
+  }
+  function pushBtc(s, tSec, px) {
+    if (px == null || !isFinite(px)) return s;
+    s.btc.push({ t: tSec, px });
+    if (s.btc.length > MAXPTS) s.btc.splice(0, s.btc.length - MAXPTS);
+    return s;
+  }
+  // Public spot payload shapes (read-only, no key): Binance
+  // {symbol, price:"..."} / Coinbase {data:{amount:"...", base, currency}}.
+  function parseBinance(j) { const p = parseFloat(j && j.price); return isFinite(p) ? p : null; }
+  function parseCoinbase(j) { const p = parseFloat(j && j.data && j.data.amount); return isFinite(p) ? p : null; }
+  function draw(ctx, s, o) {
+    const w = o.w, h = o.h, pad = 6;
+    ctx.clearRect(0, 0, w, h);
+    const xOf = t => pad + (Math.max(0, Math.min(300, t)) / 300) * (w - 2 * pad);
+    const yPx = v => h - pad - Math.max(0, Math.min(1, v)) * (h - 2 * pad);
+    function stroke(pts, get, color, alpha, yOf) {
+      ctx.save();
+      ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = 2;
+      ctx.beginPath();
+      let pen = false;
+      for (const p of pts) {
+        const v = get(p);
+        if (v == null || !isFinite(v)) { pen = false; continue; }
+        const x = xOf(p.t), y = yOf(v);
+        if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    // previous window, faint
+    stroke(s.prev, p => p.up, "#37c978", 0.30, yPx);
+    if (o.showDown) stroke(s.prev, p => p.down, "#ff9d8a", 0.22, yPx);
+    // BTC overlay on its own range (shape, not level)
+    if (s.wStart != null && s.btc.length > 1) {
+      const vis = s.btc.filter(p => p.t >= s.wStart && p.t <= s.wStart + 300);
+      if (vis.length > 1) {
+        let lo = Infinity, hi = -Infinity;
+        for (const p of vis) { if (p.px < lo) lo = p.px; if (p.px > hi) hi = p.px; }
+        if (hi > lo) stroke(vis.map(p => ({ t: p.t - s.wStart, px: p.px })),
+                            p => p.px, "#f5c542", 0.85, v => pad + (1 - (v - lo) / (hi - lo)) * (h - 2 * pad));
+      }
+    }
+    // current window
+    stroke(s.pts, p => p.up, "#37c978", 1, yPx);
+    if (o.showDown) stroke(s.pts, p => p.down, "#ff9d8a", 0.9, yPx);
+  }
+  return { newSeries, push, pushBtc, parseBinance, parseCoinbase, draw };
+})();
+// === CHART END ===
+
 /* ---- Terry signal: tolerant reader over the history feed's shapes.
    It NEVER invents a call: anything unreadable is "no call seen". ---- */
 function normSide(s) {
@@ -1534,7 +1981,21 @@ function extractFirstCall(data, wStart) {
   }
   return null;
 }
+let lastTerryPollAt = 0;
+const TERRY_MIN_POLL_MS = 10000;
 async function pollSignal(wStart) {
+  // POLL DISCIPLINE (v7, learned Dec 1 from Terry's developers
+  // page): terrycalls.com rate-limits polling the site's own
+  // feeds to 1 request / 10 seconds (a 429 there points callers
+  // at the API). The direct watch therefore NEVER fetches
+  // btc-history more often than once per 10s, from any caller —
+  // a gated pass simply returns "no call yet" and the next tick
+  // (or the blob road) carries on. This gate lives here, inside
+  // the one function every direct read goes through, so no
+  // caller cadence can break the rule.
+  const nowMs = Date.now();
+  if (nowMs - lastTerryPollAt < TERRY_MIN_POLL_MS) return null;
+  lastTerryPollAt = nowMs;
   const data = await fetchJSON(TERRY_URL, 12000);
   return extractFirstCall(data, wStart);
 }
@@ -1704,6 +2165,7 @@ function manageRound(r, mkt, t) {
       if (c.state === "resting") { c.state = "cancelled_gate"; credit(c.stake); }
     }
   }
+  if (window.PLUW) window.PLUW.syncRound(r, mkt, t); // v7 plug + chart (stub)
   saveState(); render();
 }
 
@@ -1741,6 +2203,7 @@ function settleRound(r, winner) {
     }
   }
   r.settledSide = winner;
+  if (window.PLUW) window.PLUW.syncRound(r, null, nowS()); // v7 plug: settle-time cancels
   saveState(); render();
 }
 
@@ -1851,6 +2314,7 @@ async function tickSignal() {
         curRound = newRound(w, call, entry);
         curRound.signal_source = src;
         curRound.signal_timing = tm;
+        if (window.PLUW) window.PLUW.onRoundStart(curRound); // v7 plug (stub)
         state.rounds.unshift(curRound);
         state.rounds = state.rounds.slice(0, 60);
       }
@@ -1904,6 +2368,7 @@ function renderWatchTop() {
     $("wtPop").classList.add("hidden");
     $("wtWaiting").classList.remove("hidden");
   }
+  drawChart();
 }
 function tickClock() {
   const t = nowS(), w = winStartOf(t), left = w + 300 - t;
@@ -1919,6 +2384,7 @@ function tickClock() {
     $("curPrice").textContent = "—";
   }
   renderWatchTop();
+  renderPlug();
 }
 function renderStatus() {
   $("stDoor").innerHTML = doorOk == null ? "…" : (doorOk ? '<span class="ok">reachable</span>' : '<span class="bad">unreachable</span>');
@@ -1966,8 +2432,8 @@ function startLoop() {
   for (const id of timers) clearInterval(id);
   timers = [ setInterval(tickClock, 1000), setInterval(tickSignal, 15000),
              setInterval(tickPrices, 10000), setInterval(tickSettle, 20000),
-             setInterval(tickDoor, 60000) ];
-  tickClock(); tickSignal(); tickDoor();
+             setInterval(tickDoor, 60000), setInterval(tickSpot, 15000) ];
+  tickClock(); tickSignal(); tickDoor(); tickSpot();
   if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { wakeLock = w; }).catch(() => {});
 }
 $("restartBtn").addEventListener("click", () => {
@@ -2029,6 +2495,218 @@ $("replaceModelBtn").addEventListener("click", () => {
   pendingOffer = null;
 });
 
+/* ---- LIVE PLUG + CHART WIRING (v7) ----
+   The plug mirrors the paper engine's own events into the one
+   submit funnel: round start (from tickSignal) places the main
+   buy + the five resting catch buys; each manage/settle pass
+   (syncRound) mirrors ticket events exactly once — EXIT-30
+   close, dip-add buys and their premade tickets, catch 0.50
+   tickets, and gate/cascade cancels. UP exit tickets rest on
+   the venue (SELL_LONG rests); DOWN exit tickets are watched
+   and fire when the paper engine books the sale (a SELL_SHORT
+   limit cannot rest — venue truth, 2026-11-16). Everything is
+   stub: the funnel signs and prints WOULD FIRE, and sends
+   nothing, because PLUG.LIVE_SEND_ENABLED is compiled false. */
+const plugSlot = KEYSLOT.empty();
+const plugLines = [];
+const plugLedger = {};   // wStart -> the plug's own order ledger
+let plugClaimCache = {}; // window ISO -> Promise<boolean>
+const LS_CLAIM_URL = "polycrew.claim.url";
+const chartSeries = CHART.newSeries();
+let btcSpot = null;
+const SPOT_URLS = [
+  { url: "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT", parse: j => CHART.parseBinance(j) },
+  { url: "https://api.coinbase.com/v2/prices/BTC-USD/spot", parse: j => CHART.parseCoinbase(j) }
+];
+function plugLogLine(line) {
+  plugLines.unshift(new Date().toISOString().slice(11, 19) + " " + line);
+  if (plugLines.length > 40) plugLines.length = 40;
+  const el = $("plugLog");
+  if (el) el.innerHTML = plugLines.map(l => '<div class="round">' + String(l).replace(/</g, "&lt;") + "</div>").join("");
+  if (typeof console !== "undefined") console.log("[plug] " + line);
+}
+function claimUrl() {
+  try { const u = localStorage.getItem(LS_CLAIM_URL); if (u) return u; } catch (e) {}
+  return SITE_BASE + "claim.json";
+}
+function plugClaim(wIso) {
+  // The desk's published claim signal: a JSON document listing
+  // the windows the house lanes have already claimed. Anything
+  // short of a well-formed document that affirmatively leaves
+  // this window out — unreachable, malformed, or listed — means
+  // NOT confirmed unclaimed, and the plug does not fire.
+  if (!plugClaimCache[wIso]) {
+    plugClaimCache[wIso] = (async () => {
+      try { return PLUG.claimVerdict(await fetchJSON(claimUrl(), 6000), wIso); }
+      catch (e) { return false; }
+    })();
+  }
+  return plugClaimCache[wIso];
+}
+// The real send — defined for the day the switch is flipped in
+// code, and unreachable until then: the funnel only calls it on
+// the live path, and the live path is compiled off.
+async function plugSend(ticket) {
+  const r = await fetch(PLUG.HOST + ticket.path, { method: "POST",
+    headers: Object.assign({ "Content-Type": "application/json" }, ticket.headers),
+    body: JSON.stringify(ticket.body) });
+  if (!r.ok) throw new Error("venue HTTP " + r.status);
+  return await r.json();
+}
+const plugSubmitter = PLUG.makeSubmitter({
+  slot: plugSlot, guard: () => (state ? state.guard : "RUNNING"),
+  claim: plugClaim, send: plugSend, log: plugLogLine,
+  live: PLUG.LIVE_SEND_ENABLED
+});
+function plugLedgerFor(r) {
+  if (!plugLedger[r.wStart]) plugLedger[r.wStart] = {
+    main: null, catches: {}, catchTicket: {}, catchCancel: {},
+    dips: {}, dipTicket: {}, exit: false };
+  return plugLedger[r.wStart];
+}
+async function plugFire(kind, path, body, r) {
+  try { return await plugSubmitter.submit(kind, path, body, { windowIso: r.window }); }
+  catch (e) { plugLogLine("HELD " + kind + " — plug error: " + e.message); return null; }
+}
+window.PLUW = {
+  onRoundStart(r) {
+    const L = plugLedgerFor(r), slug = PLUG.slugFor(r.wStart);
+    if (!L.main) {
+      L.main = "pending";
+      plugFire("MAIN BUY " + r.side.toUpperCase(), PLUG.ORDERS_PATH,
+               PLUG.buyParams(slug, r.side, r.entry, r.stake), r)
+        .then(res => { if (res && res.id) L.main = res.id; });
+    }
+    for (const c of r.catches) {
+      if (L.catches[c.tier]) continue;
+      L.catches[c.tier] = "pending";
+      plugFire("CATCH BUY @" + c.tier, PLUG.ORDERS_PATH,
+               PLUG.catchBuyParams(slug, r.side, c.tier, c.stake), r)
+        .then(res => { if (res && res.id) L.catches[c.tier] = res.id; });
+    }
+    renderPlug();
+  },
+  syncRound(r, mkt, t) {
+    const L = plugLedgerFor(r), slug = PLUG.slugFor(r.wStart);
+    if (mkt) CHART.push(chartSeries, r.wStart, t, mkt.up, mkt.down); // chart feed
+    if (r.exit30 && !L.exit) {
+      L.exit = true;
+      if (r.side === "up") {
+        plugFire("EXIT-30 CLOSE", PLUG.ORDERS_PATH,
+                 PLUG.exitCloseUpParams(slug, r.shares, mkt ? mkt.up : null), r);
+      } else {
+        plugFire("EXIT-30 CLOSE", PLUG.CLOSE_PATH, PLUG.exitCloseDownBody(slug), r);
+      }
+    }
+    for (const a of r.dipAdds) {
+      const key = "d" + a.n;
+      if (!L.dips[key]) {
+        L.dips[key] = "pending";
+        plugFire("DIP ADD #" + a.n + " BUY", PLUG.ORDERS_PATH,
+                 PLUG.buyParams(slug, r.side, a.fill, a.stake), r)
+          .then(res => { if (res && res.id) L.dips[key] = res.id; });
+        if (r.side === "up") { // UP tickets rest on the venue from the fill
+          L.dipTicket[key] = "pending";
+          plugFire("DIP TICKET #" + a.n + " SELL @" + a.ticket, PLUG.ORDERS_PATH,
+                   PLUG.sellParams(slug, "up", a.ticket, a.shares), r)
+            .then(res => { if (res && res.id) L.dipTicket[key] = res.id; });
+        }
+      }
+      if (r.side === "down" && a.state === "sold" && !L.dipTicket[key]) {
+        L.dipTicket[key] = "pending";
+        plugFire("DIP TICKET #" + a.n + " SELL @" + a.ticket, PLUG.ORDERS_PATH,
+                 PLUG.sellParams(slug, "down", a.ticket, a.shares), r)
+          .then(res => { if (res && res.id) L.dipTicket[key] = res.id; });
+      }
+    }
+    for (const c of r.catches) {
+      if (r.side === "up" && !L.catchTicket[c.tier] &&
+          (c.state === "filled" || c.state === "sold" || c.state === "settled")) {
+        L.catchTicket[c.tier] = "pending";
+        plugFire("CATCH TICKET @" + c.tier + " SELL @0.50", PLUG.ORDERS_PATH,
+                 PLUG.sellParams(slug, "up", dials.sellPx, c.shares || c.qty), r)
+          .then(res => { if (res && res.id) L.catchTicket[c.tier] = res.id; });
+      }
+      if (r.side === "down" && c.state === "sold" && !L.catchTicket[c.tier]) {
+        L.catchTicket[c.tier] = "pending";
+        plugFire("CATCH TICKET @" + c.tier + " SELL @0.50", PLUG.ORDERS_PATH,
+                 PLUG.sellParams(slug, "down", dials.sellPx, c.shares || c.qty), r)
+          .then(res => { if (res && res.id) L.catchTicket[c.tier] = res.id; });
+      }
+      if ((c.state === "cancelled_gate" || c.state === "cascade_cancelled") &&
+          L.catches[c.tier] && L.catches[c.tier] !== "pending" && !L.catchCancel[c.tier]) {
+        L.catchCancel[c.tier] = true;
+        plugFire("CATCH CANCEL @" + c.tier, PLUG.cancelPath(L.catches[c.tier]),
+                 PLUG.cancelBody(slug), r);
+      }
+    }
+  }
+};
+function renderPlug() {
+  const el = $("plugState");
+  if (!el) return;
+  const gs = state ? state.guard : "…";
+  const g = PLUG.gates(plugSlot, state ? state.guard : "RUNNING");
+  el.innerHTML = !g.key ? "no key in the slot — watching on paper"
+    : (plugSlot.keep ? "key kept on this phone" : "key in memory only") +
+      " · " + (g.armed ? '<span class="ok">ARMED</span>' : "not armed") +
+      " · guard " + (g.guard ? '<span class="ok">RUNNING</span>' : gs) +
+      " · STUB — sends nothing";
+  const arm = $("plugArm"); if (arm) arm.checked = !!plugSlot.armed;
+  const keep = $("plugKeep"); if (keep) keep.checked = !!plugSlot.keep;
+}
+$("plugLoadBtn").addEventListener("click", () => {
+  const id = $("plugKeyId").value.trim(), sec = $("plugSecret").value.trim();
+  if (!id || !sec) { plugLogLine("Load refused — both the Key ID and the Secret Key are needed."); return; }
+  plugSlot.keyId = id; plugSlot.secret = sec;
+  plugSlot.keep = !!$("plugKeep").checked;
+  KEYSLOT.persist(localStorage, plugSlot);
+  $("plugKeyId").value = ""; $("plugSecret").value = "";
+  plugLogLine("Key loaded into the slot (" + (plugSlot.keep ? "kept on this phone" : "memory only — gone when the app closes") + "). Pasting is not arming.");
+  renderPlug();
+});
+$("plugForgetBtn").addEventListener("click", () => {
+  KEYSLOT.forget(localStorage, plugSlot);
+  plugClaimCache = {};
+  plugLogLine("Key forgotten — slot wiped, plug disarmed.");
+  renderPlug();
+});
+$("plugKeep").addEventListener("change", e => {
+  plugSlot.keep = !!e.target.checked;
+  if (plugSlot.keep) KEYSLOT.persist(localStorage, plugSlot);
+  else KEYSLOT.unpersist(localStorage);
+  renderPlug();
+});
+$("plugArm").addEventListener("change", e => {
+  plugSlot.armed = !!e.target.checked;
+  plugLogLine(plugSlot.armed ? "Plug ARMED — it fires when the engine plays (stub: WOULD FIRE only, nothing is sent)." : "Plug disarmed — the engine keeps watching on paper.");
+  renderPlug();
+});
+(function plugBoot() { // restore a kept key — the person's own earlier choice
+  const stored = KEYSLOT.loadStored(localStorage);
+  if (stored) { plugSlot.keyId = stored.keyId; plugSlot.secret = stored.secret; plugSlot.keep = true; }
+  renderPlug();
+})();
+/* ---- chart wiring: BTC spot is decoration, failure-silent ---- */
+async function tickSpot() {
+  for (const src of SPOT_URLS) {
+    try {
+      const px = src.parse(await fetchJSON(src.url, 6000));
+      if (px != null) { btcSpot = px; CHART.pushBtc(chartSeries, nowS(), px); return; }
+    } catch (e) { /* silent — the market line alone is the chart */ }
+  }
+}
+function drawChart() {
+  const cv = $("wtChart");
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  CHART.draw(ctx, chartSeries, { w: cv.width, h: cv.height,
+             showDown: !!($("wtShowDown") && $("wtShowDown").checked) });
+  $("wtBtc").textContent = btcSpot == null ? "—"
+    : "$" + btcSpot.toLocaleString("en-US", { maximumFractionDigits: 0 });
+}
+
 /* ---- boot ---- */
 (function boot() {
   manifest = JSON.parse($("embedded-manifest").textContent);
@@ -2040,7 +2718,7 @@ $("replaceModelBtn").addEventListener("click", () => {
   curRound = state.rounds.find(r => r.wStart === w && (r.status === "PLAYED" || r.status === "EXITED_30")) || null;
   render();
   startLoop();
-  $("statusLine").textContent = "Engine running — paper only. Watching for Terry's first call each window.";
+  $("statusLine").textContent = "Engine running — paper engine, plug in stub (sends nothing). Watching for Terry's first call each window.";
 })();
 </script>
 
@@ -2425,15 +3103,16 @@ if ("mediaSession" in navigator) {
 })();
 </script>
 <script>
-/* v6 PHONE SOVEREIGNTY: register the code-shell service worker
-   (app-sw.js, deployed beside this page). After the first load,
-   the phone's own cached copy boots the app — the site is only
-   the shelf. Guarded exactly like the vault: secure contexts
-   only, and any failure is silent — the app runs as before.
-   (A file-open copy has no worker, same as it has no crypto.) */
+/* PHONE SOVEREIGNTY: register the code-shell service worker
+   (app-sw.v7.js, deployed beside this page; cache polycrew-v7).
+   After the first load, the phone's own cached copy boots the
+   app — the site is only the shelf. Guarded exactly like the
+   vault: secure contexts only, and any failure is silent — the
+   app runs as before. (A file-open copy has no worker, same as
+   it has no crypto.) */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("app-sw.js").catch(function () {});
+    navigator.serviceWorker.register("app-sw.v7.js").catch(function () {});
   });
 }
 </script>
