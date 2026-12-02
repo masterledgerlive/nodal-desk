@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<title>Poly Crew — STACK-2 Engine (Phone) v7.3.4</title>
+<title>Poly Crew — STACK-2 Engine (Phone) v7.3.5</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -117,8 +117,8 @@
 <body>
 <main>
   <h1>🌊 Poly Crew — Phone Engine</h1>
-  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3.4</p>
-  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes the Signal, the lane's book and its prices beside this app, so the board fills even when the Signal's source site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. v7.3.1 fixes the three things the first live night found: settled rounds now settle on the book (a closed market is read through gamma's events road when its markets index has already dropped it, so RUN FULL ENGINE unlocks the way it should), My Tickets reads the venue's open-orders path (the old read path only takes orders placed, never read — the venue answered it 501), and the keep-alive player leads with the network page's own built player songs — the site's hosted files, in its order — with the live radio stream next and the built-in loop last. Keep this page open and the screen on while you watch — a foreground page is never throttled. v7.3.2 takes the parked key vault card off the page (David's cleanup call, Dec 2) — the one key slot in the Go live card is the only place a key is ever pasted now; everything else stays exactly where it was. v7.3.3 adds the key-making help inside the Go live card — the developer link, the save-it-in-your-notes step, and the forgot-your-key path — for anyone who lands in the app first (David, Dec 2). v7.3.3 also gives the call its crew nickname — the Signal — on every label the app shows (David, Dec 2). v7.3.4 takes the radio stream out of the keep-alive player — the player now plays the site player's songs, then your picked songs, then the built-in loop, and nothing else (David, Dec 2).</p>
+  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3.5</p>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes the Signal, the lane's book and its prices beside this app, so the board fills even when the Signal's source site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. v7.3.1 fixes the three things the first live night found: settled rounds now settle on the book (a closed market is read through gamma's events road when its markets index has already dropped it, so RUN FULL ENGINE unlocks the way it should), My Tickets reads the venue's open-orders path (the old read path only takes orders placed, never read — the venue answered it 501), and the keep-alive player leads with the network page's own built player songs — the site's hosted files, in its order — with the live radio stream next and the built-in loop last. Keep this page open and the screen on while you watch — a foreground page is never throttled. v7.3.2 takes the parked key vault card off the page (David's cleanup call, Dec 2) — the one key slot in the Go live card is the only place a key is ever pasted now; everything else stays exactly where it was. v7.3.3 adds the key-making help inside the Go live card — the developer link, the save-it-in-your-notes step, and the forgot-your-key path — for anyone who lands in the app first (David, Dec 2). v7.3.3 also gives the call its crew nickname — the Signal — on every label the app shows (David, Dec 2). v7.3.4 takes the radio stream out of the keep-alive player — the player now plays the site player's songs, then your picked songs, then the built-in loop, and nothing else (David, Dec 2). v7.3.5 makes the test gate honest (David, Dec 2): the desk feed is read from the fast shelf first — the same published file, read the moment the desk's push lands, with no page-build queue in front of it — and a watched test round now counts only when the venue itself proves a fill (a filled ticket, a position, or a balance that moved); a round the venue never filled is labeled paper wherever its result shows, is never counted, and the test re-arms for another try.</p>
 
   <div class="card" id="watchCard">
     <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
@@ -281,7 +281,7 @@
 
   <p class="sub">Honesty rules, same as the crew prompt: losses print at full size, no round is called won or lost before settlement data says so, and if the signal or the price cannot be reached from this browser the page says so plainly — it never invents a call or a price.</p>
 
-  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3.4 · shell polycrew-v7.3.4</p>
+  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3.5 · shell polycrew-v7.3.5</p>
 </main>
 
 <script>
@@ -1222,7 +1222,7 @@ let blobSealedLabel = null, blobDown = false;
 /* v7.1: the desk-feed road's cache, the watch board's price
    provenance (gamma vs desk, and when the desk read was made),
    and the freshness heartbeat's last-arrival stamp. */
-let deskFeed = null, deskFeedAt = 0, deskDown = false;
+let deskFeed = null, deskFeedAt = 0, deskDown = false, deskLastFetchMs = 0;
 let wtMktMeta = { src: null, atMs: null };
 let lastDataAt = null, lastDataRoad = null;
 function noteData(road) { lastDataAt = Date.now(); lastDataRoad = road; }
@@ -1797,7 +1797,16 @@ const FIRED = (() => {
     }
     return a;
   }
-  return { LS_KEY, load, has, mark };
+  // v7.3.5: the venue-proof gate's one legitimate un-mark — a
+  // test round the venue never filled is cleared so the test
+  // can fire again on a later window. Only the TEST RUN wiring
+  // calls this, only for the unproven window.
+  function clear(storage, wIso) {
+    const a = load(storage).filter(x => x !== String(wIso));
+    try { storage.setItem(LS_KEY, JSON.stringify(a)); } catch (e) {}
+    return a;
+  }
+  return { LS_KEY, load, has, mark, clear };
 })();
 // === FIRED END ===
 
@@ -1810,34 +1819,82 @@ const FIRED = (() => {
    (when that window's round settles on the engine's book). Once
    past "unused", TEST RUN can never fire again in this build —
    not after a re-arm, not after a reload. Pure logic over an
-   injected storage object — no DOM. ---- */
+   injected storage object — no DOM.
+   v7.3.5 VENUE-PROOF GATE (David, Dec 2): settling on the
+   engine's book is no longer enough. The first live night
+   produced a test round that "settled WIN $0.35" on the book
+   while the venue never filled a single ticket — the balance
+   never moved. Now markFired also snapshots her balance, and
+   the wiring only calls markSettled after proofFrom finds
+   venue evidence of a fill; a round with no proof inside the
+   grace window is cleared back to unused (clearFired) so the
+   test can fire again on a later window — an unproven round
+   never spends the test. ---- */
 const TESTRUN = (() => {
   const LS_KEY = "polycrew.testr.v1";
+  function blank() {
+    return { state: "unused", window: null, firedAt: null, settledAt: null,
+             profit: null, balanceAtFire: null, proof: null };
+  }
   function load(storage) {
     try {
       const o = JSON.parse(storage.getItem(LS_KEY));
       if (o && typeof o === "object" &&
-          (o.state === "unused" || o.state === "fired" || o.state === "settled")) return o;
+          (o.state === "unused" || o.state === "fired" || o.state === "settled")) {
+        if (o.balanceAtFire === undefined) o.balanceAtFire = null;
+        if (o.proof === undefined) o.proof = null;
+        return o;
+      }
     } catch (e) {}
-    return { state: "unused", window: null, firedAt: null, settledAt: null, profit: null };
+    return blank();
   }
   function save(storage, st) {
     try { storage.setItem(LS_KEY, JSON.stringify(st)); } catch (e) {}
     return st;
   }
-  function markFired(storage, wIso, atIso) {
+  function markFired(storage, wIso, atIso, balance) {
     const st = load(storage);
     if (st.state !== "unused") return st; // one and done: never re-mark
     st.state = "fired"; st.window = String(wIso); st.firedAt = atIso || null;
+    st.balanceAtFire = (typeof balance === "number" && isFinite(balance)) ? balance : null;
     return save(storage, st);
   }
-  function markSettled(storage, wIso, profit, atIso) {
+  function markSettled(storage, wIso, profit, atIso, proof) {
     const st = load(storage);
     if (st.state !== "fired" || st.window !== String(wIso)) return st;
     st.state = "settled"; st.profit = profit; st.settledAt = atIso || null;
+    st.proof = proof || null;
     return save(storage, st);
   }
-  return { LS_KEY, load, markFired, markSettled };
+  // The unproven round: back to unused, every trace of the
+  // attempt cleared, so the test can fire again on a later
+  // window. Only a FIRED record for exactly this window clears;
+  // a settled (proven) test is never un-spent.
+  function clearFired(storage, wIso) {
+    const st = load(storage);
+    if (st.state !== "fired" || st.window !== String(wIso)) return st;
+    return save(storage, blank());
+  }
+  // VENUE PROOF (v7.3.5): the venue's own books, read through
+  // the account reads — ACCT-parsed rows in, a verdict out.
+  // Proof is any ONE of: an order for the round's window slug
+  // with filledQty > 0; a position for that slug; or the
+  // balance now differing from the fire-time snapshot. Absent
+  // fields read as absent — this never invents a fill.
+  function proofFrom(ev) {
+    if (!ev || !ev.slug) return null;
+    for (const o of (ev.orders || []))
+      if (o && o.slug === ev.slug && o.filledQty != null && o.filledQty > 0)
+        return "filled-order";
+    for (const p of (ev.positions || []))
+      if (p && p.slug === ev.slug && p.qty != null && p.qty > 0)
+        return "position";
+    if (ev.balanceAtFire != null && ev.balanceNow != null &&
+        Math.abs(ev.balanceNow - ev.balanceAtFire) > 1e-6)
+      return "balance-move";
+    return null;
+  }
+  return { LS_KEY, load, markFired, markSettled, clearFired, proofFrom };
 })();
 // === TESTRUN END ===
 
@@ -2546,8 +2603,13 @@ const CHART = (() => {
 // === DESK FEED START ===
 /* ---- DESK FEED (v7.1): the house desk's own published feed —
    one small JSON document the desk leg keeps current beside this
-   app on our site (fetched by the wiring from SITE_BASE +
-   "feed.json", the same origin the app itself is served from).
+   app on our site. v7.3.5: the wiring reads the SAME published
+   document from the fast shelf first — the GitHub Contents API
+   raw read (API_URL below), which reflects the desk's push the
+   moment it lands — and falls back to the Pages copy (SITE_BASE
+   + "feed.json", the same origin the app itself is served from)
+   on any failure. The document, the parsing, and every verdict
+   are identical either way; only the shelf changes.
    Shape: { v, updated_at, window, terry: { called, side, pct,
    call_ts }, lane: { bank, record_w, record_l, run_cum_pl,
    last_window, last_status, last_profit }, prices: { up, down,
@@ -2562,6 +2624,12 @@ const CHART = (() => {
    figure, or a clearance. ---- */
 const DESKFEED = (() => {
   const STALE_MS = 90000; // past 90s a read is labeled stale, never live
+  // FAST ROAD (v7.3.5): the Contents API raw read of the very
+  // file the desk publisher pushes — no Pages build queue
+  // between the push and this read. Public repo; the API
+  // answers CORS *; the raw media type returns the file itself.
+  const API_URL = "https://api.github.com/repos/masterledgerlive/nodal-desk/contents/nodal/feed.json";
+  const FAST_MIN_AGE_S = 60, FAST_MAX_AGE_S = 280, FAST_EVERY_MS = 20000;
   function num(x) { const n = parseFloat(x); return isFinite(n) ? n : null; }
   function isoOf(t) { return new Date(t * 1000).toISOString().replace(/\.\d+Z$/, "Z"); }
   function toSec(x) { // epoch s | epoch ms | numeric string | ISO -> epoch s (or null)
@@ -2634,7 +2702,38 @@ const DESKFEED = (() => {
     if (feed.terry.called !== true) return false;
     return feed.windowIso != null && feed.windowIso === String(wIso);
   }
-  return { STALE_MS, parse, ageMs, isFresh, isStale, callFor, claimCleared, toSec };
+  // FAST-ROAD READ (v7.3.5): try the fast shelf, fall back to
+  // the Pages copy. getApi / getPages are injected async reads,
+  // each returning a parsed feed or null and throwing on a
+  // transport failure. A road that answers with an unusable
+  // document (null) falls through to the next road exactly like
+  // a road that fails outright. Returns { feed, down }: down is
+  // true only when roads threw and no usable feed came back.
+  async function readFast(getApi, getPages) {
+    let down = false, f = null;
+    try { f = await getApi(); } catch (e) { down = true; }
+    if (!f) {
+      try { f = await getPages(); } catch (e) { down = true; }
+    }
+    if (f) return { feed: f, down: false };
+    return { feed: null, down };
+  }
+  // FAST POLL (v7.3.5): while the current window is in its hot
+  // stretch (60–280s old) and no call for it is confirmed yet —
+  // no round on the book, and the cached feed does not already
+  // carry its call — the desk road is re-read at least every
+  // ~20s, so a call the desk publishes mid-window reaches this
+  // phone in seconds, not on a stale copy's schedule. Outside
+  // that stretch the standing ticks keep their own cadence.
+  function fastPollDue(feed, wStart, nowMs, lastFetchMs, hasRound) {
+    if (hasRound) return false;
+    const ageS = Math.floor(nowMs / 1000) - wStart;
+    if (ageS < FAST_MIN_AGE_S || ageS > FAST_MAX_AGE_S) return false;
+    if (callFor(feed, wStart)) return false;
+    return nowMs - (lastFetchMs || 0) >= FAST_EVERY_MS;
+  }
+  return { STALE_MS, API_URL, parse, ageMs, isFresh, isStale, callFor, claimCleared, toSec,
+           readFast, fastPollDue };
 })();
 // === DESK FEED END ===
 
@@ -2663,8 +2762,8 @@ const HEARTBEAT = (() => {
    build — the name on the screen IS the build that is running.
    Pure: tests pin the strings to the constant. ---- */
 const APPVER = (() => {
-  const VERSION = "v7.3.4";
-  const SHELL = "polycrew-v7.3.4";
+  const VERSION = "v7.3.5";
+  const SHELL = "polycrew-v7.3.5";
   function stamp() { return "Poly Crew app " + VERSION; }
   function foot() { return "build " + VERSION + " · shell " + SHELL; }
   return { VERSION, SHELL, stamp, foot };
@@ -2832,13 +2931,49 @@ async function pollSignalBlob(wStart) {
    site or gamma won't. fetchDeskFeed never throws: a failed or
    unreadable read is null, and every consumer treats null as
    absence. The parsed feed is cached for the board (lane line,
-   price fallback, claim verdict) with its arrival time. ---- */
-async function fetchDeskFeed() {
+   price fallback, claim verdict) with its arrival time.
+   v7.3.5 FAST ROAD: the same published document is read FIRST
+   from the GitHub Contents API (raw), which reflects the
+   publisher's push instantly — the Pages copy sat behind a
+   build queue and arrived minutes stale on the first live
+   night (+184.6s to the phone). Any API failure — rate limit,
+   network, an unusable body — falls back to the Pages read,
+   exactly the road this app has always used. The claim
+   verdict's semantics are untouched: same document, same
+   freshness line, same window match. ---- */
+async function fetchFeedRoad(url, headers) {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), 8000);
   try {
-    const f = DESKFEED.parse(await fetchJSON(SITE_BASE + "feed.json", 8000));
-    if (f) { deskFeed = f; deskFeedAt = Date.now(); deskDown = false; noteData("desk"); }
-    return f;
-  } catch (e) { deskDown = true; return null; }
+    const r = await fetch(url, { cache: "no-store", signal: ctl.signal, headers });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return DESKFEED.parse(await r.json());
+  } finally { clearTimeout(to); }
+}
+async function fetchDeskFeed() {
+  deskLastFetchMs = Date.now();
+  const res = await DESKFEED.readFast(
+    () => fetchFeedRoad(DESKFEED.API_URL, { "Accept": "application/vnd.github.raw" }),
+    async () => DESKFEED.parse(await fetchJSON(SITE_BASE + "feed.json", 8000)));
+  if (res.feed) {
+    deskFeed = res.feed; deskFeedAt = Date.now(); deskDown = false; noteData("desk");
+    return res.feed;
+  }
+  if (res.down) deskDown = true;
+  return null;
+}
+/* FAST POLL (v7.3.5): a light 5s heartbeat that re-reads the
+   desk road whenever DESKFEED.fastPollDue says the current
+   window is in its hot stretch with no confirmed call yet —
+   guaranteeing the ~20s re-read cadence there even if the
+   standing 15s ticks are throttled by the phone. It only ever
+   fetches the feed; it never creates or changes a round. */
+function tickDeskFast() {
+  const t = nowS(), w = winStartOf(t);
+  const hasRound = state.rounds.some(r => r.wStart === w);
+  if (DESKFEED.fastPollDue(deskFeed, w, Date.now(), deskLastFetchMs, hasRound)) {
+    fetchDeskFeed();
+  }
 }
 async function pollDeskFeed(wStart) {
   const f = await fetchDeskFeed();
@@ -3369,7 +3504,8 @@ function startLoop() {
   timers = [ setInterval(tickClock, 1000), setInterval(tickSignal, 15000),
              setInterval(tickPrices, 10000), setInterval(tickSettle, 20000),
              setInterval(tickDoor, 60000), setInterval(tickSpot, 5000),
-             setInterval(tickDesk, 15000), setInterval(tickVenue, 30000) ];
+             setInterval(tickDesk, 15000), setInterval(tickVenue, 30000),
+             setInterval(tickDeskFast, 5000) ];
   tickClock(); tickSignal(); tickDoor(); tickSpot(); tickDesk(); tickVenue();
   requestWakeLock();
 }
@@ -3543,7 +3679,16 @@ async function plugFire(kind, path, body, r, opening) {
   try {
     const res = await plugSubmitter.submit(kind, path, body, { windowIso: r.window, opening: !!opening });
     if (res && res.fired && opening && !fullEngaged && /^MAIN BUY/.test(kind)) {
-      TESTRUN.markFired(localStorage, r.window, new Date().toISOString());
+      // VENUE-PROOF GATE (v7.3.5): snapshot her balance at fire
+      // time, through the signed account read. Settlement will
+      // be judged against the venue's own books — a moved
+      // balance is one of the three proofs — never against the
+      // engine's book alone. A failed read snapshots null, and
+      // the gate then rests on the order/position proofs.
+      let balAtFire = null;
+      try { balAtFire = ACCT.parseBalances(await plugGet(ACCT.BALANCES_PATH)).currentBalance; }
+      catch (e) { balAtFire = null; }
+      TESTRUN.markFired(localStorage, r.window, new Date().toISOString(), balAtFire);
       renderPlug();
     }
     return res;
@@ -3663,7 +3808,8 @@ function renderPlug() {
     ? "not fired yet — the next claim-cleared round you arm is the watched round"
     : ts.state === "fired"
       ? "fired for " + ts.window + " — waiting for it to settle"
-      : "settled " + ts.window + " · " + fmt$(ts.profit || 0) + " on the engine's book — Watched round complete — standing by";
+      : "settled " + ts.window + " · " + fmt$(ts.profit || 0) + " on the engine's book" +
+        (ts.proof ? " · venue-filled ✔" : "") + " — Watched round complete — standing by";
   const fb = $("plugFullBtn");
   if (fb) {
     const locked = ts.state !== "settled";
@@ -3741,18 +3887,68 @@ $("plugArm").addEventListener("change", e => {
    books it. TEST RUN: the ledger settles, the plug AUTO-DISARMS,
    and the app stands by ("Watched round complete — standing
    by"). FULL: the round books into the ladder by the shadow's
-   method; a guard trip halts the full engine, loudly. ---- */
+   method; a guard trip halts the full engine, loudly.
+   v7.3.5: the TEST branch no longer settles on the book alone —
+   it hands the round to the venue-proof gate below, and only a
+   proven fill settles the ledger and unlocks the full engine. ---- */
+async function readVenueEvidence() {
+  const parts = await Promise.allSettled([
+    plugGet(ACCT.ORDERS_PATH), plugGet(ACCT.POSITIONS_PATH), plugGet(ACCT.BALANCES_PATH)]);
+  return {
+    orders: parts[0].status === "fulfilled" ? ACCT.parseOrders(parts[0].value) : [],
+    positions: parts[1].status === "fulfilled" ? ACCT.parsePositions(parts[1].value) : [],
+    balance: parts[2].status === "fulfilled" ? ACCT.parseBalances(parts[2].value).currentBalance : null
+  };
+}
+/* ---- VENUE-PROOF GATE (v7.3.5): the watched test round has
+   settled on the engine's book. Before the ledger settles and
+   RUN FULL ENGINE unlocks, the venue gets the last word: poll
+   her own account reads (open orders, positions, balance) for
+   up to ~60s past settlement for proof a ticket really filled.
+   Proof: settle exactly as before, stamp the round venue-filled
+   for the honest labels, and say so in the log. No proof: the
+   test is NOT counted — the fired marks clear, the ledger
+   returns to unused, and the test stands re-armed for another
+   try on a later window. The plug's ARM switch is left exactly
+   as she set it either way. ---- */
+async function settleTestWithProof(r, total) {
+  const slug = PLUG.slugFor(r.wStart);
+  const deadline = Date.now() + 60000; // settlement + ~60s grace
+  let proof = null;
+  for (;;) {
+    const ev = await readVenueEvidence();
+    const t = TESTRUN.load(localStorage);
+    proof = TESTRUN.proofFrom({ slug, orders: ev.orders, positions: ev.positions,
+                                balanceNow: ev.balance, balanceAtFire: t.balanceAtFire });
+    if (proof || Date.now() >= deadline) break;
+    await new Promise(res => setTimeout(res, 10000));
+  }
+  const t = TESTRUN.load(localStorage);
+  if (t.state !== "fired" || t.window !== r.window) { renderPlug(); return; }
+  if (proof) {
+    TESTRUN.markSettled(localStorage, r.window, total, new Date().toISOString(), proof);
+    r.venueFilled = true;
+    saveState();
+    plugSlot.armed = false;
+    plugLogLine("Watched round complete — standing by. The test round settled " + r.result +
+                " (" + fmt$(total) + " on the engine's book) — venue proof: FILLED. TEST RUN is spent in this build; RUN FULL ENGINE is unlocked.");
+  } else {
+    TESTRUN.clearFired(localStorage, r.window);
+    FIRED.clear(localStorage, r.window);
+    plugLogLine("Test round settled on the book but NO FILL at the venue — test NOT counted; re-armed for another try");
+  }
+  renderPlug();
+  acctRefresh();
+  render();
+}
 function onPlugRoundSettled(r, L) {
   const mainPl = (r.profit || 0) + r.dipAdds.reduce((a, x) => a + (x.profit || 0), 0);
   const catchPl = r.catches.reduce((a, c) => a + (c.profit || 0), 0);
   if (L.mode === "test") {
     const t = TESTRUN.load(localStorage);
-    if (t.state === "fired" && t.window === r.window) {
-      const total = ENGINE.r4(mainPl + catchPl);
-      TESTRUN.markSettled(localStorage, r.window, total, new Date().toISOString());
-      plugSlot.armed = false;
-      plugLogLine("Watched round complete — standing by. The test round settled " + r.result +
-                  " (" + fmt$(total) + " on the engine's book). TEST RUN is spent in this build; RUN FULL ENGINE is unlocked.");
+    if (t.state === "fired" && t.window === r.window && !L.proofCheck) {
+      L.proofCheck = true; // the gate runs exactly once per round
+      settleTestWithProof(r, ENGINE.r4(mainPl + catchPl));
     }
   } else if (L.mode === "full" && ladderSt) {
     const rec = LADDER.bookRound(ladderSt, { window: r.window,
@@ -3886,6 +4082,18 @@ async function acctRefresh() {
     renderAcctConn();
   } finally { acctBusy = false; }
 }
+/* HONEST LABELS (v7.3.5): a round's book result is PAPER unless
+   the venue proved a fill for it. Proven means: the round
+   record itself carries the venue-filled stamp (set by the
+   venue-proof gate at settlement), or it is the watched test
+   round whose settled ledger record carries a proof kind. A
+   book number may never present itself as a venue result. */
+function roundProven(r) {
+  if (!r) return false;
+  if (r.venueFilled) return true;
+  const ts = TESTRUN.load(localStorage);
+  return ts.state === "settled" && !!ts.proof && ts.window === r.window;
+}
 function renderAccount(parts) {
   const stEl = $("acctState"), balEl = $("acctBalance"),
         tkEl = $("acctTickets"), hiEl = $("acctHistory");
@@ -3916,8 +4124,9 @@ function renderAccount(parts) {
     if (!rows.length) {
       tkEl.innerHTML = '<p class="sub">No tickets on the venue read — nothing open, nothing filled yet.</p>';
     } else {
-      tkEl.innerHTML = rows.slice(-30).map(t =>
-        '<div class="ticket"><div><div class="t-main">' +
+      tkEl.innerHTML = rows.slice(-30).map(t => {
+        const rd = t.slug ? roundsBySlug[t.slug] : null;
+        return '<div class="ticket"><div><div class="t-main">' +
           (t.kind === "sell" ? "Sell " : "Buy ") +
           (t.side === "down" ? "Down" : t.side === "up" ? "Up" : "") +
           (t.price != null ? " @ " + Number(t.price).toFixed(2) : "") +
@@ -3927,8 +4136,10 @@ function renderAccount(parts) {
           (t.slug ? " · BTC 5m " + slugWhen(t.slug) : "") +
         '</div></div><div class="t-status">' + escH(t.status) +
           (t.result ? '<br><span class="t-sub">' + escH(t.result) +
-                      (t.profit != null ? " " + fmt$(t.profit) : "") + '</span>' : "") +
-        '</div></div>').join("");
+                      (t.profit != null ? " " + fmt$(t.profit) : "") +
+                      (roundProven(rd) ? " · venue-filled" : " (paper)") + '</span>' : "") +
+        '</div></div>';
+      }).join("");
     }
   } else {
     tkEl.innerHTML = '<p class="sub">Couldn\'t read your tickets — ' + escH(acctErrText(ord.reason)) + '.</p>';
@@ -3956,7 +4167,8 @@ function renderAccount(parts) {
       return '<div class="round"><span class="w">' + escH(String(r.window || "").slice(11, 16)) + 'Z</span> · Signal ' +
         r.side.toUpperCase() + (r.pct != null ? " " + r.pct + "%" : "") +
         (r.signal_source ? " · via " + escH(r.signal_source) : "") + " · " + escH(r.status || "") +
-        (r.result ? " → " + escH(r.result) + (r.profit != null ? " " + fmt$(r.profit) : "")
+        (r.result ? " → " + escH(r.result) + (r.profit != null ? " " + fmt$(r.profit) : "") +
+                    (roundProven(r) ? " · venue-filled" : " (paper)")
                   : " · pending settlement") +
         (ids.length ? '<br><span class="t-sub">tickets: ' + ids.map(escH).join(", ") + '</span>' : "") +
         '</div>';
@@ -4342,7 +4554,7 @@ if ("mediaSession" in navigator) {
 
 <script>
 /* PHONE SOVEREIGNTY: register the code-shell service worker
-   (app-sw.v7.3.4.js, deployed beside this page; cache polycrew-v7.3.4).
+   (app-sw.v7.3.5.js, deployed beside this page; cache polycrew-v7.3.5).
    After the first load, the phone's own cached copy boots the
    app — the site is only the shelf. Guarded exactly like the
    vault: secure contexts only, and any failure is silent — the
@@ -4350,7 +4562,7 @@ if ("mediaSession" in navigator) {
    it has no crypto.) */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("app-sw.v7.3.4.js").catch(function () {});
+    navigator.serviceWorker.register("app-sw.v7.3.5.js").catch(function () {});
   });
 }
 </script>
