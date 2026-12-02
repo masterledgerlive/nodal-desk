@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual Lane — David × Krystian (ET)</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b0f14; color: #e8eef4;
+         margin: 0; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #8fa3b8; font-size: 13px; margin-bottom: 16px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .card { flex: 1 1 300px; background: #131a22; border: 1px solid #26313d;
+          border-radius: 12px; padding: 16px; }
+  .card h2 { margin: 0 0 2px; font-size: 17px; }
+  .model { color: #37c978; font-size: 13px; margin-bottom: 10px; }
+  .big { font-size: 30px; font-weight: 700; }
+  .kv { display: flex; justify-content: space-between; padding: 5px 0;
+        border-top: 1px solid #1e2833; font-size: 14px; }
+  .kv span:first-child { color: #8fa3b8; }
+  .dark { color: #8fa3b8; text-align: center; padding: 30px 0; font-size: 15px; }
+  .up { color: #37c978; } .down { color: #e5534b; }
+</style>
+</head>
+<body>
+<h1>🌊 Dual Lane — side by side</h1>
+<div class="sub">Same engine (STACK-2), two accounts. All times ET.
+  <span id="built"></span></div>
+<div class="row">
+  <div class="card" id="lane1"></div>
+  <div class="card" id="lane2"></div>
+</div>
+<script>
+function et(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleString('en-US', { timeZone: 'America/New_York',
+    month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
+}
+function money(x) { return (x === null || x === undefined) ? '—' :
+  (x < 0 ? '-$' : '$') + Math.abs(x).toFixed(2); }
+function sideHtml(s) {
+  if (!s) return '—';
+  return '<span class="' + (s === 'up' ? 'up' : 'down') + '">' +
+    s.toUpperCase() + '</span>';
+}
+function playLine(p) {
+  if (!p) return 'no plays yet';
+  return et(p.window) + ' · ' + sideHtml(p.side) + ' · ' + money(p.stake) +
+    (p.entry_price ? ' @ ' + p.entry_price : '') +
+    (p.result ? ' · ' + p.result : '');
+}
+function render(el, L) {
+  if (!L.started) {
+    el.innerHTML = '<h2>' + L.label + '</h2><div class="dark">' +
+      (L.note || 'not started yet') + '</div>';
+    return;
+  }
+  var rec = L.record || {};
+  var g = L.guard || {};
+  el.innerHTML =
+    '<h2>' + L.label + '</h2>' +
+    '<div class="model">' + (L.model || '') + ' · ' + (L.status || '') + '</div>' +
+    '<div class="big">' + money(L.bank) + '</div>' +
+    '<div class="kv"><span>Record</span><span>' + (rec.w ?? '—') + 'W – ' +
+      (rec.l ?? '—') + 'L</span></div>' +
+    '<div class="kv"><span>Run P/L</span><span>' + money(L.cum_pl) + '</span></div>' +
+    '<div class="kv"><span>Guard (±$' + (g.target ?? 11) + ')</span><span>' +
+      (g.status || '—') + '</span></div>' +
+    '<div class="kv"><span>Last window</span><span>' +
+      (L.last_window ? et(L.last_window.window) + ' · ' +
+       (L.last_window.status || '') : '—') + '</span></div>' +
+    '<div class="kv"><span>Last play</span><span>' + playLine(L.last_play) +
+      '</span></div>';
+}
+function load() {
+  fetch('dual_lane.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      document.getElementById('built').textContent =
+        '· updated ' + et(d.built_at);
+      render(document.getElementById('lane1'), d.lane1);
+      render(document.getElementById('lane2'), d.lane2);
+    })
+    .catch(function () {});
+}
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
