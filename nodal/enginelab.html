@@ -70,6 +70,16 @@
 
 <div class="pipe">Every engine enters the same way: <b>simulation → paper grades → your word → live.</b> Nothing skips a step — not ours, not yours.</div>
 
+<p class="sect">START FROM A NAMED STACK — THE PRESETS</p>
+<div class="block blk-live">
+  <div class="rowbtns">
+    <button class="btn-dl" onclick="loadPreset('stack1')">🏆 STACK-1 — the champion (backup)</button>
+    <button class="btn-copy" onclick="loadPreset('stack2')">⚔️ STACK-2 — the challenger (live)</button>
+  </div>
+  <p class="kv" style="color:var(--dim)">A preset loads that stack's exact piece configuration — pieces, order, and dials — as your starting point. Tweak anything and it becomes your model, with its own name and its own grades to earn. <b>STACK-1</b> is the champion — retired with honors, sealed, and kept at the top of the list as the backup. <b>STACK-2</b> is the challenger — it earned the live slot, and it is the one stack the whole crew runs from the Start Page.</p>
+  <p class="copied" id="presetcopied"></p>
+</div>
+
 <p class="sect">THE PIECE LIBRARY — SET YOUR DIALS, THEN ADD THE PIECE</p>
 <div id="library"></div>
 
@@ -113,10 +123,12 @@
 <div class="honest">
 <p><b>Real talk:</b> our sealed <b>STACK-1</b> is the reference build — the pieces marked LIVE are graded on <b>our</b> data, and its whole record, retired models and losses included, is public on the pages below. Your assembly grades on <b>your</b> data, and it may grade worse. The pieces marked IN SIMULATION haven't finished proving themselves even for us. <b>Nobody here will ever promise you a profit.</b> Only run money you can afford to lose.</p>
 <p>Reference pin (sha256) for the sealed STACK-1 manifest: <b>af5f83aacbb306c5e3…</b> — if a copy's pin doesn't match, it's not the same engine.</p>
+<p><b>STACK-2 candidate (assembled Dec 1, paper testing):</b> STACK-1 + MID-CATCH + CASCADE WATCH, built as a separate copy — the sealed STACK-1 was never edited. Head-to-head over the full 255-window tape: <b>STACK-2 +$34.9071 vs sealed STACK-1 +$22.9329</b> (Δ +$11.9742; 58% of the delta rides on two big Nov 30 windows — the other 253 windows still add +$5.0575). Its paper shadow is running and the both-models board below shows it window by window. One model gets picked for the Start Page — by the grades, and by David's word. Tested in the same round and <b>REJECTED: HALF-TICKET</b> (+$1.9362 headline, but −$0.9808 outside the two big windows — concentration, not edge).</p>
 </div>
 
 <div class="watch">
 <h2 style="margin-top:22px">👀 See it first</h2>
+<a href="models.html">⚖️ Both Models, side by side<span>STACK-1 (LIVE) vs STACK-2 (PAPER TESTING), window by window — call, stake, pieces fired, result, running cum.</span></a>
 <a href="stack.html">🧱 The Engine Stack board<span>The sealed STACK-1 taken apart, layer by layer, with its grades.</span></a>
 <a href="start.html">🌊 The Start Page<span>New here? Three steps: Muse, Polymarket, one sentence.</span></a>
 <a href="telegraph.html">📡 Watch it live — the Telegraph<span>Every round as it happens, plus the Models table with every model's full record.</span></a>
@@ -197,7 +209,8 @@ var PIECES = [
   ]},
  {id:'mid-catch', name:'MID-CATCH', icon:'🎣', tag:'THE CATCH \u2014 20/15', status:'SIM',
   desc:'The middle tiers of the catch \u2014 0.20 and 0.15. They already run on paper in our overlay; this piece is their audition for a live seat, graded apart from CATCH-3025 like every engine here.',
-  evid:'Simulation: tier 0.20 \u2014 sell-at-0.50 <b>+$3.8666</b> \u00b7 tier 0.15 \u2014 <b>+$4.2742</b>. Still paper-only in our stack: the deep-tier profit concentrates in two Nov 30 windows, so these grades are promising, not proven. Grades pending in the current contender simulation.',
+  evid:'Simulation: tier 0.20 \u2014 sell-at-0.50 <b>+$3.8666</b> \u00b7 tier 0.15 \u2014 <b>+$4.2742</b>. <b>Contender sim round 2 (Dec 1): EARNS A PLACE \u2014 +$10.2241</b> over the sealed baseline on the 48-window cohort (35 fills; 0.20 +$5.2833, 0.15 +$4.9408; best per-fill of any catch tier). <b>Full-tape head-to-head (255 windows): increment +$11.2241</b> (0.20: 16 fills, +$6.0333 \u00b7 0.15: 13 fills, +$5.6908). Honest cost: 68% of the cohort delta rides on two Nov 30 windows, and a full five-tier collapse round loses \u2212$1.25 instead of \u2212$0.75. Now assembled in the <b>STACK-2 candidate</b> (paper testing).',
+  simlabel:'graded \u2014 EARNS A PLACE \u00b7 in the STACK-2 candidate (paper)',
   dials:[
    {k:'tier_020', label:'Tier 0.20', type:'check', def:true},
    {k:'tier_015', label:'Tier 0.15', type:'check', def:true},
@@ -207,11 +220,13 @@ var PIECES = [
   ]},
  {id:'cascade-watch', name:'CASCADE WATCH', icon:'🛟', tag:'THE .10 SAVER', status:'SIM',
   desc:'A safety, not an earner: once a catch tier fills and the price falls through the next tier down, cancel the still-unfilled deeper catches \u2014 so a stair-step collapse can\u2019t fill every order on the way to zero. On the live tier set it can only ever protect the 0.10 order.',
-  evid:'Catch risk-control sim (Dec 1): the ONLY control that helped \u2014 <b>+$0.2500</b>, fired once, zero give-back. That is the whole of its evidence: one event. A free safety, still proving \u2014 David\u2019s condition stands: it stays only as long as it produces, and it must never cancel a would-be winner.',
+  evid:'Catch risk-control sim (Dec 1): the ONLY control that helped \u2014 <b>+$0.2500</b>, fired once, zero give-back. <b>Round 2 + full tape (Dec 1): PRODUCES, never voids itself \u2014</b> on the five-tier STACK-2 ladder: 3 cancels, <b>3 saves (+$0.7500), 0 winner-cancellations</b> over 255 windows; on the three-tier ladder +$0.2500, still 0. All saves sit in ONE window (Nov 30 19:15Z) \u2014 n=1, flagged. Worth $0.00 with no deep tier beneath it; its value scales with ladder depth. David\u2019s condition stands: it stays only as long as it produces, and it must never cancel a would-be winner \u2014 the STACK-2 candidate counts winner-cancellations explicitly.',
+  simlabel:'graded \u2014 PRODUCES \u00b7 in the STACK-2 candidate (paper)',
   dials:[]},
  {id:'deep-dip-add', name:'DEEP DIP ADD', icon:'🪜', tag:'THE SECOND ADD', status:'SIM',
   desc:'A second dip add for the main position, at a deeper drop than the ladder\u2019s first step \u2014 buying in better if the fall keeps going. Same single-ticket exit as the first add.',
-  evid:'Handle with care: this piece\u2019s ancestor was cut on Nov 30 after grading \u2212$0.6210 over 8 fires. It is back in the lab because the stack around it changed \u2014 this re-test decides whether it earns its way back. Grades pending.',
+  evid:'Handle with care: this piece\u2019s ancestor was cut on Nov 30 after grading \u2212$0.6210 over 8 fires. <b>Contender sim round 2 (Dec 1): EARNS A PLACE \u2014 +$1.6831</b> (29 fires, 12W\u201317L; only 19% of the delta from the two big windows \u2014 the broadest-based contender grade of the round). Not in the STACK-2 candidate \u2014 that build was scoped to MID-CATCH + cascade; this piece is the next audition.',
+  simlabel:'graded \u2014 EARNS A PLACE (not in STACK-2)',
   dials:[
    {k:'second_step', label:'Second add fires at entry \u2212', type:'number', def:0.20, step:0.01, min:0.02},
    {k:'add_frac', label:'Add size \u2014 fraction of the original stake', type:'number', def:0.3333, step:0.05, min:0.05},
@@ -219,7 +234,8 @@ var PIECES = [
   ]},
  {id:'scalp-up', name:'SCALP-UP', icon:'✂️', tag:'THE PARTIAL EXIT', status:'SIM',
   desc:'For strong entries that EXIT-30 leaves alone (0.70 and up, which ride in full today): when the price runs to the trigger multiple anyway, sell a slice and ride the rest \u2014 banking part of the run instead of all-or-nothing.',
-  evid:'A new contender in the current simulation round \u2014 no grades yet. It exists to answer one question: does banking half the run beat riding the whole position on strong entries?',
+  evid:'<b>Contender sim round 2 (Dec 1): UNGRADEABLE on the catch cohort</b> \u2014 zero triggers in 28 applicable windows (entries \u2265 0.70 never reached entry \u00d7 1.30 on the sampled series). The question it exists to answer \u2014 does banking half the run beat riding the whole position on strong entries? \u2014 stays open until it is graded on the full played-round tape.',
+  simlabel:'ungradeable on the catch cohort \u2014 0 triggers',
   dials:[
    {k:'applies_above', label:'Applies to entries at/above', type:'number', def:0.70, step:0.01, min:0},
    {k:'mult', label:'Trigger \u2014 price reaches entry \u00d7', type:'number', def:1.30, step:0.05, min:1},
@@ -227,6 +243,17 @@ var PIECES = [
   ]}
 ];
 var DEFAULT_STACK = ['terry-base','growth-solve','dip-ladder','ridge-confidence-wire','exit-30','catch-3025','deep-grab-10'];
+var PRESETS = {
+ stack1:{name:'STACK-1', pieces:DEFAULT_STACK.slice()},
+ stack2:{name:'STACK-2', pieces:['terry-base','growth-solve','dip-ladder','ridge-confidence-wire','exit-30','catch-3025','deep-grab-10','mid-catch','cascade-watch']}
+};
+function loadPreset(key){
+  var p = PRESETS[key]; if(!p) return;
+  inStack = p.pieces.slice(); resetVals();
+  document.getElementById('stackname').value = p.name;
+  renderLibrary(); renderStack(); renderManifest();
+  var c=document.getElementById('presetcopied'); if(c){c.textContent='Loaded the '+p.name+' preset.';}
+}
 var inStack = DEFAULT_STACK.slice();
 var vals = {};
 function pieceById(id){ for(var i=0;i<PIECES.length;i++){ if(PIECES[i].id===id) return PIECES[i]; } return null; }
@@ -267,7 +294,7 @@ function renderStack(){
   var html='';
   inStack.forEach(function(id,i){
     var p=pieceById(id);
-    html += '<div class="stackrow"><span class="nm">'+(i+1)+'. '+p.icon+' '+p.name+'<small>'+(p.status==='SIM'?'in simulation \u2014 grades pending':(p.locked?'foundation \u2014 always first':'live piece'))+'</small></span>'
+    html += '<div class="stackrow"><span class="nm">'+(i+1)+'. '+p.icon+' '+p.name+'<small>'+(p.simlabel?p.simlabel:(p.status==='SIM'?'in simulation \u2014 grades pending':(p.locked?'foundation \u2014 always first':'live piece')))+'</small></span>'
       + '<button class="sbtn" onclick="movePiece('+i+',-1)" '+(i===0||id==='terry-base'?'disabled':'')+'>\u2191</button>'
       + '<button class="sbtn" onclick="movePiece('+i+',1)" '+(i===inStack.length-1||id==='terry-base'?'disabled':'')+'>\u2193</button>'
       + '<button class="sbtn" onclick="togglePiece(\''+id+'\')" '+(p.locked?'disabled':'')+'>\u2715</button></div>';
@@ -372,13 +399,13 @@ function buildManifest(){
   }
   var cont={};
   if(inStack.indexOf('mid-catch')>=0){ var mt=[]; if(vals['mid-catch']['tier_020'])mt.push(0.20); if(vals['mid-catch']['tier_015'])mt.push(0.15);
-    cont.mid_catch={status:'IN SIMULATION \u2014 grades pending', tiers:mt, stake_flat_usd:num(v('mid-catch','stake')), clock_gate_seconds:num(v('mid-catch','gate_s')), primary_exit:exitLabel(v('mid-catch','exit_price')), side_lock:'terry_only'}; }
+    cont.mid_catch={status:'GRADED \u2014 EARNS A PLACE (contender sim round 2: +$10.2241 standalone; full-tape increment +$11.2241) \u00b7 in the STACK-2 candidate (paper testing)', tiers:mt, stake_flat_usd:num(v('mid-catch','stake')), clock_gate_seconds:num(v('mid-catch','gate_s')), primary_exit:exitLabel(v('mid-catch','exit_price')), side_lock:'terry_only'}; }
   if(inStack.indexOf('cascade-watch')>=0){
-    cont.cascade_watch={status:'IN SIMULATION \u2014 grades pending', rule:'when a catch tier fills and the price falls through the next tier down, cancel the still-unfilled deeper catches', evidence:'catch risk-control sim 2026-12-01: +$0.2500, fired once, zero give-back \u2014 a free safety, not a proven earner', keep_condition:'stays only as long as it produces; it must never cancel a would-be winner'}; }
+    cont.cascade_watch={status:'GRADED \u2014 PRODUCES (round 2 + full tape: 3 cancels, 3 saves +$0.7500, 0 winner-cancellations) \u00b7 in the STACK-2 candidate (paper testing)', rule:'when a shallower catch tier fills strictly before a deeper one, cancel every still-resting deeper catch \u2014 the ladder is exhausted; the deepest resting tier goes first, then the rest', evidence:'catch risk-control sim 2026-12-01: +$0.2500, fired once, zero give-back; full-tape head-to-head 2026-12-01: +$0.7500 on the five-tier ladder, all 3 saves in one window (Nov 30 19:15Z), winner-cancellations 0', keep_condition:'stays only as long as saves > losses and it never cancels a would-be winner \u2014 winner-cancellations are counted explicitly'}; }
   if(inStack.indexOf('deep-dip-add')>=0){
-    cont.deep_dip_add={status:'IN SIMULATION \u2014 grades pending', second_step:num(v('deep-dip-add','second_step')), add_stake_frac_of_original:num(v('deep-dip-add','add_frac')), ticket_lift:num(v('deep-dip-add','ticket_lift')), note:'requires the dip ladder piece; its ancestor (second add) was cut Nov 30 at \u2212$0.6210 over 8 fires \u2014 this re-test decides'}; }
+    cont.deep_dip_add={status:'GRADED \u2014 EARNS A PLACE (contender sim round 2: +$1.6831, 29 fires 12W\u201317L) \u00b7 NOT in the STACK-2 candidate', second_step:num(v('deep-dip-add','second_step')), add_stake_frac_of_original:num(v('deep-dip-add','add_frac')), ticket_lift:num(v('deep-dip-add','ticket_lift')), note:'requires the dip ladder piece; its ancestor (second add) was cut Nov 30 at \u2212$0.6210 over 8 fires \u2014 the round-2 re-test earned it a place; broadest-based grade of the round (19% from the two big windows)'}; }
   if(inStack.indexOf('scalp-up')>=0){
-    cont.scalp_up={status:'IN SIMULATION \u2014 grades pending', applies_to_entries_at_or_above:num(v('scalp-up','applies_above')), mult:num(v('scalp-up','mult')), sell_frac:num(v('scalp-up','sell_frac')), rule:'on entries at/above the threshold that would otherwise ride in full: when the live price reaches entry x mult, sell sell_frac of the position and ride the rest'}; }
+    cont.scalp_up={status:'UNGRADEABLE on the catch cohort (contender sim round 2: 0 triggers in 28 applicable windows) \u2014 needs the full played-round tape', applies_to_entries_at_or_above:num(v('scalp-up','applies_above')), mult:num(v('scalp-up','mult')), sell_frac:num(v('scalp-up','sell_frac')), rule:'on entries at/above the threshold that would otherwise ride in full: when the live price reaches entry x mult, sell sell_frac of the position and ride the rest'}; }
   if(Object.keys(cont).length) m.contender_pieces = cont;
   m.layers = inStack.map(function(id,i){
     var p=pieceById(id);
