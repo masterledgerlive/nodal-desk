@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<title>Poly Crew — STACK-2 Engine (Phone) v7</title>
+<title>Poly Crew — STACK-2 Engine (Phone) v7.1</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -98,12 +98,20 @@
   .switchRow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
   .switchRow input[type="checkbox"] { width: 26px; height: 26px; accent-color: #2f7cf6; flex: none; }
   .switchRow label { display: inline; margin: 0; font-size: 16px; }
+  /* WATCH LIVE ELSEWHERE (v7.1 links row) */
+  .linksRow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .linksRow a {
+    border: 1px solid #2a3a52; border-radius: 999px; padding: 10px 16px;
+    background: #0b111c; color: #fff; font-size: 16px; font-weight: 600;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  #wtBeat { margin-top: 8px; }
 </style>
 </head>
 <body>
 <main>
   <h1>🌊 Poly Crew — Phone Engine</h1>
-  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes Terry's call, the lane's book and its prices beside this app, so the board fills even when Terry's own site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
 
   <div class="card" id="watchCard">
     <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
@@ -112,11 +120,13 @@
       <div class="wtSide"><span class="wtLab">DOWN</span><span class="big" id="wtDown">—</span></div>
     </div>
     <div id="wtStory">waiting for the first price read…</div>
+    <div id="wtPxNote" class="sub"></div>
     <canvas id="wtChart" width="560" height="120"></canvas>
     <div class="wtChartRow">
       <span>BTC spot <strong id="wtBtc">—</strong></span>
-      <label><input type="checkbox" id="wtShowDown"> show Down line</label>
+      <label><input type="checkbox" id="wtShowOdds"> show odds lines</label>
     </div>
+    <div id="wtCross" class="sub">The chart is Bitcoin itself — real pulled prices, last 15 minutes. Terry's calls are pinned at the moment he called. Tap or drag on the chart to inspect a point.</div>
     <div id="wtPop" class="hidden">
       <div id="wtBanner"></div>
       <div id="wtReaction"></div>
@@ -127,6 +137,20 @@
       <span class="chip">Signal: <b id="stSignal">…</b></span>
       <span class="chip">Model: <b id="stModel">…</b></span>
       <span class="chip">Guard: <b id="stGuard">…</b></span>
+    </div>
+    <div id="wtBeat" class="sub">no data yet — waiting for the first road to answer</div>
+    <div id="wtLane" class="sub">House lane (desk feed): waiting for the first read…</div>
+  </div>
+
+  <div class="card" id="linksCard">
+    <h2 style="margin-top:2px">📺 Watch live elsewhere</h2>
+    <p class="sub">The same live data on the house pages. Each opens in a new tab — this app keeps running right here.</p>
+    <div class="linksRow">
+      <a href="telegraph.html" target="_blank" rel="noopener">Telegraph</a>
+      <a href="models.html" target="_blank" rel="noopener">Models</a>
+      <a href="liquidity.html" target="_blank" rel="noopener">Liquidity</a>
+      <a href="dual.html" target="_blank" rel="noopener">Dual board</a>
+      <a href="start.html" target="_blank" rel="noopener">Start</a>
     </div>
   </div>
 
@@ -154,7 +178,7 @@
 
   <div class="card" id="plugCard">
     <h2 style="margin-top:2px">🔌 Go live — your key, your switch</h2>
-    <p>One key slot. Paste your Polymarket US API key pair here — by itself that arms <strong>nothing</strong>. The plug can only fire when a key is in the slot, the ARM switch below is on, and the ±$11 guard is green. Your key is held in this page's memory only — close or reset the app and it is gone, and the slot is empty again.</p>
+    <p>One key slot. Paste your Polymarket US API key pair here — by itself that arms <strong>nothing</strong>. The plug can only fire when a key is in the slot, the ARM switch below is on, and the ±$11 guard is green. Your key is held in this page's memory only — close or reset the app and it is gone, and the slot is empty again. In a hurry? The <strong>KEY PAUSE</strong> switch below is the quick off: paused, the plug treats your key as absent — nothing signs, nothing fires — but the key stays loaded, so unpausing is one tap. “Forget my key” is the full wipe, the last resort.</p>
     <label for="plugKeyId">Key ID</label>
     <input type="text" id="plugKeyId" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your Polymarket US key ID">
     <label for="plugSecret">Secret Key</label>
@@ -165,6 +189,10 @@
     </div>
     <button id="plugLoadBtn" type="button" class="secondary">Load key into the slot</button>
     <button id="plugForgetBtn" type="button" class="danger">Forget my key</button>
+    <div class="switchRow">
+      <input type="checkbox" id="plugPause">
+      <label for="plugPause"><strong>KEY PAUSE</strong> — pause my key: the plug treats it as absent (nothing signs, nothing fires) but the key stays loaded. Uncheck to make it active again.</label>
+    </div>
     <div class="switchRow">
       <input type="checkbox" id="plugArm">
       <label for="plugArm"><strong>ARM</strong> — let the plug fire when the engine plays</label>
@@ -1167,6 +1195,13 @@ let manifest = null, dials = null, state = null;
 let timers = [], wakeLock = null, pendingOffer = null;
 let doorOk = null, signalState = "…", livePrice = null, curRound = null, wtMkt = null;
 let blobSealedLabel = null, blobDown = false;
+/* v7.1: the desk-feed road's cache, the watch board's price
+   provenance (gamma vs desk, and when the desk read was made),
+   and the freshness heartbeat's last-arrival stamp. */
+let deskFeed = null, deskFeedAt = 0, deskDown = false;
+let wtMktMeta = { src: null, atMs: null };
+let lastDataAt = null, lastDataRoad = null;
+function noteData(road) { lastDataAt = Date.now(); lastDataRoad = road; }
 
 function dialsFromManifest(m) {
   const d = { tiers: ENGINE.CATCH_TIERS, catchStake: ENGINE.CATCH_STAKE,
@@ -1410,14 +1445,14 @@ const BLOBSIG = (() => {
    outside it and OBSERVES ONLY — timing never influences a
    decision, a stake, a side, or the guard. ---- */
 const SIGTIME = (() => {
-  function newTiming() { return { direct: null, blob: null, ref_ts: null }; }
+  function newTiming() { return { direct: null, blob: null, desk: null, ref_ts: null }; }
   function r1(x) { return Math.round(x * 10) / 10; }
   function delayFor(atMs, refTs) {
     if (refTs == null || !isFinite(refTs)) return null;
     return r1(atMs / 1000 - refTs);
   }
   function stamp(tm, route, atMs, refTs) {
-    if (!tm || (route !== "direct" && route !== "blob")) return tm;
+    if (!tm || (route !== "direct" && route !== "blob" && route !== "desk")) return tm;
     if (refTs != null && isFinite(refTs)) tm.ref_ts = Math.floor(refTs);
     if (!tm[route]) {          // the first stamp per route stands
       tm[route] = { at: new Date(atMs).toISOString(),
@@ -1425,7 +1460,7 @@ const SIGTIME = (() => {
     }
     // a reference learned with this stamp also times the other road
     if (tm.ref_ts != null) {
-      for (const r of ["direct", "blob"]) {
+      for (const r of ["direct", "blob", "desk"]) {
         const s = tm[r];
         if (s && s.delay_s == null) s.delay_s = delayFor(Date.parse(s.at), tm.ref_ts);
       }
@@ -1437,13 +1472,33 @@ const SIGTIME = (() => {
     if (!tm) return "";
     const one = r => { const s = tm[r];
       return s ? (s.delay_s != null ? fmtDelay(s.delay_s) : "✔") : null; };
-    const d = one("direct"), b = one("blob");
-    if (d && b) return "signal: direct " + d + " · blob " + b;
-    if (b) return "signal: blob" + (final ? " only" : "") + " " + b +
-                  (final ? " (direct silent)" : "");
-    if (d) return "signal: direct" + (final ? " only" : "") + " " + d +
-                  (final ? " (blob silent)" : "");
-    return "";
+    const d = one("direct"), b = one("blob"), k = one("desk");
+    if (k == null) {           // no desk stamp: the v4-v7 lines, byte for byte
+      if (d && b) return "signal: direct " + d + " · blob " + b;
+      if (b) return "signal: blob" + (final ? " only" : "") + " " + b +
+                    (final ? " (direct silent)" : "");
+      if (d) return "signal: direct" + (final ? " only" : "") + " " + d +
+                    (final ? " (blob silent)" : "");
+      return "";
+    }
+    // the desk road delivered too (v7.1): it joins the line as a
+    // third timed road; the silent notes name only the two roads
+    // that can still be missing beside it.
+    const parts = [];
+    if (d) parts.push("direct " + d);
+    if (b) parts.push("blob " + b);
+    parts.push("desk " + k);
+    if (parts.length === 1)
+      return "signal: desk only " + k +
+             (final ? " (direct + blob silent)" : "");
+    let line = "signal: " + parts.join(" · ");
+    if (final) {
+      const missing = [];
+      if (!d) missing.push("direct");
+      if (!b) missing.push("blob");
+      if (missing.length) line += " (" + missing.join(" + ") + " silent)";
+    }
+    return line;
   }
   function median(xs) {
     if (!xs.length) return null;
@@ -1452,7 +1507,7 @@ const SIGTIME = (() => {
   }
   function summarize(rounds) {
     const out = {};
-    for (const r of ["direct", "blob"]) {
+    for (const r of ["direct", "blob", "desk"]) {
       const ds = [];
       for (const rd of rounds || []) {
         const s = rd && rd.signal_timing && rd.signal_timing[r];
@@ -1464,11 +1519,14 @@ const SIGTIME = (() => {
   }
   function summaryText(rounds) {
     const s = summarize(rounds);
-    if (!s.direct.n && !s.blob.n) return "Road timing so far — no rounds timed yet";
+    if (!s.direct.n && !s.blob.n && !s.desk.n) return "Road timing so far — no rounds timed yet";
     const part = r => s[r].n
       ? r + ": " + s[r].n + " rounds, median " + fmtDelay(s[r].median)
       : r + ": none yet";
-    return "Road timing so far — " + part("direct") + " · " + part("blob");
+    // the desk road joins the line once it has timed a round;
+    // before that the line is the v4-v7 line, byte for byte
+    return "Road timing so far — " + part("direct") + " · " + part("blob") +
+           (s.desk.n ? " · " + part("desk") : "");
   }
   return { newTiming, stamp, delayFor, fmtDelay, formatTiming,
            median, summarize, summaryText };
@@ -1659,7 +1717,7 @@ const ED25519 = (() => {
    Pure logic over an injected storage object — no DOM. ---- */
 const KEYSLOT = (() => {
   const LS_KEY = "polycrew.keyslot.v1";
-  function empty() { return { keyId: "", secret: "", keep: false, armed: false }; }
+  function empty() { return { keyId: "", secret: "", keep: false, armed: false, paused: false }; }
   function present(slot) { return !!(slot && slot.keyId && slot.secret); }
   function loadStored(storage) {
     try { const s = JSON.parse(storage.getItem(LS_KEY));
@@ -1675,16 +1733,49 @@ const KEYSLOT = (() => {
   function unpersist(storage) { try { storage.removeItem(LS_KEY); } catch (e) {} }
   function forget(storage, slot) {
     unpersist(storage);
-    slot.keyId = ""; slot.secret = ""; slot.armed = false;
+    slot.keyId = ""; slot.secret = ""; slot.armed = false; slot.paused = false;
     return slot;
   }
   function wipeMemory(slot) { // a close/reset: memory dies, storage untouched
-    slot.keyId = ""; slot.secret = ""; slot.armed = false;
+    slot.keyId = ""; slot.secret = ""; slot.armed = false; slot.paused = false;
     return slot;
   }
   return { LS_KEY, empty, present, loadStored, persist, unpersist, forget, wipeMemory };
 })();
 // === KEYSLOT END ===
+
+// === FIRED START ===
+/* ---- FIRED LEDGER (v7.1): the plug's double-fire protection.
+   The windows whose opening fire (main entry) the plug has
+   already emitted are persisted on this device, so a reload —
+   even one that restores a kept key — can never emit the same
+   window's opening fire twice. Only the opening fire is
+   ledgered: the later tickets of a window (exits, dip tickets,
+   catch tickets, cancels) are distinct orders, each already
+   exactly-once through the in-page plug ledger. Pure logic over
+   an injected storage object — no DOM. ---- */
+const FIRED = (() => {
+  const LS_KEY = "polycrew.fired.v1";
+  const CAP = 200;
+  function load(storage) {
+    try {
+      const a = JSON.parse(storage.getItem(LS_KEY));
+      if (Array.isArray(a)) return a.filter(x => typeof x === "string");
+    } catch (e) {}
+    return [];
+  }
+  function has(storage, wIso) { return load(storage).includes(String(wIso)); }
+  function mark(storage, wIso) {
+    const a = load(storage), w = String(wIso);
+    if (!a.includes(w)) {
+      a.push(w);
+      try { storage.setItem(LS_KEY, JSON.stringify(a.slice(-CAP))); } catch (e) {}
+    }
+    return a;
+  }
+  return { LS_KEY, load, has, mark };
+})();
+// === FIRED END ===
 
 // === PLUG START ===
 /* ---- LIVE ORDER PLUG (v7): a faithful JS port of the house
@@ -1798,13 +1889,17 @@ const PLUG = (() => {
              "X-PM-Signature": ED25519.b64(sig) };
   }
 
-  // The three gates (David's spec): a key present, the arm switch
-  // ON, and the ±$11 guard green. Paste alone never arms.
+  // The gates (David's spec + the v7.1 pause switch): a key
+  // present, the key NOT paused, the arm switch ON, and the ±$11
+  // guard green. Paste alone never arms; a paused key is treated
+  // as absent — nothing signs, nothing fires — while staying
+  // loaded in the slot.
   function gates(slot, guardStatus) {
-    return { key: KEYSLOT.present(slot), armed: !!(slot && slot.armed),
+    return { key: KEYSLOT.present(slot), paused: !!(slot && slot.paused),
+             armed: !!(slot && slot.armed),
              guard: guardStatus === "RUNNING" };
   }
-  const canFire = g => !!(g.key && g.armed && g.guard);
+  const canFire = g => !!(g.key && !g.paused && g.armed && g.guard);
 
   // CLAIM LOCK verdict: true ONLY when a well-formed claim
   // document affirmatively lists the desk's claimed windows and
@@ -1824,14 +1919,17 @@ const PLUG = (() => {
   // THE ONE FUNNEL. Every order the plug ever makes goes through
   // submit(). cfg: { slot, guard: () => status, claim: async
   // (wIso) => bool, send: async (ticket) => resp, log: (line),
-  // live: bool } — the wiring passes live = LIVE_SEND_ENABLED.
+  // live: bool, fired?: { has(wIso), mark(wIso) } } — the wiring
+  // passes live = LIVE_SEND_ENABLED. meta.opening marks a
+  // window's opening fire for the double-fire guard.
   function makeSubmitter(cfg) {
     let seq = 0;
     const sent = [];
+    const sessionFired = new Set(); // windows THIS page session opened
     async function submit(kind, path, body, meta) {
       const g = gates(cfg.slot, cfg.guard());
       if (!canFire(g)) {
-        const why = !g.key ? "no key in the slot" : !g.armed ? "plug not armed" : "guard " + cfg.guard();
+        const why = !g.key ? "no key in the slot" : g.paused ? "key paused" : !g.armed ? "plug not armed" : "guard " + cfg.guard();
         cfg.log("HELD " + kind + " — " + why);
         return { fired: false, held: true, gates: g };
       }
@@ -1843,8 +1941,27 @@ const PLUG = (() => {
           return { fired: false, held: true, claim: false };
         }
       }
+      // DOUBLE-FIRE GUARD (v7.1): an opening fire (meta.opening)
+      // for a window the persisted ledger already carries — and
+      // this page session did not open — is a reload re-entry:
+      // held, always. The session set lets the rest of the same
+      // window's opening set (the catch placements that follow
+      // the main entry in the same breath) through.
+      if (cfg.fired && meta && meta.opening && meta.windowIso &&
+          !sessionFired.has(meta.windowIso)) {
+        let already = false;
+        try { already = cfg.fired.has(meta.windowIso); } catch (e) { already = false; }
+        if (already) {
+          cfg.log("HELD " + kind + " — window " + meta.windowIso + " already fired (double-fire protection)");
+          return { fired: false, held: true, double: true };
+        }
+      }
       const headers = await signHeaders(cfg.slot, "POST", path, Date.now(), cfg.subtle);
       const ticket = { kind, method: "POST", path, body, headers };
+      if (cfg.fired && meta && meta.opening && meta.windowIso) {
+        sessionFired.add(meta.windowIso);
+        try { cfg.fired.mark(meta.windowIso); } catch (e) {}
+      }
       if (!cfg.live) {
         const id = "STUB-" + (++seq);
         cfg.log("WOULD FIRE " + kind + " POST " + path + " " + JSON.stringify(body));
@@ -1866,24 +1983,34 @@ const PLUG = (() => {
 // === PLUG END ===
 
 // === CHART START ===
-/* ---- LIVE CHART (v7, David's ask Dec 2 00:55): the current
-   5-minute window drawn as a line chart, Polymarket-style, from
-   the prices the app already fetches each tick — no new price
-   feed for the market lines. A rolling in-memory series per
-   window; on rollover the finished window's line stays on the
-   chart FAINT until the new window has data of its own. The BTC
-   spot overlay is best-effort decoration: public read-only spot
-   endpoints are tried by the wiring and any failure is silent —
-   the market-price line alone is the chart, and the board never
-   wedges on a feed. Pure logic + a draw that speaks only basic
-   canvas calls; no DOM lookups in here. ---- */
+/* ---- LIVE CHART (v7.1 chart spec, David Dec 2 01:40 EST):
+   "like any other graph made off the actual bitcoin movement…
+   no lies — the fastest data that we can pull." So the chart's
+   main line is now the actual BTC spot price on a dollar axis,
+   polled every 5 seconds (Binance, Coinbase fallback), each
+   point a real pulled price with its real timestamp. A failed
+   pull BREAKS the line (a recorded gap) — points are never
+   interpolated or invented. Terry's calls are pinned onto the
+   timeline at the moment he called (the call's own timestamp,
+   from whichever road delivered it): ▲ green for UP, ▼ red for
+   DOWN, labeled with his %. Markers persist across window
+   rollovers for the whole visible span — the last 3 windows
+   (~15 minutes) — with light ticks at the window boundaries so
+   a call reads against its window. The Polymarket odds lines
+   (Up/Down) are demoted behind a toggle, default OFF: BTC is
+   the chart now. Tap/hold or drag draws a crosshair whose
+   readout names the nearest real BTC point and any call near
+   it. Pure logic + a draw that speaks only basic canvas calls;
+   no DOM lookups, no fetching in here. ---- */
 const CHART = (() => {
   const MAXPTS = 600;
-  function newSeries() { return { wStart: null, pts: [], prev: [], btc: [] }; }
+  const SPAN_S = 900; // the visible span: the last 3 windows
+  function newSeries() { return { wStart: null, pts: [], prev: [], btc: [], calls: [] }; }
   function push(s, wStart, tSec, up, down) {
     if (s.wStart !== wStart) { // rollover: keep the old line faint
       s.prev = s.pts; s.pts = []; s.wStart = wStart;
-      s.btc = s.btc.filter(p => p.t >= wStart - 300);
+      s.btc = s.btc.filter(p => p.t >= wStart - (SPAN_S - 300));
+      s.calls = s.calls.filter(c => c.t >= wStart - (SPAN_S - 300));
     }
     if (up == null && down == null) return s;
     s.pts.push({ t: tSec - wStart, up: up != null ? up : null, down: down != null ? down : null });
@@ -1896,6 +2023,54 @@ const CHART = (() => {
     if (s.btc.length > MAXPTS) s.btc.splice(0, s.btc.length - MAXPTS);
     return s;
   }
+  function gapBtc(s, tSec) {
+    // a failed pull, recorded honestly: the line breaks here.
+    // Consecutive failures collapse into the one gap.
+    const last = s.btc[s.btc.length - 1];
+    if (last && last.px == null) return s;
+    s.btc.push({ t: tSec, px: null });
+    if (s.btc.length > MAXPTS) s.btc.splice(0, s.btc.length - MAXPTS);
+    return s;
+  }
+  function addCall(s, callSec, side, pct, wStart) {
+    // one marker per window; the FIRST arrival's call moment
+    // stands (first-arrival law), later roads don't move it.
+    if (callSec == null || !isFinite(callSec)) return s;
+    if (side !== "up" && side !== "down") return s;
+    if (s.calls.some(c => c.wStart === wStart)) return s;
+    s.calls.push({ t: callSec, side, pct: pct != null && isFinite(pct) ? pct : null, wStart });
+    s.calls.sort((a, b) => a.t - b.t);
+    const keepFrom = Math.max(s.wStart || 0, wStart || 0) - (SPAN_S - 300);
+    s.calls = s.calls.filter(c => c.t >= keepFrom);
+    return s;
+  }
+  function spanOf(s, nowSec) {
+    let t1;
+    if (s.wStart != null) t1 = s.wStart + 300;
+    else if (s.btc.length) t1 = s.btc[s.btc.length - 1].t;
+    else t1 = nowSec || 0;
+    return { t0: t1 - SPAN_S, t1 };
+  }
+  function btcAt(s, tSec, tolSec) {
+    let best = null, bestDt = Infinity;
+    for (const p of s.btc) {
+      if (p.px == null) continue;
+      const dt = Math.abs(p.t - tSec);
+      if (dt < bestDt) { bestDt = dt; best = p; }
+    }
+    return best && bestDt <= tolSec ? { t: best.t, px: best.px } : null;
+  }
+  function callNear(s, tSec, tolSec) {
+    let best = null, bestDt = Infinity;
+    for (const c of s.calls) {
+      const dt = Math.abs(c.t - tSec);
+      if (dt < bestDt) { bestDt = dt; best = c; }
+    }
+    return best && bestDt <= tolSec ? { side: best.side, pct: best.pct, t: best.t, dt: best.t - tSec } : null;
+  }
+  function readout(s, tSec) {
+    return { btc: btcAt(s, tSec, 45), call: callNear(s, tSec, 30) };
+  }
   // Public spot payload shapes (read-only, no key): Binance
   // {symbol, price:"..."} / Coinbase {data:{amount:"...", base, currency}}.
   function parseBinance(j) { const p = parseFloat(j && j.price); return isFinite(p) ? p : null; }
@@ -1903,9 +2078,9 @@ const CHART = (() => {
   function draw(ctx, s, o) {
     const w = o.w, h = o.h, pad = 6;
     ctx.clearRect(0, 0, w, h);
-    const xOf = t => pad + (Math.max(0, Math.min(300, t)) / 300) * (w - 2 * pad);
-    const yPx = v => h - pad - Math.max(0, Math.min(1, v)) * (h - 2 * pad);
-    function stroke(pts, get, color, alpha, yOf) {
+    const span = spanOf(s, o.nowSec);
+    const xOf = t => pad + ((t - span.t0) / SPAN_S) * (w - 2 * pad);
+    function stroke(pts, get, xGet, color, alpha, yOf) {
       ctx.save();
       ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1913,32 +2088,195 @@ const CHART = (() => {
       for (const p of pts) {
         const v = get(p);
         if (v == null || !isFinite(v)) { pen = false; continue; }
-        const x = xOf(p.t), y = yOf(v);
+        const x = xGet(p), y = yOf(v);
         if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
       }
       ctx.stroke();
       ctx.restore();
     }
-    // previous window, faint
-    stroke(s.prev, p => p.up, "#37c978", 0.30, yPx);
-    if (o.showDown) stroke(s.prev, p => p.down, "#ff9d8a", 0.22, yPx);
-    // BTC overlay on its own range (shape, not level)
-    if (s.wStart != null && s.btc.length > 1) {
-      const vis = s.btc.filter(p => p.t >= s.wStart && p.t <= s.wStart + 300);
-      if (vis.length > 1) {
-        let lo = Infinity, hi = -Infinity;
-        for (const p of vis) { if (p.px < lo) lo = p.px; if (p.px > hi) hi = p.px; }
-        if (hi > lo) stroke(vis.map(p => ({ t: p.t - s.wStart, px: p.px })),
-                            p => p.px, "#f5c542", 0.85, v => pad + (1 - (v - lo) / (hi - lo)) * (h - 2 * pad));
-      }
+    // window boundary ticks: light verticals every 300s
+    ctx.save();
+    ctx.globalAlpha = 0.10; ctx.fillStyle = "#ffffff";
+    for (let b = Math.ceil(span.t0 / 300) * 300; b <= span.t1; b += 300) {
+      ctx.fillRect(xOf(b) - 0.5, pad, 1, h - 2 * pad);
     }
-    // current window
-    stroke(s.pts, p => p.up, "#37c978", 1, yPx);
-    if (o.showDown) stroke(s.pts, p => p.down, "#ff9d8a", 0.9, yPx);
+    ctx.restore();
+    // the BTC range over the visible span (real points only)
+    const vis = s.btc.filter(p => p.t >= span.t0 && p.t <= span.t1);
+    const real = vis.filter(p => p.px != null);
+    let yBtc = null;
+    if (real.length) {
+      let lo = Infinity, hi = -Infinity;
+      for (const p of real) { if (p.px < lo) lo = p.px; if (p.px > hi) hi = p.px; }
+      const mid = (hi + lo) / 2, range = Math.max(hi - lo, 2);
+      lo = mid - range * 0.6; hi = mid + range * 0.6;
+      yBtc = v => pad + (1 - (v - lo) / (hi - lo)) * (h - 2 * pad);
+      ctx.save();
+      ctx.globalAlpha = 0.55; ctx.fillStyle = "#ffffff";
+      ctx.fillText("$" + Math.round(hi).toLocaleString("en-US"), pad + 2, pad + 9);
+      ctx.fillText("$" + Math.round(lo).toLocaleString("en-US"), pad + 2, h - pad - 2);
+      ctx.restore();
+    }
+    // BTC PRIMARY: the actual bitcoin line; gaps break it
+    if (yBtc && real.length > 1) stroke(vis, p => p.px, p => xOf(p.t), "#f5c542", 1, yBtc);
+    // odds lines, demoted: only behind the toggle, on their own
+    // 0–1 scale, current window + the previous one faint
+    if (o.showOdds && s.wStart != null) {
+      const yOdds = v => h - pad - Math.max(0, Math.min(1, v)) * (h - 2 * pad);
+      stroke(s.prev, p => p.up, p => xOf(s.wStart - 300 + p.t), "#37c978", 0.25, yOdds);
+      stroke(s.prev, p => p.down, p => xOf(s.wStart - 300 + p.t), "#ff9d8a", 0.18, yOdds);
+      stroke(s.pts, p => p.up, p => xOf(s.wStart + p.t), "#37c978", 0.6, yOdds);
+      stroke(s.pts, p => p.down, p => xOf(s.wStart + p.t), "#ff9d8a", 0.5, yOdds);
+    }
+    // Terry's call markers, pinned at the call moment
+    for (const c of s.calls) {
+      if (c.t < span.t0 || c.t > span.t1) continue;
+      const x = xOf(c.t);
+      const near = yBtc ? btcAt(s, c.t, 60) : null;
+      const yBase = near ? yBtc(near.px) : (c.side === "up" ? h - pad - 16 : pad + 16);
+      const up = c.side === "up";
+      ctx.save();
+      ctx.fillStyle = up ? "#37c978" : "#ff6b5e";
+      ctx.beginPath();
+      if (up) { ctx.moveTo(x, yBase - 13); ctx.lineTo(x - 6, yBase - 3); ctx.lineTo(x + 6, yBase - 3); }
+      else { ctx.moveTo(x, yBase + 13); ctx.lineTo(x - 6, yBase + 3); ctx.lineTo(x + 6, yBase + 3); }
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillText((up ? "▲ " : "▼ ") + (c.pct != null ? c.pct + "%" : ""), x + 8, up ? yBase - 4 : yBase + 10);
+      ctx.restore();
+    }
+    // crosshair (tap/hold/drag inspection)
+    if (o.crossT != null && o.crossT >= span.t0 && o.crossT <= span.t1) {
+      const x = xOf(o.crossT);
+      ctx.save();
+      ctx.globalAlpha = 0.5; ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x - 0.5, pad, 1, h - 2 * pad);
+      const near = yBtc ? btcAt(s, o.crossT, 45) : null;
+      if (near) {
+        ctx.globalAlpha = 1; ctx.fillStyle = "#f5c542";
+        ctx.beginPath();
+        ctx.arc(x, yBtc(near.px), 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
   }
-  return { newSeries, push, pushBtc, parseBinance, parseCoinbase, draw };
+  return { newSeries, push, pushBtc, gapBtc, addCall, spanOf, btcAt, callNear, readout,
+           parseBinance, parseCoinbase, draw, SPAN_S };
 })();
 // === CHART END ===
+
+// === DESK FEED START ===
+/* ---- DESK FEED (v7.1): the house desk's own published feed —
+   one small JSON document the desk leg keeps current beside this
+   app on our site (fetched by the wiring from SITE_BASE +
+   "feed.json", the same origin the app itself is served from).
+   Shape: { v, updated_at, window, terry: { called, side, pct,
+   call_ts }, lane: { bank, record_w, record_l, run_cum_pl,
+   last_window, last_status, last_profit }, prices: { up, down,
+   at } }. It is a third road for Terry's call (racing the direct
+   watch and the sealed blob), the board's price fallback when
+   gamma won't answer this browser, and — for the app lane only —
+   the plug's claim document: a window is claim-cleared when this
+   feed is fresh AND says Terry called THIS window. Pure parsing
+   and verdicts over the decoded document; the wiring fetches.
+   Tolerance law: anything missing, null, or misshapen reads as
+   absent — this block never invents a call, a price, a lane
+   figure, or a clearance. ---- */
+const DESKFEED = (() => {
+  const STALE_MS = 90000; // past 90s a read is labeled stale, never live
+  function num(x) { const n = parseFloat(x); return isFinite(n) ? n : null; }
+  function isoOf(t) { return new Date(t * 1000).toISOString().replace(/\.\d+Z$/, "Z"); }
+  function toSec(x) { // epoch s | epoch ms | numeric string | ISO -> epoch s (or null)
+    if (x == null) return null;
+    if (typeof x === "number") {
+      if (!isFinite(x)) return null;
+      return x > 1e11 ? Math.floor(x / 1000) : Math.floor(x);
+    }
+    const s = String(x).trim();
+    if (/^\d+$/.test(s)) { const n = parseInt(s, 10); return n > 1e11 ? Math.floor(n / 1000) : n; }
+    const ms = Date.parse(s);
+    return isFinite(ms) ? Math.floor(ms / 1000) : null;
+  }
+  function sideOf(x) {
+    const s = String(x || "").replace(/[^a-z]/gi, "").toLowerCase();
+    return (s === "up" || s === "down") ? s : null;
+  }
+  function parse(data) {
+    if (!data || typeof data !== "object") return null;
+    const t = (data.terry && typeof data.terry === "object") ? data.terry : {};
+    const l = (data.lane && typeof data.lane === "object") ? data.lane : {};
+    const p = (data.prices && typeof data.prices === "object") ? data.prices : {};
+    const wSec = toSec(data.window);
+    return {
+      windowSec: wSec,
+      windowIso: wSec != null ? isoOf(wSec) : null,
+      updatedSec: toSec(data.updated_at),
+      terry: { called: t.called === true, side: sideOf(t.side),
+               pct: num(t.pct), callSec: toSec(t.call_ts) },
+      lane: { bank: num(l.bank), w: num(l.record_w), l: num(l.record_l),
+              cum: num(l.run_cum_pl),
+              lastWindow: l.last_window != null ? String(l.last_window) : null,
+              lastStatus: l.last_status != null ? String(l.last_status) : null,
+              lastProfit: num(l.last_profit) },
+      prices: { up: num(p.up), down: num(p.down), atSec: toSec(p.at) }
+    };
+  }
+  function ageMs(feed, nowMs) {
+    if (!feed || feed.updatedSec == null) return null;
+    return nowMs - feed.updatedSec * 1000;
+  }
+  // Fresh = younger than the 90s line (a small negative age is a
+  // device clock a hair behind the desk's — still fresh). At or
+  // past the line the read is stale: labeled, never live, and
+  // never a claim clearance.
+  function isFresh(feed, nowMs) {
+    const a = ageMs(feed, nowMs);
+    return a != null && a < STALE_MS && a > -30000;
+  }
+  function isStale(feed, nowMs) {
+    return ageMs(feed, nowMs) != null && !isFresh(feed, nowMs);
+  }
+  // Terry's call for one window, or null: the feed must be ABOUT
+  // that window and say he called, with a readable side.
+  function callFor(feed, wStart) {
+    if (!feed || feed.terry.called !== true) return null;
+    if (feed.windowSec !== wStart) return null;
+    if (!feed.terry.side) return null;
+    return { side: feed.terry.side, pct: feed.terry.pct,
+             price: null, callSec: feed.terry.callSec };
+  }
+  // THE CLAIM VERDICT for the app lane: the desk feed IS the
+  // claim document. Cleared only when the feed is fresh AND says
+  // Terry called AND the window it names is exactly this one.
+  // Stale, mismatched, not-called, unreadable, or unfetched —
+  // every doubt stays NO-FIRE.
+  function claimCleared(feed, wIso, nowMs) {
+    if (!feed) return false;
+    if (!isFresh(feed, nowMs)) return false;
+    if (feed.terry.called !== true) return false;
+    return feed.windowIso != null && feed.windowIso === String(wIso);
+  }
+  return { STALE_MS, parse, ageMs, isFresh, isStale, callFor, claimCleared, toSec };
+})();
+// === DESK FEED END ===
+
+// === HEARTBEAT START ===
+/* ---- FRESHNESS HEARTBEAT (v7.1): the watch card's pulse line —
+   when the last data of any kind landed, and which road brought
+   it. Pure text over (last arrival ms, road, now ms); the wiring
+   stamps arrivals and re-renders every second, so David can SEE
+   the app is alive instead of trusting that it is. ---- */
+const HEARTBEAT = (() => {
+  function text(lastMs, road, nowMs) {
+    if (lastMs == null || !isFinite(lastMs)) return "no data yet — waiting for the first road to answer";
+    const s = Math.max(0, Math.floor((nowMs - lastMs) / 1000));
+    const age = s <= 1 ? "just now" : s + "s ago";
+    return "updated " + age + (road ? " · via " + road : "");
+  }
+  return { text };
+})();
+// === HEARTBEAT END ===
 
 /* ---- Terry signal: tolerant reader over the history feed's shapes.
    It NEVER invents a call: anything unreadable is "no call seen". ---- */
@@ -2046,6 +2384,30 @@ async function pollSignalBlob(wStart) {
   if (!rec) return null;                 // record names another window
   return { call: BLOBSIG.callFromRecord(rec), putTs: idx.put_ts,
            terryTs: rec.terryTs };
+}
+
+/* ---- Desk-feed road (v7.1). The desk leg publishes one small
+   JSON beside this app on our site — Terry's call, the house
+   lane's book, and the last prices the desk saw. Same origin as
+   the app itself, so this road answers browsers that Terry's
+   site or gamma won't. fetchDeskFeed never throws: a failed or
+   unreadable read is null, and every consumer treats null as
+   absence. The parsed feed is cached for the board (lane line,
+   price fallback, claim verdict) with its arrival time. ---- */
+async function fetchDeskFeed() {
+  try {
+    const f = DESKFEED.parse(await fetchJSON(SITE_BASE + "feed.json", 8000));
+    if (f) { deskFeed = f; deskFeedAt = Date.now(); deskDown = false; noteData("desk"); }
+    return f;
+  } catch (e) { deskDown = true; return null; }
+}
+async function pollDeskFeed(wStart) {
+  const f = await fetchDeskFeed();
+  if (!f) return null;
+  const call = DESKFEED.callFor(f, wStart);
+  if (!call) return null;              // not about this window, or no call in it
+  return { call: { side: call.side, pct: call.pct, price: null },
+           terryTs: call.callSec };
 }
 
 /* ---- Prices + settlement from gamma (polymarket.com BTC 5m series).
@@ -2216,10 +2578,23 @@ async function tickPrices() {
   if (t - curRound.wStart >= 300) return;
   try {
     const mkt = await gammaMarket(curRound.wStart);
-    if (mkt) { doorOk = true; manageRound(curRound, mkt, t); }
-    else { livePrice = null; }
-  } catch (e) { /* price unreachable this pass — the round stays pending */ }
+    if (mkt) { doorOk = true; wtMktMeta = { src: "gamma", atMs: Date.now() }; noteData("gamma"); manageRound(curRound, mkt, t); }
+    else { livePrice = null; deskPriceFallback(curRound.wStart, t); }
+  } catch (e) { deskPriceFallback(curRound.wStart, t); /* gamma unreachable this pass — the desk feed's last prices carry the board, labeled; the round itself stays pending on gamma truth */ }
   renderStatus();
+}
+/* Price fallback (v7.1, display only): when gamma won't answer
+   this browser, the desk feed's prices fill the board and the
+   chart — stamped with the desk read's own time and labeled
+   with their age in the watch card, never presented as a live
+   gamma read. The paper engine NEVER manages a round on these:
+   manageRound runs on gamma prices only, exactly as before. */
+function deskPriceFallback(w, t) {
+  const f = deskFeed;
+  if (!f || f.windowSec !== w || f.prices.up == null || f.prices.down == null) return;
+  wtMkt = { wStart: w, up: f.prices.up, down: f.prices.down };
+  wtMktMeta = { src: "desk", atMs: f.updatedSec != null ? f.updatedSec * 1000 : deskFeedAt };
+  CHART.push(chartSeries, w, t, f.prices.up, f.prices.down);
 }
 /* ---- receive-timing wiring (observation only). stampTiming
    records a road's arrival into the window's shared timing
@@ -2229,6 +2604,7 @@ async function tickPrices() {
    the window ends, and stamps that arrival as a timed backup.
    Neither function ever creates a round or touches a decision. ---- */
 function stampTiming(w, tm, route, refTs) {
+  noteData(route); // heartbeat: a road just delivered, whichever it was
   if (!tm || tm[route]) return;
   SIGTIME.stamp(tm, route, Date.now(), refTs);
   const rec = state.rounds.find(r => r.wStart === w);
@@ -2237,7 +2613,7 @@ function stampTiming(w, tm, route, refTs) {
 let timingPollFor = 0;
 async function completeTiming(rec, w) {
   const tm = rec.signal_timing;
-  if (!tm || (tm.direct && tm.blob)) return;
+  if (!tm || (tm.direct && tm.blob && tm.desk)) return;
   if (nowS() >= w + 300) return;       // window over — the grace is bounded by the window itself
   if (timingPollFor === w) return;     // a pass is already listening
   timingPollFor = w;
@@ -2247,6 +2623,8 @@ async function completeTiming(rec, w) {
       b => { if (b && b.call) stampTiming(w, tm, "blob", b.terryTs); }, () => {}));
     if (!tm.direct) jobs.push(pollSignal(w).then(
       c => { if (c) stampTiming(w, tm, "direct", null); }, () => {}));
+    if (!tm.desk) jobs.push(pollDeskFeed(w).then(
+      d => { if (d && d.call) stampTiming(w, tm, "desk", d.terryTs); }, () => {}));
     await Promise.all(jobs);
   } finally { if (timingPollFor === w) timingPollFor = 0; }
 }
@@ -2267,7 +2645,8 @@ async function tickSignal() {
   // app never waits for the blob when a direct call is in hand.
   // Same call either way; the round logic fires once per window
   // regardless of source, and the winning source is recorded on
-  // the round as signal_source ("direct" | "blob").
+  // the round as signal_source ("direct" | "blob"). v7.1 adds the
+  // desk feed as a third racer ("desk") under the same law.
   let call = null, src = null, blobErr = false, blobUnverifiable = false;
   // TIMING (observation only): both roads are stamped on arrival
   // into this window's signal_timing. The race below still fires
@@ -2278,6 +2657,12 @@ async function tickSignal() {
   blobRaw.then(b => { if (b && b.call) stampTiming(w, tm, "blob", b.terryTs); }, () => {});
   const directRaw = pollSignal(w);
   directRaw.then(c => { if (c) stampTiming(w, tm, "direct", null); }, () => {});
+  // DESK ROAD (v7.1): the desk feed races too — same first-
+  // arrival law, timed like every other road. It is the road
+  // that answers when Terry's own site won't answer this
+  // browser; it never gates the fast roads.
+  const deskRaw = pollDeskFeed(w);
+  deskRaw.then(d => { if (d && d.call) stampTiming(w, tm, "desk", d.terryTs); }, () => {});
   const blobP = blobRaw.then(b => {
     if (b && b.unverifiable) { blobUnverifiable = true; return null; }
     if (b && b.call) {
@@ -2290,10 +2675,17 @@ async function tickSignal() {
   const directP = directRaw.then(
     c => (c ? { call: c, source: "direct" } : null),
     e => null);
-  const won = await BLOBSIG.firstSignal([blobP, directP]);
+  const deskP = deskRaw.then(
+    d => (d && d.call ? { call: d.call, source: "desk" } : null),
+    () => null);
+  const won = await BLOBSIG.firstSignal([blobP, directP, deskP]);
   if (won) { call = won.call; src = won.source; }
   if (call) {
-      signalState = src === "blob" ? "blob" : "live";
+      // CHART MARKER (v7.1 chart spec): pin the winning call on
+      // the timeline at ITS OWN moment (callSec, carried by
+      // every road), whichever road won the race.
+      CHART.addCall(chartSeries, call.callSec, call.side, call.pct, w);
+      signalState = src === "blob" ? "blob" : src === "desk" ? "desk" : "live";
       let entry = call.price;
       if (entry == null) {
         try { const mkt = await gammaMarket(w); if (mkt) entry = sidePrice(mkt, call.side); } catch (e) {}
@@ -2345,6 +2737,55 @@ async function tickDoor() {
   catch (e) { doorOk = false; }
   renderStatus();
 }
+/* Desk tick (v7.1, every 15s): refresh the cached feed, fill
+   the board's prices from it when gamma hasn't spoken for this
+   window (labeled, with their age — see renderWatchTop), and
+   repaint the house-lane line. The signal race fetches its own
+   copy; this tick is the board's. */
+async function tickDesk() {
+  const f = await fetchDeskFeed();
+  if (f) {
+    // the desk feed's call also pins a chart marker — at the
+    // feed's own call_ts, never at our arrival time — so a call
+    // the app slept through still lands on its true moment.
+    if (f.terry.called && f.terry.callSec != null && f.windowSec != null) {
+      CHART.addCall(chartSeries, f.terry.callSec, f.terry.side, f.terry.pct, f.windowSec);
+    }
+    const t = nowS(), w = winStartOf(t);
+    if (f.windowSec === w && f.prices.up != null && f.prices.down != null &&
+        (!wtMkt || wtMkt.wStart !== w || wtMktMeta.src === "desk")) {
+      wtMkt = { wStart: w, up: f.prices.up, down: f.prices.down };
+      wtMktMeta = { src: "desk", atMs: f.updatedSec != null ? f.updatedSec * 1000 : deskFeedAt };
+      CHART.push(chartSeries, w, t, f.prices.up, f.prices.down);
+    }
+  }
+  renderLane();
+  renderWatchTop();
+}
+function renderLane() {
+  const el = $("wtLane");
+  if (!el) return;
+  if (!deskFeed) {
+    el.textContent = deskDown
+      ? "House lane (desk feed): unreachable from this browser"
+      : "House lane (desk feed): waiting for the first read…";
+    return;
+  }
+  const l = deskFeed.lane, parts = [];
+  if (l.bank != null) parts.push("bank $" + l.bank.toFixed(2));
+  if (l.w != null && l.l != null) parts.push(Math.round(l.w) + "W–" + Math.round(l.l) + "L");
+  if (l.cum != null) parts.push("run " + (l.cum < 0 ? "-$" : "+$") + Math.abs(l.cum).toFixed(2));
+  if (l.lastStatus) parts.push("last " + (l.lastWindow || "") + " " + l.lastStatus +
+    (l.lastProfit != null ? " " + (l.lastProfit < 0 ? "-$" : "+$") + Math.abs(l.lastProfit).toFixed(2) : ""));
+  let txt = "House lane (desk feed): " + (parts.length ? parts.join(" · ") : "no lane state in this read");
+  if (!DESKFEED.isFresh(deskFeed, Date.now())) {
+    const a = DESKFEED.ageMs(deskFeed, Date.now());
+    txt += a != null
+      ? " · ⚠ STALE — this read is " + Math.max(0, Math.round(a / 1000)) + "s old, not live"
+      : " · ⚠ no timestamp on this read — not presented as live";
+  }
+  el.textContent = txt;
+}
 /* WATCH TOP wiring (display only): reads the last prices the
    engine fetched for this window (wtMkt, stashed by manageRound)
    and this window's round record; never fetches, never decides. */
@@ -2359,6 +2800,14 @@ function renderWatchTop() {
   $("wtUp").textContent = b.upTxt;
   $("wtDown").textContent = b.downTxt;
   $("wtStory").textContent = b.story;
+  const pxNote = $("wtPxNote");
+  if (pxNote) {
+    if (mkt && wtMktMeta.src === "desk") {
+      const a = wtMktMeta.atMs != null ? Math.max(0, Math.round((Date.now() - wtMktMeta.atMs) / 1000)) : null;
+      pxNote.textContent = "prices via the desk feed" + (a != null ? " · " + a + "s old" : "") +
+                           " — labeled, not a live gamma read";
+    } else pxNote.textContent = "";
+  }
   if (b.pop) {
     $("wtPop").classList.remove("hidden");
     $("wtWaiting").classList.add("hidden");
@@ -2383,6 +2832,8 @@ function tickClock() {
     $("curDecision").textContent = "—";
     $("curPrice").textContent = "—";
   }
+  const beat = $("wtBeat");
+  if (beat) beat.textContent = HEARTBEAT.text(lastDataAt, lastDataRoad, Date.now());
   renderWatchTop();
   renderPlug();
 }
@@ -2391,6 +2842,7 @@ function renderStatus() {
   $("stSignal").innerHTML = signalState === "blob" ? '<span class="ok">blob ✔ sealed' + (blobSealedLabel ? " " + blobSealedLabel : "") + "</span>"
     : signalState === "blob-down" ? '<span class="warn">blob unreachable — trying direct</span>'
     : signalState === "blob-unverifiable" ? '<span class="warn">blob can’t be verified in this opening mode — trying direct</span>'
+    : signalState === "desk" ? '<span class="ok">desk feed ✔</span>'
     : signalState === "live" ? '<span class="ok">live</span>'
     : signalState === "unreachable from this browser" ? '<span class="bad">unreachable from this browser</span>'
     : '<span class="warn">' + signalState + "</span>";
@@ -2428,14 +2880,30 @@ function render() {
     return '<div class="round">' + head + "<br>" + body + "</div>";
   }).join("");
 }
+function requestWakeLock() {
+  if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { wakeLock = w; }).catch(() => {});
+}
 function startLoop() {
   for (const id of timers) clearInterval(id);
   timers = [ setInterval(tickClock, 1000), setInterval(tickSignal, 15000),
              setInterval(tickPrices, 10000), setInterval(tickSettle, 20000),
-             setInterval(tickDoor, 60000), setInterval(tickSpot, 15000) ];
-  tickClock(); tickSignal(); tickDoor(); tickSpot();
-  if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { wakeLock = w; }).catch(() => {});
+             setInterval(tickDoor, 60000), setInterval(tickSpot, 5000),
+             setInterval(tickDesk, 15000) ];
+  tickClock(); tickSignal(); tickDoor(); tickSpot(); tickDesk();
+  requestWakeLock();
 }
+/* FOREGROUND CATCH-UP (v7.1): a phone browser throttles or
+   freezes timers while the app sits in the background, and the
+   wake lock dies with the tab. The moment the app comes back to
+   the foreground, every road re-reads at once — no waiting out
+   an interval with a stale board — and the wake lock is
+   re-acquired. */
+function onVisibility() {
+  if (document.visibilityState !== "visible") return;
+  requestWakeLock();
+  tickDesk(); tickSignal(); tickPrices(); tickDoor(); tickSpot();
+}
+document.addEventListener("visibilitychange", onVisibility);
 $("restartBtn").addEventListener("click", () => {
   startLoop();
   $("statusLine").innerHTML = '<span class="ok">Engine restarted clean ✔</span> — model, bank record and vault untouched. The loop is running.';
@@ -2510,8 +2978,7 @@ $("replaceModelBtn").addEventListener("click", () => {
 const plugSlot = KEYSLOT.empty();
 const plugLines = [];
 const plugLedger = {};   // wStart -> the plug's own order ledger
-let plugClaimCache = {}; // window ISO -> Promise<boolean>
-const LS_CLAIM_URL = "polycrew.claim.url";
+let plugClaimCache = {}; // window ISO -> { at, ok } verdict cache
 const chartSeries = CHART.newSeries();
 let btcSpot = null;
 const SPOT_URLS = [
@@ -2525,23 +2992,23 @@ function plugLogLine(line) {
   if (el) el.innerHTML = plugLines.map(l => '<div class="round">' + String(l).replace(/</g, "&lt;") + "</div>").join("");
   if (typeof console !== "undefined") console.log("[plug] " + line);
 }
-function claimUrl() {
-  try { const u = localStorage.getItem(LS_CLAIM_URL); if (u) return u; } catch (e) {}
-  return SITE_BASE + "claim.json";
-}
-function plugClaim(wIso) {
-  // The desk's published claim signal: a JSON document listing
-  // the windows the house lanes have already claimed. Anything
-  // short of a well-formed document that affirmatively leaves
-  // this window out — unreachable, malformed, or listed — means
-  // NOT confirmed unclaimed, and the plug does not fire.
-  if (!plugClaimCache[wIso]) {
-    plugClaimCache[wIso] = (async () => {
-      try { return PLUG.claimVerdict(await fetchJSON(claimUrl(), 6000), wIso); }
-      catch (e) { return false; }
-    })();
-  }
-  return plugClaimCache[wIso];
+async function plugClaim(wIso) {
+  // THE CLAIM, for the app lane (v7.1, David confirmed Dec 2
+  // 01:30 EST): the desk feed IS the claim document. A window is
+  // claim-cleared for the app when the feed is fresh (<90s) AND
+  // says Terry called AND the window it names is exactly this
+  // one. Any doubt — stale feed, window mismatch, called not
+  // true, fetch failure — stays NO-FIRE. A cleared verdict
+  // sticks for the window; a refused one is retried after 10s,
+  // because the desk may publish the call a breath after another
+  // road delivered it here.
+  const c = plugClaimCache[wIso];
+  if (c && (c.ok || Date.now() - c.at < 10000)) return c.ok;
+  let ok = false;
+  try { ok = DESKFEED.claimCleared(await fetchDeskFeed(), wIso, Date.now()); }
+  catch (e) { ok = false; }
+  plugClaimCache[wIso] = { at: Date.now(), ok };
+  return ok;
 }
 // The real send — defined for the day the switch is flipped in
 // code, and unreachable until then: the funnel only calls it on
@@ -2556,7 +3023,9 @@ async function plugSend(ticket) {
 const plugSubmitter = PLUG.makeSubmitter({
   slot: plugSlot, guard: () => (state ? state.guard : "RUNNING"),
   claim: plugClaim, send: plugSend, log: plugLogLine,
-  live: PLUG.LIVE_SEND_ENABLED
+  live: PLUG.LIVE_SEND_ENABLED,
+  fired: { has: wIso => FIRED.has(localStorage, wIso),
+           mark: wIso => FIRED.mark(localStorage, wIso) }
 });
 function plugLedgerFor(r) {
   if (!plugLedger[r.wStart]) plugLedger[r.wStart] = {
@@ -2564,8 +3033,8 @@ function plugLedgerFor(r) {
     dips: {}, dipTicket: {}, exit: false };
   return plugLedger[r.wStart];
 }
-async function plugFire(kind, path, body, r) {
-  try { return await plugSubmitter.submit(kind, path, body, { windowIso: r.window }); }
+async function plugFire(kind, path, body, r, opening) {
+  try { return await plugSubmitter.submit(kind, path, body, { windowIso: r.window, opening: !!opening }); }
   catch (e) { plugLogLine("HELD " + kind + " — plug error: " + e.message); return null; }
 }
 window.PLUW = {
@@ -2574,14 +3043,14 @@ window.PLUW = {
     if (!L.main) {
       L.main = "pending";
       plugFire("MAIN BUY " + r.side.toUpperCase(), PLUG.ORDERS_PATH,
-               PLUG.buyParams(slug, r.side, r.entry, r.stake), r)
+               PLUG.buyParams(slug, r.side, r.entry, r.stake), r, true)
         .then(res => { if (res && res.id) L.main = res.id; });
     }
     for (const c of r.catches) {
       if (L.catches[c.tier]) continue;
       L.catches[c.tier] = "pending";
       plugFire("CATCH BUY @" + c.tier, PLUG.ORDERS_PATH,
-               PLUG.catchBuyParams(slug, r.side, c.tier, c.stake), r)
+               PLUG.catchBuyParams(slug, r.side, c.tier, c.stake), r, true)
         .then(res => { if (res && res.id) L.catches[c.tier] = res.id; });
     }
     renderPlug();
@@ -2649,20 +3118,30 @@ function renderPlug() {
   const g = PLUG.gates(plugSlot, state ? state.guard : "RUNNING");
   el.innerHTML = !g.key ? "no key in the slot — watching on paper"
     : (plugSlot.keep ? "key kept on this phone" : "key in memory only") +
+      (g.paused ? ' · <span class="warn">key paused</span> — the plug treats it as absent' : "") +
       " · " + (g.armed ? '<span class="ok">ARMED</span>' : "not armed") +
       " · guard " + (g.guard ? '<span class="ok">RUNNING</span>' : gs) +
       " · STUB — sends nothing";
   const arm = $("plugArm"); if (arm) arm.checked = !!plugSlot.armed;
   const keep = $("plugKeep"); if (keep) keep.checked = !!plugSlot.keep;
+  const pz = $("plugPause"); if (pz) pz.checked = !!plugSlot.paused;
 }
 $("plugLoadBtn").addEventListener("click", () => {
   const id = $("plugKeyId").value.trim(), sec = $("plugSecret").value.trim();
   if (!id || !sec) { plugLogLine("Load refused — both the Key ID and the Secret Key are needed."); return; }
   plugSlot.keyId = id; plugSlot.secret = sec;
   plugSlot.keep = !!$("plugKeep").checked;
+  plugSlot.paused = false; // a fresh paste starts ACTIVE (David's default)
   KEYSLOT.persist(localStorage, plugSlot);
   $("plugKeyId").value = ""; $("plugSecret").value = "";
-  plugLogLine("Key loaded into the slot (" + (plugSlot.keep ? "kept on this phone" : "memory only — gone when the app closes") + "). Pasting is not arming.");
+  plugLogLine("Key loaded into the slot (" + (plugSlot.keep ? "kept on this phone" : "memory only — gone when the app closes") + "), active — not paused. Pasting is not arming.");
+  renderPlug();
+});
+$("plugPause").addEventListener("change", e => {
+  plugSlot.paused = !!e.target.checked;
+  plugLogLine(plugSlot.paused
+    ? "Key PAUSED — the plug treats it as absent: nothing signs, nothing fires. The key stays loaded; uncheck to make it active again."
+    : "Key ACTIVE again — the plug can fire when armed and the guard is green (stub: WOULD FIRE only, nothing is sent).");
   renderPlug();
 });
 $("plugForgetBtn").addEventListener("click", () => {
@@ -2684,28 +3163,79 @@ $("plugArm").addEventListener("change", e => {
 });
 (function plugBoot() { // restore a kept key — the person's own earlier choice
   const stored = KEYSLOT.loadStored(localStorage);
-  if (stored) { plugSlot.keyId = stored.keyId; plugSlot.secret = stored.secret; plugSlot.keep = true; }
+  if (stored) {
+    plugSlot.keyId = stored.keyId; plugSlot.secret = stored.secret; plugSlot.keep = true;
+    // v7.1 safe default: a kept key reloads PAUSED as well as
+    // disarmed (v7 reloaded it active-but-disarmed). A reload is
+    // a cold start, often unattended; making the person unpause
+    // AND arm is two deliberate taps between a stored key and
+    // any fire. The pause is session state — it is never stored.
+    plugSlot.paused = true;
+    plugLogLine("Kept key reloaded — PAUSED and disarmed (the safe default). Uncheck KEY PAUSE and switch ARM on when you want it live.");
+  }
   renderPlug();
 })();
-/* ---- chart wiring: BTC spot is decoration, failure-silent ---- */
+/* ---- chart wiring (v7.1 chart spec): BTC spot is the chart's
+   primary line, polled every 5s, Binance -> Coinbase, failure-
+   silent — but a total failure is recorded as a GAP in the
+   series, so the line breaks honestly instead of bridging over
+   missing data with an invented slope. ---- */
 async function tickSpot() {
   for (const src of SPOT_URLS) {
     try {
       const px = src.parse(await fetchJSON(src.url, 6000));
-      if (px != null) { btcSpot = px; CHART.pushBtc(chartSeries, nowS(), px); return; }
-    } catch (e) { /* silent — the market line alone is the chart */ }
+      if (px != null) { btcSpot = px; CHART.pushBtc(chartSeries, nowS(), px); noteData("spot"); return; }
+    } catch (e) { /* silent — try the next source */ }
   }
+  CHART.gapBtc(chartSeries, nowS()); // both sources failed: break the line, invent nothing
 }
+let chartCrossT = null;
 function drawChart() {
   const cv = $("wtChart");
   if (!cv || !cv.getContext) return;
   const ctx = cv.getContext("2d");
   if (!ctx) return;
-  CHART.draw(ctx, chartSeries, { w: cv.width, h: cv.height,
-             showDown: !!($("wtShowDown") && $("wtShowDown").checked) });
+  CHART.draw(ctx, chartSeries, { w: cv.width, h: cv.height, nowSec: nowS(),
+             showOdds: !!($("wtShowOdds") && $("wtShowOdds").checked),
+             crossT: chartCrossT });
   $("wtBtc").textContent = btcSpot == null ? "—"
     : "$" + btcSpot.toLocaleString("en-US", { maximumFractionDigits: 0 });
 }
+/* crosshair: tap/hold (touch) or drag (mouse) inspects a point —
+   the readout names the nearest REAL pulled BTC price and any
+   Terry call near that moment. Nothing is interpolated. */
+(function chartPointer() {
+  const cv = $("wtChart");
+  if (!cv || !cv.addEventListener) return;
+  let down = false;
+  const inspect = e => {
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width) return;
+    const span = CHART.spanOf(chartSeries, nowS());
+    const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    chartCrossT = span.t0 + frac * CHART.SPAN_S;
+    const r = CHART.readout(chartSeries, chartCrossT);
+    const el = $("wtCross");
+    if (el) {
+      if (!r.btc && !r.call) {
+        el.textContent = "No pulled data at that point — the chart only shows real pulls, and gaps stay gaps.";
+      } else {
+        let out = "";
+        if (r.btc) out += "BTC $" + r.btc.px.toLocaleString("en-US", { maximumFractionDigits: 0 }) +
+                          " · pulled at " + new Date(r.btc.t * 1000).toISOString().slice(11, 19) + " UTC";
+        if (r.call) out += (out ? " · " : "") + "Terry called " + r.call.side.toUpperCase() +
+                           (r.call.pct != null ? " " + r.call.pct + "%" : "") + " · " +
+                           Math.abs(Math.round(r.call.dt)) + "s " + (r.call.dt <= 0 ? "before" : "after") + " this point";
+        el.textContent = out;
+      }
+    }
+    drawChart();
+  };
+  cv.addEventListener("pointerdown", e => { down = true; inspect(e); });
+  cv.addEventListener("pointermove", e => { if (down) inspect(e); });
+  cv.addEventListener("pointerup", () => { down = false; });
+  cv.addEventListener("pointercancel", () => { down = false; });
+})();
 
 /* ---- boot ---- */
 (function boot() {
@@ -2916,6 +3446,7 @@ function kaStartLoop() {
   if (!AC) return false;
   kaStopLoop();
   kaCtx = new AC();
+  if (kaCtx.state === "suspended") kaCtx.resume().catch(() => {});
   kaMaster = kaCtx.createGain(); kaMaster.gain.value = kaVol();
   const filt = kaCtx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 850;
   kaMaster.connect(filt); filt.connect(kaCtx.destination);
@@ -2996,6 +3527,14 @@ function kaEnable() {
   $ka("keepAliveBtn").textContent = "🎵 Keep-alive music: ON";
   kaRequestLock();
   kaPlay();
+  // honesty check (v7.1): an ON face must be earned — if the
+  // browser is still holding the sound back a moment later
+  // (autoplay rules), the card says so instead of claiming play.
+  setTimeout(() => {
+    if (!kaOn) return;
+    const sounding = kaSource === "loop" ? !!(kaCtx && kaCtx.state === "running") : !kaAudio.paused;
+    if (!sounding) kaState("The browser is holding the sound back — tap the button once more and it will start.");
+  }, 1500);
 }
 function kaDisable() {
   kaOn = false;
@@ -3048,6 +3587,16 @@ if ("mediaSession" in navigator) {
     navigator.mediaSession.setActionHandler("pause", () => { if (kaOn) kaDisable(); });
   } catch (e) {}
 }
+
+/* ---- boot honesty (v7.1): keep-alive sound can only start
+   from a tap (the browser's autoplay rule), so until David taps,
+   the control wears the tap state — plainly NOT running — and
+   never an ON face it hasn't earned. ---- */
+(function kaBootState() {
+  if (kaOn) return;
+  $ka("keepAliveBtn").textContent = "🎵 Tap to keep me alive";
+  kaState("Keep-alive is NOT running yet — a browser only lets sound start after a tap. Tap the button and the music holds the phone awake while the engine watches.");
+})();
 </script>
 
 <script>
@@ -3104,7 +3653,7 @@ if ("mediaSession" in navigator) {
 </script>
 <script>
 /* PHONE SOVEREIGNTY: register the code-shell service worker
-   (app-sw.v7.js, deployed beside this page; cache polycrew-v7).
+   (app-sw.v7.1.js, deployed beside this page; cache polycrew-v7.1).
    After the first load, the phone's own cached copy boots the
    app — the site is only the shelf. Guarded exactly like the
    vault: secure contexts only, and any failure is silent — the
@@ -3112,7 +3661,7 @@ if ("mediaSession" in navigator) {
    it has no crypto.) */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("app-sw.v7.js").catch(function () {});
+    navigator.serviceWorker.register("app-sw.v7.1.js").catch(function () {});
   });
 }
 </script>
