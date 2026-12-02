@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<title>Poly Crew — STACK-2 Engine (Phone) v7.3</title>
+<title>Poly Crew — STACK-2 Engine (Phone) v7.3.1</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -117,8 +117,8 @@
 <body>
 <main>
   <h1>🌊 Poly Crew — Phone Engine</h1>
-  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3</p>
-  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes Terry's call, the lane's book and its prices beside this app, so the board fills even when Terry's own site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
+  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3.1</p>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes Terry's call, the lane's book and its prices beside this app, so the board fills even when Terry's own site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. v7.3.1 fixes the three things the first live night found: settled rounds now settle on the book (a closed market is read through gamma's events road when its markets index has already dropped it, so RUN FULL ENGINE unlocks the way it should), My Tickets reads the venue's open-orders path (the old read path only takes orders placed, never read — the venue answered it 501), and the keep-alive player leads with the network page's own built player songs — the site's hosted files, in its order — with the live radio stream next and the built-in loop last. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
 
   <div class="card" id="watchCard">
     <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
@@ -280,7 +280,7 @@
     <label for="kaRadioUrl">Kodakai Network Radio stream URL</label>
     <input type="text" id="kaRadioUrl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Blank = the house default stream">
     <button id="kaRadioSave" type="button" class="secondary">Save radio URL</button>
-    <p class="sub">The radio is the keep-alive default; your picked songs are next; the built-in loop is last. If a source can't be reached, the player falls back to the next one — and says so, never sits silent claiming to play.</p>
+    <p class="sub">The network page's own player songs are the keep-alive default — they play straight from the site, in its order; the live radio stream is next, then your picked songs; the built-in loop is last. If a source can't be reached, the player falls back to the next one — and says so, never sits silent claiming to play.</p>
   </div>
 
   <div class="card">
@@ -290,7 +290,7 @@
 
   <p class="sub">Honesty rules, same as the crew prompt: losses print at full size, no round is called won or lost before settlement data says so, and if the signal or the price cannot be reached from this browser the page says so plainly — it never invents a call or a price.</p>
 
-  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3 · shell polycrew-v7.3</p>
+  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3.1 · shell polycrew-v7.3.1</p>
 </main>
 
 <script>
@@ -2029,7 +2029,13 @@ const MODES = (() => {
    window. Pure logic — the wiring injects the fetch. ---- */
 const ACCT = (() => {
   const BALANCES_PATH = "/v1/account/balances";
-  const ORDERS_PATH = "/v1/orders";
+  // v7.3.1 fix: the read path is /v1/orders/open (the SDK's
+  // orders.list path). Bare /v1/orders only accepts order
+  // placement at the venue — a signed GET on it answers
+  // HTTP 501, which is why My Tickets failed while balances
+  // read fine. This is the READ path only; the plug's own
+  // create path (/v1/orders) is unchanged.
+  const ORDERS_PATH = "/v1/orders/open";
   const POSITIONS_PATH = "/v1/portfolio/positions";
   const num = x => {
     if (x == null) return null;
@@ -2666,8 +2672,8 @@ const HEARTBEAT = (() => {
    build — the name on the screen IS the build that is running.
    Pure: tests pin the strings to the constant. ---- */
 const APPVER = (() => {
-  const VERSION = "v7.3";
-  const SHELL = "polycrew-v7.3";
+  const VERSION = "v7.3.1";
+  const SHELL = "polycrew-v7.3.1";
   function stamp() { return "Poly Crew app " + VERSION; }
   function foot() { return "build " + VERSION + " · shell " + SHELL; }
   return { VERSION, SHELL, stamp, foot };
@@ -2853,11 +2859,35 @@ async function pollDeskFeed(wStart) {
 }
 
 /* ---- Prices + settlement from gamma (polymarket.com BTC 5m series).
-   Defensive: any failure returns null and the UI says so. ---- */
+   Defensive: any failure returns null and the UI says so.
+   v7.3.1: the market lookup tries the markets index first
+   (the live window's road, unchanged); when that index has
+   no market for the slug — closed 5m markets fall out of it,
+   which left settled rounds "pending" forever and the full
+   engine locked — the SAME slug is asked of the events
+   endpoint, whose first market is the same market (verified
+   against the venue: closed=true, outcomePrices ["1","0"]).
+   If both roads fail outright, the first failure still
+   throws, exactly as the single road did before. ---- */
+async function gammaFirstMarket(slug) {
+  let firstErr = null;
+  try {
+    const arr = await fetchJSON(GAMMA_BASE + "/markets?slug=" + encodeURIComponent(slug), 12000);
+    const m = Array.isArray(arr) ? arr[0] : null;
+    if (m) return m;
+  } catch (e) { firstErr = e; }
+  try {
+    const evs = await fetchJSON(GAMMA_BASE + "/events?slug=" + encodeURIComponent(slug), 12000);
+    const ev = Array.isArray(evs) ? evs[0] : null;
+    const ms = ev && Array.isArray(ev.markets) ? ev.markets : [];
+    if (ms[0]) return ms[0];
+  } catch (e) { if (!firstErr) firstErr = e; }
+  if (firstErr) throw firstErr;
+  return null;
+}
 async function gammaMarket(wStart) {
   const slug = "btc-updown-5m-" + wStart;
-  const arr = await fetchJSON(GAMMA_BASE + "/markets?slug=" + encodeURIComponent(slug), 12000);
-  const m = Array.isArray(arr) ? arr[0] : null;
+  const m = await gammaFirstMarket(slug);
   if (!m) return null;
   let prices = [];
   try { prices = JSON.parse(m.outcomePrices || "[]").map(Number); } catch (e) {}
@@ -4136,13 +4166,17 @@ refreshVaultUI();
 /* ================= KEEP-ALIVE MUSIC (v3) =================
    David's stealth mode: while keep-alive is ON the phone sees a
    music player (lock screen / Now Playing included) and the engine
-   keeps washing data underneath. Source order: (1) Kodakai Network
-   Radio — the same stream the network page player plays
-   (https://radio.gamemaster.quest/koda-kai), overridable below and
-   stored on this device only; (2) songs picked from this phone
-   (object URLs, this session only); (3) a soft chord-pad loop
-   generated in this page with WebAudio — no files, no streaming.
-   A source that fails falls back to the next, and the page says so. */
+   keeps washing data underneath. Source order: (1) the network
+   page's own built player list — the songs hosted as files on
+   the site itself (v7.3.1, David's word: play the player built
+   at arcade.highscores.live/network/), in that page's order,
+   looping; (2) Kodakai Network Radio — the live stream
+   (https://radio.gamemaster.quest/koda-kai), overridable below
+   and stored on this device only; (3) songs picked from this
+   phone (object URLs, this session only); (4) a soft chord-pad
+   loop generated in this page with WebAudio — no files, no
+   streaming. A source that fails falls back to the next, and
+   the page says so. */
 // === KEEP-ALIVE START ===
 const KEEPALIVE = (() => {
   const LS_RADIO = "polycrew.radio.stream_url";
@@ -4153,20 +4187,80 @@ const KEEPALIVE = (() => {
   const LOOP_TITLE = "Poly Crew — Keep-Alive Mix";
   const ARTIST = "Koda Kai Network";
   const ALBUM = "Poly Crew";
-  // the source ladder: radio beats picked songs beats the loop
-  function pickSource(radioUrl, trackCount) {
+  // v7.3.1 (David, Dec 2 02:45 EST): the player built into
+  // the network page (https://arcade.highscores.live/network/)
+  // plays songs hosted as files on the site itself — so it
+  // answers even while the radio's tunnel stream is down.
+  // Those songs, in that page's own order, are now this
+  // player's FIRST source. The list was read off the served
+  // /network/ page at build time; the page itself is never
+  // embedded — the app plays the song files directly.
+  const NETWORK_PAGE = "https://arcade.highscores.live/network/";
+  const PLAYLIST_TITLE = "Koda Kai Network — Site Player";
+  const PLAYLIST = [
+    "https://arcade.highscores.live/network/assets/h-d94090ea618fa606.mp3",
+    "https://arcade.highscores.live/network/assets/h-5c0e07916e49596f.mp3",
+    "https://arcade.highscores.live/network/assets/h-396c80551c3b8112.mp3",
+    "https://arcade.highscores.live/network/assets/h-774fc6d878a7a1f5.mp3",
+    "https://arcade.highscores.live/network/assets/h-5f74ad2a700dee15.mp3",
+    "https://arcade.highscores.live/network/assets/h-ad7a588ab21cd651.mp3",
+    "https://arcade.highscores.live/network/assets/h-728a8a3a0568c465.mp3",
+    "https://arcade.highscores.live/network/assets/h-e20e043c3577b02f.mp3",
+    "https://arcade.highscores.live/network/assets/h-9403beee61ba1c6b.mp3",
+    "https://arcade.highscores.live/network/assets/h-beb0e2e377df157c.mp3",
+    "https://arcade.highscores.live/network/assets/h-8f5ae4262f7792cd.mp3",
+    "https://arcade.highscores.live/network/assets/h-6baff9273219ef5f.mp3",
+    "https://arcade.highscores.live/network/assets/h-354296c771bdec6b.mp3",
+    "https://arcade.highscores.live/network/assets/h-d25164e2686e5e4e.mp3",
+    "https://arcade.highscores.live/network/assets/h-9444952b5347383b.mp3",
+    "https://arcade.highscores.live/network/assets/h-96d5aaaca0a5862b.mp3",
+    "https://arcade.highscores.live/network/assets/h-4b6f8de7f2c6b76b.mp3",
+    "https://arcade.highscores.live/network/assets/h-f3504e9e28040161.mp3",
+    "https://arcade.highscores.live/network/assets/h-b4a73cf8f910315d.mp3",
+    "https://arcade.highscores.live/network/assets/h-5d8de5666a848dd9.mp3",
+    "https://arcade.highscores.live/network/assets/h-063c6b0641553b40.mp3",
+    "https://arcade.highscores.live/network/assets/h-57a48c15aad8d402.mp3",
+    "https://arcade.highscores.live/network/assets/h-b75f2ee65158d110.mp3",
+    "https://arcade.highscores.live/network/assets/h-04d48f76999fd1b4.mp3",
+    "https://arcade.highscores.live/network/assets/h-3922d519b43c26f1.mp3",
+    "https://arcade.highscores.live/network/assets/h-fb66ec9a39541491.mp3",
+    "https://arcade.highscores.live/network/assets/h-4a2531fb338faa35.mp3",
+    "https://arcade.highscores.live/network/assets/h-0425388d62d53bac.mp3",
+    "https://arcade.highscores.live/network/assets/h-722dd9282a868659.mp3",
+    "https://arcade.highscores.live/network/assets/h-f5e14828732f5dc7.mp3",
+    "https://arcade.highscores.live/network/assets/h-18b1674af31cd16f.mp3",
+    "https://arcade.highscores.live/network/assets/h-a02667cdb9a27238.mp3",
+    "https://arcade.highscores.live/network/assets/h-f994de8fcb789b26.mp3",
+    "https://arcade.highscores.live/network/assets/h-afa522ad5f7b7b11.mp3",
+    "https://arcade.highscores.live/network/assets/h-0d9bf0d29d54ecbe.mp3",
+    "https://arcade.highscores.live/network/assets/h-d83433dd16f72993.mp3",
+    "https://arcade.highscores.live/network/assets/h-b5aaa21ce664bf6c.mp3",
+    "https://arcade.highscores.live/network/assets/h-7cb7376bc5340f7f.mp3",
+    "https://arcade.highscores.live/network/assets/h-5c03cbf9ba355606.mp3",
+    "https://arcade.highscores.live/network/assets/h-254f69bef82aa804.mp3",
+    "https://arcade.highscores.live/network/assets/h-58882e32b890d538.mp3",
+    "https://arcade.highscores.live/network/assets/h-3373b09b68fb7d6d.mp3",
+    "https://arcade.highscores.live/network/assets/h-6224234ef46eba2e.mp3",
+    "https://arcade.highscores.live/network/assets/h-2b255785fe5c61c5.mp3"
+  ];
+  // the source ladder: the site player's songs beat the
+  // radio stream beats picked songs beats the loop
+  function pickSource(playlistCount, radioUrl, trackCount) {
+    if (playlistCount > 0) return "playlist";
     if (radioUrl) return "radio";
     if (trackCount > 0) return "files";
     return "loop";
   }
   return { LS_RADIO, LS_VOL, DEFAULT_RADIO_URL, DEFAULT_VOLUME,
-           RADIO_TITLE, LOOP_TITLE, ARTIST, ALBUM, pickSource };
+           RADIO_TITLE, LOOP_TITLE, ARTIST, ALBUM,
+           NETWORK_PAGE, PLAYLIST_TITLE, PLAYLIST, pickSource };
 })();
 // === KEEP-ALIVE END ===
 
 const $ka = id => document.getElementById(id);
 let kaOn = false, kaSource = null, kaLock = null, kaFallbackBusy = false;
 let kaTracks = [], kaIdx = 0;
+let kaNetIdx = 0, kaNetFails = 0; // v7.3.1: site-player position + consecutive failures
 let kaCtx = null, kaMaster = null, kaChordTimer = null;
 const kaAudio = new Audio();
 kaAudio.preload = "none";
@@ -4252,6 +4346,18 @@ function kaPlayFiles(reason) {
   kaState(reason || "Playing your songs from this phone.");
   kaAudio.play().catch(() => kaFallback("That song wouldn't play."));
 }
+function kaPlayPlaylist(reason) {
+  if (!KEEPALIVE.PLAYLIST.length) { kaPlayRadio(reason); return; }
+  kaSource = "playlist";
+  const n = KEEPALIVE.PLAYLIST.length;
+  kaAudio.src = KEEPALIVE.PLAYLIST[kaNetIdx % n];
+  kaAudio.volume = kaVol();
+  const title = KEEPALIVE.PLAYLIST_TITLE + " — song " + ((kaNetIdx % n) + 1) + " of " + n;
+  $ka("kaNow").textContent = title;
+  kaSession(title, "playing");
+  kaState(reason || "Playing the site player's songs…");
+  kaAudio.play().catch(() => kaFallback("That song wouldn't play."));
+}
 function kaPlayRadio(reason) {
   kaSource = "radio";
   kaAudio.src = kaRadioUrl();
@@ -4265,7 +4371,14 @@ function kaFallback(why) {
   if (!kaOn || kaFallbackBusy) return;
   kaFallbackBusy = true;
   setTimeout(() => { kaFallbackBusy = false; }, 400);
-  if (kaSource === "radio") {
+  if (kaSource === "playlist") {
+    kaNetFails++;
+    kaNetIdx++;
+    if (kaNetFails < KEEPALIVE.PLAYLIST.length) kaPlayPlaylist(why + " Skipping to the next song.");
+    else if (kaRadioUrl()) kaPlayRadio(why + " The site player's songs wouldn't play — falling back to the radio.");
+    else if (kaTracks.length) kaPlayFiles(why + " Falling back to your songs.");
+    else kaPlayLoop(why);
+  } else if (kaSource === "radio") {
     if (kaTracks.length) kaPlayFiles(why + " Falling back to your songs.");
     else kaPlayLoop(why);
   } else if (kaSource === "files") {
@@ -4275,19 +4388,23 @@ function kaFallback(why) {
   }
 }
 function kaPlay() {
-  const src = KEEPALIVE.pickSource(kaRadioUrl(), kaTracks.length);
-  if (src === "radio") kaPlayRadio("");
+  const src = KEEPALIVE.pickSource(KEEPALIVE.PLAYLIST.length, kaRadioUrl(), kaTracks.length);
+  if (src === "playlist") kaPlayPlaylist("");
+  else if (src === "radio") kaPlayRadio("");
   else if (src === "files") kaPlayFiles("");
   else kaPlayLoop(kaRadioUrl() ? "" : "Radio stream not set yet — playing the built-in loop.");
 }
 kaAudio.addEventListener("playing", () => {
   if (!kaOn) return;
-  if (kaSource === "radio") kaState("📻 Kodakai Network Radio is playing — the engine is washing data underneath.");
+  kaNetFails = 0;
+  if (kaSource === "playlist") kaState("🎶 The site player's songs are playing — the engine is washing data underneath.");
+  else if (kaSource === "radio") kaState("📻 Kodakai Network Radio is playing — the engine is washing data underneath.");
   kaSession(null, "playing");
 });
 kaAudio.addEventListener("ended", () => {
   if (!kaOn) return;
-  if (kaSource === "files") { kaIdx = (kaIdx + 1) % kaTracks.length; kaPlayFiles(""); }
+  if (kaSource === "playlist") { kaNetIdx = (kaNetIdx + 1) % KEEPALIVE.PLAYLIST.length; kaPlayPlaylist(""); }
+  else if (kaSource === "files") { kaIdx = (kaIdx + 1) % kaTracks.length; kaPlayFiles(""); }
   else if (kaSource === "radio") kaFallback("The radio stream ended.");
 });
 kaAudio.addEventListener("error", () => {
@@ -4427,7 +4544,7 @@ if ("mediaSession" in navigator) {
 </script>
 <script>
 /* PHONE SOVEREIGNTY: register the code-shell service worker
-   (app-sw.v7.3.js, deployed beside this page; cache polycrew-v7.3).
+   (app-sw.v7.3.1.js, deployed beside this page; cache polycrew-v7.3.1).
    After the first load, the phone's own cached copy boots the
    app — the site is only the shelf. Guarded exactly like the
    vault: secure contexts only, and any failure is silent — the
@@ -4435,7 +4552,7 @@ if ("mediaSession" in navigator) {
    it has no crypto.) */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("app-sw.v7.3.js").catch(function () {});
+    navigator.serviceWorker.register("app-sw.v7.3.1.js").catch(function () {});
   });
 }
 </script>
