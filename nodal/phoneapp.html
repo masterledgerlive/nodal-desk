@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<title>Poly Crew — STACK-2 Engine (Phone) v7.2</title>
+<title>Poly Crew — STACK-2 Engine (Phone) v7.3</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -117,7 +117,8 @@
 <body>
 <main>
   <h1>🌊 Poly Crew — Phone Engine</h1>
-  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes Terry's call, the lane's book and its prices beside this app, so the board fills even when Terry's own site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
+  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3</p>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes Terry's call, the lane's book and its prices beside this app, so the board fills even when Terry's own site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
 
   <div class="card" id="watchCard">
     <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
@@ -141,6 +142,7 @@
     <div class="chips">
       <span class="chip">Door: <b id="stDoor">…</b></span>
       <span class="chip">Signal: <b id="stSignal">…</b></span>
+      <span class="chip" id="venueChip"><b id="stVenue">Polymarket: checking…</b></span>
       <span class="chip">Model: <b id="stModel">…</b></span>
       <span class="chip">Guard: <b id="stGuard">…</b></span>
     </div>
@@ -221,6 +223,7 @@
     <p class="sub">Your balance, your tickets and your rounds, read from the venue with your own key — signed GETs only; nothing here can place, change or cancel anything. The panel refreshes itself when your key loads, when a round settles, and every minute while a key is in the slot. If a read fails, it says so in plain words and invents nothing. The connection line turns green only off a signed read that just succeeded with your key — never off a stale one.</p>
     <div class="kv"><span>Account</span><span id="acctState">no key in the slot — nothing to show yet</span></div>
     <div class="kv"><span>Connection</span><span id="acctConn">⚪ NO KEY — watching on paper</span></div>
+    <p class="sub">Polymarket light = the venue answers anyone. CONNECTED = the venue answered YOUR key.</p>
     <div id="acctBalance"></div>
     <h3 style="margin:12px 0 4px">🎟️ My tickets</h3>
     <div id="acctTickets"><p class="sub">Your tickets will appear here — one row per ticket, in the order they were placed.</p></div>
@@ -286,6 +289,8 @@
   </div>
 
   <p class="sub">Honesty rules, same as the crew prompt: losses print at full size, no round is called won or lost before settlement data says so, and if the signal or the price cannot be reached from this browser the page says so plainly — it never invents a call or a price.</p>
+
+  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3 · shell polycrew-v7.3</p>
 </main>
 
 <script>
@@ -1221,6 +1226,7 @@ const isoOf = t => new Date(t * 1000).toISOString().replace(/\.\d+Z$/, "Z");
 let manifest = null, dials = null, state = null;
 let timers = [], wakeLock = null, pendingOffer = null;
 let doorOk = null, signalState = "…", livePrice = null, curRound = null, wtMkt = null;
+let venueState = null; // v7.3: VENUE liveness probe state (null = never probed)
 let blobSealedLabel = null, blobDown = false;
 /* v7.1: the desk-feed road's cache, the watch board's price
    provenance (gamma vs desk, and when the desk read was made),
@@ -2166,7 +2172,7 @@ const PLUG = (() => {
   const ORDERS_PATH = "/v1/orders";
   const PREVIEW_PATH = "/v1/order/preview";
   const CLOSE_PATH = "/v1/order/close-position";
-  const LIVE_SEND_ENABLED = true; // COMPILED ON — v7.2 only, David's word; no UI reaches this
+  const LIVE_SEND_ENABLED = true; // COMPILED ON — since v7.2, David's word; carried unchanged in v7.3; no UI reaches this
   const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
   const r4 = x => Math.round((x + Number.EPSILON) * 10000) / 10000;
 
@@ -2652,6 +2658,68 @@ const HEARTBEAT = (() => {
 })();
 // === HEARTBEAT END ===
 
+// === APPVER START ===
+/* ---- BUILD STAMP (v7.3, David Dec 2 02:13 EST): which build is
+   on this screen, in plain sight. The header stamp and the
+   footer line both render from this ONE constant, so a stale
+   cached shell can never again masquerade as the current
+   build — the name on the screen IS the build that is running.
+   Pure: tests pin the strings to the constant. ---- */
+const APPVER = (() => {
+  const VERSION = "v7.3";
+  const SHELL = "polycrew-v7.3";
+  function stamp() { return "Poly Crew app " + VERSION; }
+  function foot() { return "build " + VERSION + " · shell " + SHELL; }
+  return { VERSION, SHELL, stamp, foot };
+})();
+// === APPVER END ===
+
+// === VENUE START ===
+/* ---- VENUE LIVENESS (v7.3, David Dec 2 02:13 EST): the
+   "Polymarket green button" — a light that answers ONE
+   question: does the Polymarket US venue itself answer a
+   public read right now? The probe is KEYLESS — the public
+   gateway's market list, one record (GET /v1/markets?limit=1
+   on gateway.polymarket.us, the docs' public market-data
+   host; no key, nothing signed) — so the light works with
+   an empty slot. FAILURE-HONEST: green only when the most
+   recent probe actually succeeded; any failure or timeout
+   turns it red at once — never green off a cached or assumed
+   result. READ-ONLY INFORMATION: this light gates nothing
+   (every firing gate stands unchanged), and it is NOT the
+   account's CONNECTED line — that one still requires her
+   signed read. Pure: the wiring feeds it probe outcomes;
+   tests pin every branch. ---- */
+const VENUE = (() => {
+  const URL = "https://gateway.polymarket.us/v1/markets?limit=1";
+  // Fold one probe outcome into the state: the light follows
+  // the LATEST probe only; the last success time is kept for
+  // the chip's title, never as a source of green.
+  function note(state, ok, atMs) {
+    const s = state || { live: false, lastOk: null, probed: false };
+    return { live: !!ok, lastOk: ok ? atMs : s.lastOk, probed: true };
+  }
+  // A real answer is a parseable market list — a bare 200 with
+  // an unreadable body is not the venue answering.
+  function parseOk(data) {
+    return !!data && Array.isArray(data.markets);
+  }
+  const clock = ms => new Date(ms).toLocaleTimeString();
+  function view(state) {
+    if (!state || !state.probed)
+      return { text: "Polymarket: checking…", cls: "warn", title: "no probe yet" };
+    if (state.live)
+      return { text: "🟢 Polymarket live", cls: "ok",
+               title: "the venue answered a public read at " + clock(state.lastOk) };
+    return { text: "🔴 Polymarket unreachable", cls: "bad",
+             title: state.lastOk
+               ? "the last probe failed · last answered " + clock(state.lastOk)
+               : "the last probe failed · no successful answer yet" };
+  }
+  return { URL, note, parseOk, view };
+})();
+// === VENUE END ===
+
 /* ---- Terry signal: tolerant reader over the history feed's shapes.
    It NEVER invents a call: anything unreadable is "no call seen". ---- */
 function normSide(s) {
@@ -3086,9 +3154,10 @@ async function tickSignal() {
       }
       saveState(); render();
   } else {
-    // no verified call from either road this tick: if the blob leg
-    // itself failed, the chip says so (we are riding the direct
-    // road); otherwise a working road answered — no call yet
+    // no verified call from any road this tick: if the blob leg
+    // itself failed, the chip notes the parked road neutrally
+    // (we are riding the desk feed + direct); otherwise a working
+    // road answered — no call yet
     signalState = blobUnverifiable ? "blob-unverifiable" : blobErr ? "blob-down" : "no call yet";
   }
   renderStatus();
@@ -3109,6 +3178,20 @@ async function tickSettle() {
 async function tickDoor() {
   try { await fetchJSON(SITE_BASE + "model-suggestion.json", 8000); doorOk = true; }
   catch (e) { doorOk = false; }
+  renderStatus();
+}
+/* VENUE LIVENESS probe (v7.3): a keyless public read of the
+   venue's own gateway — one market record, nothing signed,
+   and nothing in the app gates on it. A timeout, a refusal,
+   or an unreadable body all fold to red at once. This probe
+   is NOT a data road: it never stamps the heartbeat. */
+async function tickVenue() {
+  try {
+    const data = await fetchJSON(VENUE.URL, 10000);
+    venueState = VENUE.note(venueState, VENUE.parseOk(data), Date.now());
+  } catch (e) {
+    venueState = VENUE.note(venueState, false, Date.now());
+  }
   renderStatus();
 }
 /* Desk tick (v7.1, every 15s): refresh the cached feed, fill
@@ -3202,7 +3285,7 @@ function tickClock() {
     $("curDecision").textContent = "PLAYED " + curRound.side.toUpperCase() + " @ " + curRound.entry + " — PAPER stake " + fmt$(curRound.stake);
     $("curPrice").textContent = livePrice == null ? "unreachable" : livePrice.toFixed(3);
   } else {
-    $("curCall").textContent = signalState === "unreachable from this browser" ? "signal unreachable from this browser" : signalState === "blob-down" ? "blob unreachable — watching the direct feed" : signalState === "blob-unverifiable" ? "blob can’t be verified in this opening mode — watching the direct feed" : "waiting…";
+    $("curCall").textContent = signalState === "unreachable from this browser" ? "signal unreachable from this browser" : signalState === "blob-down" ? "watching the desk feed + direct (blob road parked)" : signalState === "blob-unverifiable" ? "blob can’t be verified in this opening mode — watching the direct feed" : "waiting…";
     $("curDecision").textContent = "—";
     $("curPrice").textContent = "—";
   }
@@ -3214,12 +3297,15 @@ function tickClock() {
 function renderStatus() {
   $("stDoor").innerHTML = doorOk == null ? "…" : (doorOk ? '<span class="ok">reachable</span>' : '<span class="bad">unreachable</span>');
   $("stSignal").innerHTML = signalState === "blob" ? '<span class="ok">blob ✔ sealed' + (blobSealedLabel ? " " + blobSealedLabel : "") + "</span>"
-    : signalState === "blob-down" ? '<span class="warn">blob unreachable — trying direct</span>'
+    : signalState === "blob-down" ? '<span>blob parked — watching desk feed + direct</span>'
     : signalState === "blob-unverifiable" ? '<span class="warn">blob can’t be verified in this opening mode — trying direct</span>'
     : signalState === "desk" ? '<span class="ok">desk feed ✔</span>'
     : signalState === "live" ? '<span class="ok">live</span>'
     : signalState === "unreachable from this browser" ? '<span class="bad">unreachable from this browser</span>'
     : '<span class="warn">' + signalState + "</span>";
+  const vv = VENUE.view(venueState);
+  $("stVenue").innerHTML = '<span class="' + vv.cls + '">' + vv.text + "</span>";
+  $("venueChip").title = vv.title;
   $("stModel").textContent = dials.name;
   $("stGuard").innerHTML = state.guard === "RUNNING" ? '<span class="ok">RUNNING</span>' : '<span class="bad">' + state.guard + "</span>";
   $("bankVal").textContent = fmt$(bank()) + " PAPER";
@@ -3262,8 +3348,8 @@ function startLoop() {
   timers = [ setInterval(tickClock, 1000), setInterval(tickSignal, 15000),
              setInterval(tickPrices, 10000), setInterval(tickSettle, 20000),
              setInterval(tickDoor, 60000), setInterval(tickSpot, 5000),
-             setInterval(tickDesk, 15000) ];
-  tickClock(); tickSignal(); tickDoor(); tickSpot(); tickDesk();
+             setInterval(tickDesk, 15000), setInterval(tickVenue, 30000) ];
+  tickClock(); tickSignal(); tickDoor(); tickSpot(); tickDesk(); tickVenue();
   requestWakeLock();
 }
 /* FOREGROUND CATCH-UP (v7.1): a phone browser throttles or
@@ -3275,7 +3361,7 @@ function startLoop() {
 function onVisibility() {
   if (document.visibilityState !== "visible") return;
   requestWakeLock();
-  tickDesk(); tickSignal(); tickPrices(); tickDoor(); tickSpot();
+  tickDesk(); tickSignal(); tickPrices(); tickDoor(); tickSpot(); tickVenue();
 }
 document.addEventListener("visibilitychange", onVisibility);
 $("restartBtn").addEventListener("click", () => {
@@ -3932,6 +4018,9 @@ function drawChart() {
   const w = winStartOf(nowS());
   curRound = state.rounds.find(r => r.wStart === w && (r.status === "PLAYED" || r.status === "EXITED_30")) || null;
   render();
+  $("buildStamp").textContent = APPVER.stamp();
+  $("buildFoot").textContent = APPVER.foot();
+  $("wtBeat").title = APPVER.foot();
   startLoop();
   $("statusLine").textContent = "Engine running — paper engine, plug in stub (sends nothing). Watching for Terry's first call each window.";
 })();
@@ -4338,7 +4427,7 @@ if ("mediaSession" in navigator) {
 </script>
 <script>
 /* PHONE SOVEREIGNTY: register the code-shell service worker
-   (app-sw.v7.2.js, deployed beside this page; cache polycrew-v7.2).
+   (app-sw.v7.3.js, deployed beside this page; cache polycrew-v7.3).
    After the first load, the phone's own cached copy boots the
    app — the site is only the shelf. Guarded exactly like the
    vault: secure contexts only, and any failure is silent — the
@@ -4346,7 +4435,7 @@ if ("mediaSession" in navigator) {
    it has no crypto.) */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("app-sw.v7.2.js").catch(function () {});
+    navigator.serviceWorker.register("app-sw.v7.3.js").catch(function () {});
   });
 }
 </script>
