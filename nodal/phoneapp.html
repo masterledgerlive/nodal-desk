@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<title>Poly Crew — STACK-2 Engine (Phone) v7.3.1</title>
+<title>Poly Crew — STACK-2 Engine (Phone) v7.3.2</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -117,8 +117,8 @@
 <body>
 <main>
   <h1>🌊 Poly Crew — Phone Engine</h1>
-  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3.1</p>
-  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes Terry's call, the lane's book and its prices beside this app, so the board fills even when Terry's own site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. v7.3.1 fixes the three things the first live night found: settled rounds now settle on the book (a closed market is read through gamma's events road when its markets index has already dropped it, so RUN FULL ENGINE unlocks the way it should), My Tickets reads the venue's open-orders path (the old read path only takes orders placed, never read — the venue answered it 501), and the keep-alive player leads with the network page's own built player songs — the site's hosted files, in its order — with the live radio stream next and the built-in loop last. Keep this page open and the screen on while you watch — a foreground page is never throttled.</p>
+  <p class="sub" id="buildStamp" style="margin-top:2px">Poly Crew app v7.3.2</p>
+  <p class="sub">The first app built from the crew prompt. It runs the chosen model on <strong>paper</strong>, on this phone's own road, every 5-minute round. v7 adds the live order plug (stub mode — it builds and signs every order and sends nothing) and the live chart. v7.1 adds the desk-feed road (the house desk publishes Terry's call, the lane's book and its prices beside this app, so the board fills even when Terry's own site won't answer this browser), the freshness heartbeat under the board, a key pause switch, and links to the other live pages. v7.2 is the LIVE build (David's word, Dec 2): the plug really fires — first one watched test round at $0.25, then, once that round has settled, the full engine with the three-bucket ladder riding on your real balance — and a My Account card keeps your balance, your tickets and your rounds in front of you, no trip to Polymarket. v7.3 adds the Polymarket liveness light in the chips row — green means the venue itself just answered a public read (no key needed), red means it didn't — and stamps the build's name in the header and footer, so the copy on any screen can be told at a glance. v7.3.1 fixes the three things the first live night found: settled rounds now settle on the book (a closed market is read through gamma's events road when its markets index has already dropped it, so RUN FULL ENGINE unlocks the way it should), My Tickets reads the venue's open-orders path (the old read path only takes orders placed, never read — the venue answered it 501), and the keep-alive player leads with the network page's own built player songs — the site's hosted files, in its order — with the live radio stream next and the built-in loop last. Keep this page open and the screen on while you watch — a foreground page is never throttled. v7.3.2 takes the parked key vault card off the page (David's cleanup call, Dec 2) — the one key slot in the Go live card is the only place a key is ever pasted now; everything else stays exactly where it was.</p>
 
   <div class="card" id="watchCard">
     <div class="kv"><span>📺 Live — BTC 5-minute · <span id="wtWindow">—</span></span><span class="big" id="wtCountdown">–:––</span></div>
@@ -251,22 +251,6 @@
   </div>
 
   <div class="card">
-    <h2 style="margin-top:2px">🔒 Key vault — built, parked</h2>
-    <p>This is where your Polymarket key will live when live fire arrives: sealed on this device, opened only in this page's memory. The private half of the vault key <strong>never leaves this phone</strong> (it is stored only in this browser's storage on this device).</p>
-    <p class="sub">Note (v7): this vault is the parked seal kit — it is <strong>not</strong> how this app goes live. Live fire uses the one key slot in the “Go live” card above, exactly as David specced it: paste, arm, fire — nothing sealed.</p>
-    <p id="vaultNoCrypto" class="warn">Vault unavailable in this opening mode — this copy was opened as a file, and browsers only hand out the strong crypto tools on the real site address. Open the app from the site to use the vault.</p>
-    <div class="kv"><span>Vault keypair</span><span id="vaultState">not made yet</span></div>
-    <button id="makeVaultBtn" type="button" class="secondary" disabled>Make my vault keypair (on this phone)</button>
-    <button id="testVaultBtn" type="button" class="secondary" disabled>Test the vault with a fake key</button>
-    <div id="vaultTestOut"></div>
-    <label for="apiKeyInput">Seal a Polymarket API key (stored sealed, on this device only)</label>
-    <input type="password" id="apiKeyInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the API key here — it is wiped the moment it seals">
-    <button id="sealBtn" type="button" class="secondary" disabled>Seal it into the vault</button>
-    <div id="vaultStatus"></div>
-    <p class="sub">Kill it anytime, either way: revoke the API key at Polymarket (the sealed envelope becomes worthless), or delete this page's stored vault keypair (nothing can open the envelope again).</p>
-  </div>
-
-  <div class="card">
     <h2 style="margin-top:2px">🎵 Keep-alive music</h2>
     <button id="keepAliveBtn" type="button">🎵 Keep-alive music: OFF</button>
     <p class="sub">Music keeps the phone treating the app as awake and playing — the engine keeps washing data underneath.</p>
@@ -290,7 +274,7 @@
 
   <p class="sub">Honesty rules, same as the crew prompt: losses print at full size, no round is called won or lost before settlement data says so, and if the signal or the price cannot be reached from this browser the page says so plainly — it never invents a call or a price.</p>
 
-  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3.1 · shell polycrew-v7.3.1</p>
+  <p class="sub" id="buildFoot" style="text-align:center; margin-top:14px">build v7.3.2 · shell polycrew-v7.3.2</p>
 </main>
 
 <script>
@@ -2672,8 +2656,8 @@ const HEARTBEAT = (() => {
    build — the name on the screen IS the build that is running.
    Pure: tests pin the strings to the constant. ---- */
 const APPVER = (() => {
-  const VERSION = "v7.3.1";
-  const SHELL = "polycrew-v7.3.1";
+  const VERSION = "v7.3.2";
+  const SHELL = "polycrew-v7.3.2";
   function stamp() { return "Poly Crew app " + VERSION; }
   function foot() { return "build " + VERSION + " · shell " + SHELL; }
   return { VERSION, SHELL, stamp, foot };
@@ -4058,111 +4042,6 @@ function drawChart() {
 
 <script>
 "use strict";
-/* ================= VAULT (built, parked) =================
-   Keyseal-compatible envelope, same format as the keyseal kit
-   (~/workspace/micro-math/mirror/keyseal/): RSA-OAEP-4096 wraps a fresh
-   AES-256-GCM key; ct = ciphertext || 16-byte GCM tag. The keypair is
-   made ON THIS DEVICE; the private key is stored ONLY in this
-   browser's local storage on this device. No order code exists here. */
-const LS_VAULT_PUB = "polycrew.vault.pub", LS_VAULT_PRIV = "polycrew.vault.priv",
-      LS_VAULT_ENV = "polycrew.vault.envelope";
-const ENVELOPE_LABEL = "mirror-runner-polymarket-us";
-const b64 = buf => { const b = new Uint8Array(buf); let s = ""; const C = 0x8000;
-  for (let i = 0; i < b.length; i += C) s += String.fromCharCode.apply(null, b.subarray(i, i + C)); return btoa(s); };
-const unb64 = str => { const bin = atob(String(str).replace(/\s+/g, ""));
-  const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; };
-
-async function vaultKeypair() {
-  const pub = localStorage.getItem(LS_VAULT_PUB), priv = localStorage.getItem(LS_VAULT_PRIV);
-  if (pub && priv) return { pubB64: pub, privB64: priv };
-  return null;
-}
-async function importPub(b) {
-  return crypto.subtle.importKey("spki", unb64(b), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
-}
-async function importPriv(b) {
-  return crypto.subtle.importKey("pkcs8", unb64(b), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
-}
-async function sealText(plaintext, pubB64) {
-  const pub = await importPub(pubB64);
-  const aes = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aes, new TextEncoder().encode(plaintext));
-  const rawAes = await crypto.subtle.exportKey("raw", aes);
-  const wrapped = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, pub, rawAes);
-  return { v: 1, alg: "RSA-OAEP-4096+A256GCM", label: ENVELOPE_LABEL,
-           created: new Date().toISOString(), wrapped_key: b64(wrapped),
-           iv: b64(iv), ct: b64(ct) };
-}
-async function unwrapText(env, privB64) {
-  const priv = await importPriv(privB64);
-  const rawAes = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, priv, unb64(env.wrapped_key));
-  const aes = await crypto.subtle.importKey("raw", rawAes, { name: "AES-GCM" }, false, ["decrypt"]);
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(env.iv) }, aes, unb64(env.ct));
-  return new TextDecoder().decode(pt);
-}
-async function refreshVaultUI() {
-  const kp = await vaultKeypair();
-  $("vaultState").textContent = kp ? "made ✔ (on this phone only)" : "not made yet";
-  $("sealBtn").disabled = !kp;
-}
-$("makeVaultBtn").addEventListener("click", async () => {
-  const out = $("vaultStatus");
-  if (await vaultKeypair()) { out.textContent = "A vault keypair already lives on this phone — it is kept, not replaced."; return; }
-  out.textContent = "Making your keypair on this phone… (a few seconds)";
-  try {
-    const kp = await crypto.subtle.generateKey(
-      { name: "RSA-OAEP", modulusLength: 4096, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
-      true, ["encrypt", "decrypt"]);
-    const pub = await crypto.subtle.exportKey("spki", kp.publicKey);
-    const priv = await crypto.subtle.exportKey("pkcs8", kp.privateKey);
-    localStorage.setItem(LS_VAULT_PUB, b64(pub));
-    localStorage.setItem(LS_VAULT_PRIV, b64(priv));
-    out.innerHTML = '<span class="ok">Vault keypair made ✔</span> The private half is stored only on this phone.';
-  } catch (e) { out.innerHTML = '<span class="bad">Keypair failed: ' + e.message + "</span>"; }
-  refreshVaultUI();
-});
-$("sealBtn").addEventListener("click", async () => {
-  const out = $("vaultStatus"), input = $("apiKeyInput");
-  const kp = await vaultKeypair();
-  if (!kp) { out.textContent = "Make the vault keypair first."; return; }
-  const keyText = input.value.trim();
-  if (!keyText) { out.textContent = "Paste the API key first."; return; }
-  try {
-    const env = await sealText(keyText, kp.pubB64);
-    localStorage.setItem(LS_VAULT_ENV, JSON.stringify(env));
-    input.value = ""; // wipe the plaintext the moment sealing succeeds
-    out.innerHTML = '<span class="ok">Sealed ✔</span> The key was wiped from the box and exists now only inside the sealed envelope, on this device. Live fire is parked — this copy runs paper.';
-  } catch (e) { out.innerHTML = '<span class="bad">Sealing failed: ' + e.message + "</span>"; }
-});
-$("testVaultBtn").addEventListener("click", async () => {
-  const out = $("vaultTestOut");
-  out.innerHTML = "Running the fake-key vault test…";
-  const lines = [];
-  try {
-    // ephemeral keypair, so the test never touches the real vault keys
-    const kp = await crypto.subtle.generateKey(
-      { name: "RSA-OAEP", modulusLength: 4096, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
-      true, ["encrypt", "decrypt"]);
-    const pubB64 = b64(await crypto.subtle.exportKey("spki", kp.publicKey));
-    const privB64 = b64(await crypto.subtle.exportKey("pkcs8", kp.privateKey));
-    const fake = "FAKE-KEY-for-test-only-0123456789";
-    const env = await sealText(fake, pubB64);
-    const back = await unwrapText(env, privB64);
-    lines.push((back === fake ? "✔ PASS" : "✘ FAIL") + " — seal → open → exact match");
-    const bad = JSON.parse(JSON.stringify(env));
-    const raw = unb64(bad.ct); raw[0] = raw[0] ^ 1; bad.ct = b64(raw);
-    let threw = false;
-    try { await unwrapText(bad, privB64); } catch (e) { threw = true; }
-    lines.push((threw ? "✔ PASS" : "✘ FAIL") + " — one flipped byte → opening fails (tamper caught)");
-  } catch (e) { lines.push("✘ FAIL — " + e.message); }
-  out.innerHTML = lines.map(l => '<div>' + l + "</div>").join("");
-});
-refreshVaultUI();
-</script>
-
-<script>
-"use strict";
 /* ================= KEEP-ALIVE MUSIC (v3) =================
    David's stealth mode: while keep-alive is ON the phone sees a
    music player (lock screen / Now Playing included) and the engine
@@ -4491,60 +4370,8 @@ if ("mediaSession" in navigator) {
 </script>
 
 <script>
-"use strict";
-/* ================= SECURE-CONTEXT GUARD WIRING (v5) =================
-   Runs last, after the vault script has painted its initial state,
-   so this word is final at load. In an opening mode without
-   WebCrypto (the app opened as a file), the vault card shows its
-   plain-words notice and its three buttons stay disabled — the
-   fake-key test can never die raw the way it did on David's iPhone
-   (Dec 1, 22:43 EST). In a secure context the notice hides and the
-   buttons take exactly their v4 states (seal waits for a keypair).
-   The same guard keeps watch over the vault's two output areas:
-   if a crypto action ever fails unexpectedly and a raw JS error
-   lands there, it is swapped for plain words. The vault script
-   itself is untouched — this is the wrap around it. */
-(function () {
-  const avail = SECURECTX.here();
-  (function applyVault() {
-    let kp = false;
-    try { kp = !!(localStorage.getItem(LS_VAULT_PUB) && localStorage.getItem(LS_VAULT_PRIV)); } catch (e) {}
-    const ui = SECURECTX.vaultUi(avail, kp);
-    const note = $("vaultNoCrypto");
-    if (note) { note.hidden = !ui.notice; if (ui.notice) note.textContent = ui.notice; }
-    const mk = $("makeVaultBtn"), tv = $("testVaultBtn"), sl = $("sealBtn");
-    if (mk) mk.disabled = ui.make;
-    if (tv) tv.disabled = ui.test;
-    if (sl) sl.disabled = ui.seal;
-  })();
-  function scrubStatus() {
-    const el = $("vaultStatus");
-    if (!el) return;
-    const rep = SECURECTX.plainFail(el.textContent || "");
-    if (rep && el.textContent !== rep) el.innerHTML = '<span class="bad">' + rep + "</span>";
-  }
-  function scrubTest() {
-    const el = $("vaultTestOut");
-    if (!el) return;
-    for (const div of el.querySelectorAll("div")) {
-      const rep = SECURECTX.plainTestLine(div.textContent || "");
-      if (rep && rep !== div.textContent) div.textContent = rep;
-    }
-    if (!el.children.length) {
-      const rep = SECURECTX.plainTestLine(el.textContent || "");
-      if (rep && rep !== el.textContent) el.textContent = rep;
-    }
-  }
-  if (typeof MutationObserver !== "undefined") {
-    const vs = $("vaultStatus"), vt = $("vaultTestOut");
-    if (vs) new MutationObserver(scrubStatus).observe(vs, { childList: true, subtree: true, characterData: true });
-    if (vt) new MutationObserver(scrubTest).observe(vt, { childList: true, subtree: true, characterData: true });
-  }
-})();
-</script>
-<script>
 /* PHONE SOVEREIGNTY: register the code-shell service worker
-   (app-sw.v7.3.1.js, deployed beside this page; cache polycrew-v7.3.1).
+   (app-sw.v7.3.2.js, deployed beside this page; cache polycrew-v7.3.2).
    After the first load, the phone's own cached copy boots the
    app — the site is only the shelf. Guarded exactly like the
    vault: secure contexts only, and any failure is silent — the
@@ -4552,7 +4379,7 @@ if ("mediaSession" in navigator) {
    it has no crypto.) */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("app-sw.v7.3.1.js").catch(function () {});
+    navigator.serviceWorker.register("app-sw.v7.3.2.js").catch(function () {});
   });
 }
 </script>
