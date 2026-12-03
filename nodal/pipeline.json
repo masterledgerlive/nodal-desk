@@ -1,35 +1,97 @@
 {
- "built_at": "2026-12-03T14:32:05Z",
- "built_et": "9:32:05 AM ET",
+ "built_at": "2026-12-03T15:04:33Z",
+ "built_et": "10:04:33 AM ET",
  "grain_note": "Price paths: pathwatch polls (~1/min) + EARLY's window samples; this page adds its own 5s Coinbase+Kraken tick while open. Nothing is smoothed or interpolated.",
  "live": {
-  "window": "2026-12-03T14:30:00Z",
-  "window_et": "9:30 AM\u20139:35 AM ET",
-  "open_px": 53207.979999999996,
-  "elapsed_now": 125,
+  "window": "2026-12-03T15:00:00Z",
+  "window_et": "10:00 AM\u201310:05 AM ET",
+  "open_px": 52768.345,
+  "elapsed_now": 273,
   "path": [
    {
-    "t": 1796308225,
-    "elapsed": 25,
-    "px": 53207.979999999996
+    "t": 1796310031,
+    "elapsed": 31,
+    "px": 52768.345
    },
    {
-    "t": 1796308254,
-    "elapsed": 54,
-    "px": 53018.935
+    "t": 1796310039,
+    "elapsed": 39,
+    "px": 52765.11
    },
    {
-    "t": 1796308302,
-    "elapsed": 102,
-    "px": 53161.69
+    "t": 1796310074,
+    "elapsed": 74,
+    "px": 52598.975
+   },
+   {
+    "t": 1796310104,
+    "elapsed": 104,
+    "px": 52664.41
+   },
+   {
+    "t": 1796310126,
+    "elapsed": 126,
+    "px": 52669.69
+   },
+   {
+    "t": 1796310147,
+    "elapsed": 147,
+    "px": 52788.83
+   },
+   {
+    "t": 1796310186,
+    "elapsed": 186,
+    "px": 52525.9
+   },
+   {
+    "t": 1796310246,
+    "elapsed": 246,
+    "px": 52490.64
    }
   ],
-  "tape": [],
+  "tape": [
+   {
+    "who": "EARLY",
+    "kind": "read",
+    "side": "down",
+    "pct": 62.4,
+    "t": 1796310126,
+    "px": 52669.69,
+    "label": "EARLY read",
+    "key": "E-read-1796310126",
+    "elapsed": 126,
+    "at_et": "10:02:06 AM ET"
+   },
+   {
+    "who": "EARLY",
+    "kind": "seal",
+    "side": "down",
+    "pct": 62.4,
+    "t": 1796310126,
+    "px": 52669.69,
+    "label": "EARLY seal",
+    "key": "E-seal",
+    "elapsed": 126,
+    "at_et": "10:02:06 AM ET"
+   },
+   {
+    "who": "TERRY",
+    "kind": "lock",
+    "side": "down",
+    "pct": 95.5,
+    "t": 1796310187,
+    "px": 52525.9,
+    "label": "Terry LOCK",
+    "key": "T-lock",
+    "elapsed": 187,
+    "at_et": "10:03:07 AM ET"
+   }
+  ],
   "power": {
    "early": {
-    "side": null,
-    "pct": null,
-    "label": "EARLY lean"
+    "side": "down",
+    "pct": 62.4,
+    "label": "EARLY seal"
    },
    "plain": {
     "side": null,
@@ -47,19 +109,19 @@
     "label": "armed \u2014 rides Terry's first call when it fires"
    },
    "route": {
-    "family": "MIXED",
-    "why": "no single pattern owns this window yet",
+    "family": "CLEAN",
+    "why": "one side has dominated from early, with a $99 gap and few crossings",
     "agree_side": "uncertain",
     "agree_n": 1,
-    "agree_of": 1
+    "agree_of": 2
    }
   },
   "route": {
-   "family": "MIXED",
-   "why": "no single pattern owns this window yet",
-   "n": 991,
-   "plain_hit": 0.769,
-   "early_hit": 0.784,
+   "family": "CLEAN",
+   "why": "one side has dominated from early, with a $99 gap and few crossings",
+   "n": 1032,
+   "plain_hit": 0.917,
+   "early_hit": 0.844,
    "archetype": [
     {
      "elapsed": 0,
@@ -91,219 +153,301 @@
     },
     {
      "elapsed": 210,
-     "rel": -4.33
+     "rel": 2.62
     },
     {
      "elapsed": 240,
-     "rel": -4.25
+     "rel": 3.78
     },
     {
      "elapsed": 270,
-     "rel": -0.7
+     "rel": 3.5
     },
     {
      "elapsed": 300,
-     "rel": -4.21
+     "rel": 2.15
     }
    ]
   },
-  "prediction": null,
+  "prediction": {
+   "window": "2026-12-03T15:00:00Z",
+   "window_et": "10:00 AM\u201310:05 AM ET",
+   "side": "down",
+   "chance": 0.5152,
+   "issued_at": "2026-12-03T14:59:03Z",
+   "issued_et": "9:59:03 AM ET",
+   "issued_during": "2026-12-03T14:55:00Z",
+   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 492 graded FLIP windows PLAIN landed 39%, EARLY 34%",
+   "family": "FLIP",
+   "anchor_px": 52800.4,
+   "drift_usd": 1.34,
+   "fan_usd": [
+    -104.42,
+    -35.17,
+    1.34,
+    34.12,
+    101.91
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3485 graded windows; centre tilted by (2 x chance - 1) x median |move| $44"
+  },
   "fade": null
  },
  "next": {
-  "window": "2026-12-03T14:35:00Z",
-  "window_et": "9:35 AM\u20139:40 AM ET",
-  "prediction": null,
+  "window": "2026-12-03T15:05:00Z",
+  "window_et": "10:05 AM\u201310:10 AM ET",
+  "prediction": {
+   "window": "2026-12-03T15:05:00Z",
+   "window_et": "10:05 AM\u201310:10 AM ET",
+   "side": "down",
+   "chance": 0.6235,
+   "issued_at": "2026-12-03T15:04:34Z",
+   "issued_et": "10:04:34 AM ET",
+   "issued_during": "2026-12-03T15:00:00Z",
+   "basis": "EARLY sealed DOWN \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $99 gap and few crossings) \u2014 in 1032 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
+   "family": "CLEAN",
+   "anchor_px": 52490.64,
+   "drift_usd": 10.88,
+   "fan_usd": [
+    -94.88,
+    -25.68,
+    10.88,
+    43.66,
+    111.45
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3486 graded windows; centre tilted by (2 x chance - 1) x median |move| $44"
+  },
   "forming": {
-   "side": "up",
-   "chance": 0.55,
-   "source": "price drift only \u2014 no engine read yet",
-   "family": "MIXED",
-   "basis": "no single pattern owns this window yet",
+   "side": "down",
+   "chance": 0.6235,
+   "source": "EARLY sealed DOWN",
+   "family": "CLEAN",
+   "basis": "one side has dominated from early, with a $99 gap and few crossings",
    "stamps_at_s": 240,
-   "live_elapsed_s": 125
+   "live_elapsed_s": 273
   }
  },
  "last_graded": {
-  "window": "2026-12-03T14:20:00Z",
-  "window_et": "9:20 AM\u20139:25 AM ET",
-  "result": "down",
-  "family": "MIXED",
+  "window": "2026-12-03T14:55:00Z",
+  "window_et": "9:55 AM\u201310:00 AM ET",
+  "result": "up",
+  "family": "CLEAN",
   "families": [
-   "MIXED"
+   "CLEAN"
   ],
   "everyone_loses": false,
-  "open_px": 53012.33,
+  "open_px": 52829.149999999994,
   "path": [
    {
-    "elapsed": 59,
-    "px": 53012.33
+    "elapsed": 68,
+    "px": 52829.149999999994
    },
    {
-    "elapsed": 105,
-    "px": 52822.630000000005
+    "elapsed": 140,
+    "px": 53026.81
    },
    {
-    "elapsed": 146,
-    "px": 52719.06
+    "elapsed": 195,
+    "px": 52754.755
    },
    {
-    "elapsed": 182,
-    "px": 52770.83
+    "elapsed": 258,
+    "px": 52810.445
    },
    {
-    "elapsed": 219,
-    "px": 52738.95
-   },
-   {
-    "elapsed": 255,
-    "px": 52682.770000000004
-   },
-   {
-    "elapsed": 288,
-    "px": 52709.145000000004
+    "elapsed": 299,
+    "px": 52741.345
    }
   ],
   "live_path": [
    {
-    "t": 1796307659,
-    "elapsed": 59,
-    "px": 53012.33
+    "t": 1796309768,
+    "elapsed": 68,
+    "px": 52829.149999999994
    },
    {
-    "t": 1796307705,
-    "elapsed": 105,
-    "px": 52822.630000000005
+    "t": 1796309840,
+    "elapsed": 140,
+    "px": 53026.81
    },
    {
-    "t": 1796307746,
-    "elapsed": 146,
-    "px": 52719.06
+    "t": 1796309895,
+    "elapsed": 195,
+    "px": 52754.755
    },
    {
-    "t": 1796307782,
-    "elapsed": 182,
-    "px": 52770.83
+    "t": 1796309958,
+    "elapsed": 258,
+    "px": 52810.445
    },
    {
-    "t": 1796307819,
-    "elapsed": 219,
-    "px": 52738.95
-   },
-   {
-    "t": 1796307855,
-    "elapsed": 255,
-    "px": 52682.770000000004
-   },
-   {
-    "t": 1796307888,
-    "elapsed": 288,
-    "px": 52709.145000000004
+    "t": 1796309999,
+    "elapsed": 299,
+    "px": 52741.345
    }
   ],
-  "prediction": null,
-  "pred_correct": null,
-  "pred_path": null,
+  "prediction": {
+   "window": "2026-12-03T14:55:00Z",
+   "window_et": "9:55 AM\u201310:00 AM ET",
+   "side": "up",
+   "chance": 0.834,
+   "issued_at": "2026-12-03T14:54:11Z",
+   "issued_et": "9:54:11 AM ET",
+   "issued_during": "2026-12-03T14:50:00Z",
+   "basis": "EARLY sealed UP \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $169 gap and few crossings) \u2014 in 1030 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
+   "family": "CLEAN",
+   "anchor_px": 52361.515,
+   "drift_usd": 29.43,
+   "fan_usd": [
+    -76.33,
+    -7.08,
+    29.43,
+    62.18,
+    129.63
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3484 graded windows; centre tilted by (2 x chance - 1) x median |move| $44"
+  },
+  "pred_correct": true,
+  "pred_path": [
+   {
+    "elapsed": 0,
+    "px": 52361.515
+   },
+   {
+    "elapsed": 300,
+    "px": 52390.94
+   }
+  ],
   "tape": [
    {
     "who": "EARLY",
     "kind": "read",
     "side": "up",
     "pct": 50.0,
-    "t": 1796307650,
-    "px": 53012.33,
+    "t": 1796309772,
+    "px": 52808.8,
     "label": "EARLY read",
-    "elapsed": 50,
-    "at_et": "9:20:50 AM ET",
-    "correct": false
+    "elapsed": 72,
+    "at_et": "9:56:12 AM ET",
+    "correct": true
    },
    {
     "who": "TERRY",
     "kind": "lock",
-    "side": "down",
-    "pct": 94.5,
-    "t": 1796307754,
-    "px": 52719.06,
+    "side": "up",
+    "pct": 98.5,
+    "t": 1796309853,
+    "px": 53026.81,
     "label": "Terry LOCK",
-    "elapsed": 154,
-    "at_et": "9:22:34 AM ET",
-    "correct": true
-   },
-   {
-    "who": "PLAIN",
-    "kind": "seal",
-    "side": "down",
-    "pct": 91.8,
-    "t": 1796307766,
-    "px": 52770.83,
-    "label": "PLAIN seal \u00b7 166s in",
-    "elapsed": 166,
-    "at_et": "9:22:46 AM ET",
+    "elapsed": 153,
+    "at_et": "9:57:33 AM ET",
     "correct": true
    },
    {
     "who": "EARLY",
     "kind": "read",
     "side": "down",
-    "pct": 95.5,
-    "t": 1796307784,
-    "px": 52734.56,
+    "pct": 51.5,
+    "t": 1796309915,
+    "px": 52800.4,
     "label": "EARLY read",
-    "elapsed": 184,
-    "at_et": "9:23:04 AM ET",
-    "correct": true
+    "elapsed": 215,
+    "at_et": "9:58:35 AM ET",
+    "correct": false
    }
   ],
   "signs": [
    {
-    "why": "one_shot_move",
-    "word": "One-shot move",
-    "text": "one move of 0.56 mid points at 255s in (over 36s)",
-    "grade": "held",
-    "grade_note": "the side leading at 240s (down) held on to win"
-   },
-   {
     "why": "btc_lurch",
     "word": "BTC lurch (spot jump inside the window)",
-    "text": "BTC spot moved -0.57% inside the window",
+    "text": "BTC spot moved -0.17% inside the window",
     "grade": "held",
-    "grade_note": "the side leading at 240s (down) held on to win"
+    "grade_note": "the side leading at 240s (up) held on to win"
    }
   ],
-  "leader_before_240": "down",
-  "leader_mid_before_240": 0.955
+  "leader_before_240": "up",
+  "leader_mid_before_240": 0.975
  },
  "ridge": {
   "live": {
-   "window": "2026-12-03T14:30:00Z",
-   "window_et": "9:30 AM\u20139:35 AM ET",
+   "window": "2026-12-03T15:00:00Z",
+   "window_et": "10:00 AM\u201310:05 AM ET",
    "fired": false,
    "lane_side": null,
    "lane_status": null
   },
   "last": {
-   "window": "2026-12-03T14:25:00Z",
-   "window_et": "9:25 AM\u20139:30 AM ET",
+   "window": "2026-12-03T14:55:00Z",
+   "window_et": "9:55 AM\u201310:00 AM ET",
    "fired": true,
    "lane_side": null,
    "lane_status": null,
    "side": "up",
-   "price": 0.955,
-   "elapsed": 269,
+   "price": 0.975,
+   "elapsed": 140,
    "relation": "LANE-NO-PLAY",
    "win": null,
    "pnl_1": null
   },
   "recent": [
    {
+    "window": "2026-12-03T14:55:00Z",
+    "window_et": "9:55 AM\u201310:00 AM ET",
+    "side": "up",
+    "price": 0.975,
+    "elapsed": 140,
+    "win": null,
+    "pnl_1": null,
+    "relation": null
+   },
+   {
+    "window": "2026-12-03T14:50:00Z",
+    "window_et": "9:50 AM\u20139:55 AM ET",
+    "side": "up",
+    "price": 0.885,
+    "elapsed": 157,
+    "win": true,
+    "pnl_1": 0.122,
+    "relation": "LANE-NO-PLAY"
+   },
+   {
+    "window": "2026-12-03T14:45:00Z",
+    "window_et": "9:45 AM\u20139:50 AM ET",
+    "side": "down",
+    "price": 0.705,
+    "elapsed": 147,
+    "win": true,
+    "pnl_1": 0.3979,
+    "relation": "LANE-NO-PLAY"
+   },
+   {
+    "window": "2026-12-03T14:40:00Z",
+    "window_et": "9:40 AM\u20139:45 AM ET",
+    "side": "down",
+    "price": 0.985,
+    "elapsed": 156,
+    "win": true,
+    "pnl_1": 0.0142,
+    "relation": "LANE-NO-PLAY"
+   },
+   {
+    "window": "2026-12-03T14:30:00Z",
+    "window_et": "9:30 AM\u20139:35 AM ET",
+    "side": "up",
+    "price": 0.865,
+    "elapsed": 137,
+    "win": true,
+    "pnl_1": 0.1467,
+    "relation": "LANE-NO-PLAY"
+   },
+   {
     "window": "2026-12-03T14:25:00Z",
     "window_et": "9:25 AM\u20139:30 AM ET",
     "side": "up",
     "price": 0.955,
     "elapsed": 269,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
+    "win": true,
+    "pnl_1": 0.044,
+    "relation": "LANE-NO-PLAY"
    },
    {
     "window": "2026-12-03T14:20:00Z",
@@ -324,99 +468,9 @@
     "win": null,
     "pnl_1": null,
     "relation": null
-   },
-   {
-    "window": "2026-12-03T14:05:00Z",
-    "window_et": "9:05 AM\u20139:10 AM ET",
-    "side": "up",
-    "price": 0.94,
-    "elapsed": 143,
-    "win": true,
-    "pnl_1": 0.0597,
-    "relation": "LANE-NO-PLAY"
-   },
-   {
-    "window": "2026-12-03T14:00:00Z",
-    "window_et": "9:00 AM\u20139:05 AM ET",
-    "side": "up",
-    "price": 0.795,
-    "elapsed": 122,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
-   },
-   {
-    "window": "2026-12-03T13:55:00Z",
-    "window_et": "8:55 AM\u20139:00 AM ET",
-    "side": "down",
-    "price": 0.925,
-    "elapsed": 129,
-    "win": true,
-    "pnl_1": 0.0759,
-    "relation": "LANE-NO-PLAY"
-   },
-   {
-    "window": "2026-12-03T13:50:00Z",
-    "window_et": "8:50 AM\u20138:55 AM ET",
-    "side": "up",
-    "price": 0.775,
-    "elapsed": 166,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
-   },
-   {
-    "window": "2026-12-03T13:45:00Z",
-    "window_et": "8:45 AM\u20138:50 AM ET",
-    "side": "up",
-    "price": 0.795,
-    "elapsed": 170,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
    }
   ],
   "by_window": {
-   "2026-12-03T06:25:00Z": {
-    "side": "down",
-    "price": 0.715,
-    "elapsed": 123,
-    "win": false,
-    "pnl_1": -1.0198,
-    "relation": "LANE-NO-PLAY"
-   },
-   "2026-12-03T06:40:00Z": {
-    "side": "down",
-    "price": 0.975,
-    "elapsed": 134,
-    "win": true,
-    "pnl_1": 0.0239,
-    "relation": "LANE-NO-PLAY"
-   },
-   "2026-12-03T06:50:00Z": {
-    "side": "up",
-    "price": 0.81,
-    "elapsed": 142,
-    "win": true,
-    "pnl_1": 0.2214,
-    "relation": "LANE-NO-PLAY"
-   },
-   "2026-12-03T07:05:00Z": {
-    "side": "down",
-    "price": 0.835,
-    "elapsed": 136,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
-   },
-   "2026-12-03T07:10:00Z": {
-    "side": "up",
-    "price": 0.975,
-    "elapsed": 216,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
-   },
    "2026-12-03T07:15:00Z": {
     "side": "down",
     "price": 0.92,
@@ -853,17 +907,57 @@
     "side": "up",
     "price": 0.955,
     "elapsed": 269,
+    "win": true,
+    "pnl_1": 0.044,
+    "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-03T14:30:00Z": {
+    "side": "up",
+    "price": 0.865,
+    "elapsed": 137,
+    "win": true,
+    "pnl_1": 0.1467,
+    "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-03T14:40:00Z": {
+    "side": "down",
+    "price": 0.985,
+    "elapsed": 156,
+    "win": true,
+    "pnl_1": 0.0142,
+    "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-03T14:45:00Z": {
+    "side": "down",
+    "price": 0.705,
+    "elapsed": 147,
+    "win": true,
+    "pnl_1": 0.3979,
+    "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-03T14:50:00Z": {
+    "side": "up",
+    "price": 0.885,
+    "elapsed": 157,
+    "win": true,
+    "pnl_1": 0.122,
+    "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-03T14:55:00Z": {
+    "side": "up",
+    "price": 0.975,
+    "elapsed": 140,
     "win": null,
     "pnl_1": null,
     "relation": null
    }
   },
   "record": {
-   "pre_calls": 1719,
-   "graded": 1574,
-   "w": 1342,
+   "pre_calls": 1724,
+   "graded": 1579,
+   "w": 1347,
    "l": 232,
-   "pnl_1": 72.0801
+   "pnl_1": 72.8049
   },
   "trial": {
    "graded": 101,
@@ -874,7 +968,7 @@
   },
   "layer_status": "ARMED \u2014 RIDGE RIDER layer live in the micro lane (David override 2026-11-30 ~20:47 EST, gate RIDGE-ARMED): agree-only, profits-funded from the ladder working pool, cap min(original stake, $1.00), rides to settlement inside the growth run guard; overlap sim verdict was NOT CLEARLY GOOD (micro-math/ridge-overlap-sim-2026-11-30.md) \u2014 armed on David's word; pre-calls still logged for the record",
   "label": "RIDGE \u2014 mid-window pre-call (CLEAN leader, fires >=120s in; a read, not a sealed call)",
-  "updated_at": "2026-12-03T14:31:07Z"
+  "updated_at": "2026-12-03T15:02:47Z"
  },
  "cheat": {
   "families": [
@@ -890,13 +984,13 @@
    },
    {
     "family": "CLEAN",
-    "n": 1027,
+    "n": 1032,
     "up_rate": 0.522,
     "plain_hit": 0.917,
-    "early_hit": 0.843,
+    "early_hit": 0.844,
     "crowd_hit": 0.99,
     "everyone_loses_rate": 0.0,
-    "median_break_s": 71.5
+    "median_break_s": 72.0
    },
    {
     "family": "FLIP",
@@ -920,8 +1014,8 @@
    },
    {
     "family": "MIXED",
-    "n": 991,
-    "up_rate": 0.459,
+    "n": 993,
+    "up_rate": 0.46,
     "plain_hit": 0.769,
     "early_hit": 0.784,
     "crowd_hit": 0.988,
@@ -933,16 +1027,16 @@
    {
     "why": "one_shot_move",
     "word": "One-shot move",
-    "n": 2731,
+    "n": 2734,
     "leader_held_pct": 85.1,
-    "leader_n": 2728
+    "leader_n": 2731
    },
    {
     "why": "btc_lurch",
     "word": "BTC lurch (spot jump inside the window)",
-    "n": 882,
-    "leader_held_pct": 88.5,
-    "leader_n": 882
+    "n": 889,
+    "leader_held_pct": 88.6,
+    "leader_n": 889
    },
    {
     "why": "quiet_then_break",
@@ -961,9 +1055,9 @@
    {
     "why": "late_fire",
     "word": "Late fire \u2014 final-minute surge",
-    "n": 272,
-    "leader_held_pct": 39.3,
-    "leader_n": 272
+    "n": 274,
+    "leader_held_pct": 39.8,
+    "leader_n": 274
    },
    {
     "why": "crowd_wrong_side",
@@ -987,13 +1081,13 @@
    "name": "EARLY",
    "final_label": "sealed call (final answer)",
    "final": {
-    "w": 1534,
+    "w": 1535,
     "l": 413,
     "pct": 78.8
    },
    "pre_label": "first telegraph read",
    "pre": {
-    "w": 1479,
+    "w": 1480,
     "l": 468,
     "pct": 76.0
    }
@@ -1002,7 +1096,7 @@
    "name": "PLAIN",
    "final_label": "sealed call (its only word)",
    "final": {
-    "w": 2117,
+    "w": 2118,
     "l": 546,
     "pct": 79.5
    },
@@ -1030,9 +1124,9 @@
    "final": null,
    "pre_label": "stamped prediction (Card 1)",
    "pre": {
-    "w": 162,
-    "l": 174,
-    "pct": 48.2
+    "w": 164,
+    "l": 175,
+    "pct": 48.4
    },
    "note": "stamps only since this pipeline began \u2014 aging from zero, never back-filled"
   },
@@ -1049,10 +1143,125 @@
   }
  ],
  "pred_record": {
-  "w": 162,
-  "l": 174
+  "w": 164,
+  "l": 175
  },
  "predictions_recent": [
+  {
+   "window": "2026-12-03T15:05:00Z",
+   "window_et": "10:05 AM\u201310:10 AM ET",
+   "side": "down",
+   "chance": 0.6235,
+   "issued_at": "2026-12-03T15:04:34Z",
+   "issued_et": "10:04:34 AM ET",
+   "issued_during": "2026-12-03T15:00:00Z",
+   "basis": "EARLY sealed DOWN \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $99 gap and few crossings) \u2014 in 1032 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
+   "family": "CLEAN",
+   "anchor_px": 52490.64,
+   "drift_usd": 10.88,
+   "fan_usd": [
+    -94.88,
+    -25.68,
+    10.88,
+    43.66,
+    111.45
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3486 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
+   "result": null,
+   "correct": null
+  },
+  {
+   "window": "2026-12-03T15:00:00Z",
+   "window_et": "10:00 AM\u201310:05 AM ET",
+   "side": "down",
+   "chance": 0.5152,
+   "issued_at": "2026-12-03T14:59:03Z",
+   "issued_et": "9:59:03 AM ET",
+   "issued_during": "2026-12-03T14:55:00Z",
+   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 492 graded FLIP windows PLAIN landed 39%, EARLY 34%",
+   "family": "FLIP",
+   "anchor_px": 52800.4,
+   "drift_usd": 1.34,
+   "fan_usd": [
+    -104.42,
+    -35.17,
+    1.34,
+    34.12,
+    101.91
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3485 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
+   "result": null,
+   "correct": null
+  },
+  {
+   "window": "2026-12-03T14:55:00Z",
+   "window_et": "9:55 AM\u201310:00 AM ET",
+   "side": "up",
+   "chance": 0.834,
+   "issued_at": "2026-12-03T14:54:11Z",
+   "issued_et": "9:54:11 AM ET",
+   "issued_during": "2026-12-03T14:50:00Z",
+   "basis": "EARLY sealed UP \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $169 gap and few crossings) \u2014 in 1030 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
+   "family": "CLEAN",
+   "anchor_px": 52361.515,
+   "drift_usd": 29.43,
+   "fan_usd": [
+    -76.33,
+    -7.08,
+    29.43,
+    62.18,
+    129.63
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3484 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
+   "result": "up",
+   "correct": true
+  },
+  {
+   "window": "2026-12-03T14:45:00Z",
+   "window_et": "9:45 AM\u20139:50 AM ET",
+   "side": "up",
+   "chance": 0.6581,
+   "issued_at": "2026-12-03T14:44:01Z",
+   "issued_et": "9:44:01 AM ET",
+   "issued_during": "2026-12-03T14:40:00Z",
+   "basis": "PLAIN sealed UP \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 492 graded FLIP windows PLAIN landed 39%, EARLY 34%",
+   "family": "FLIP",
+   "anchor_px": 52829.915,
+   "drift_usd": 13.93,
+   "fan_usd": [
+    -90.87,
+    -22.54,
+    13.93,
+    46.7,
+    114.12
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3482 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
+   "result": "down",
+   "correct": false
+  },
+  {
+   "window": "2026-12-03T14:35:00Z",
+   "window_et": "9:35 AM\u20139:40 AM ET",
+   "side": "up",
+   "chance": 0.971,
+   "issued_at": "2026-12-03T14:34:47Z",
+   "issued_et": "9:34:47 AM ET",
+   "issued_during": "2026-12-03T14:30:00Z",
+   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 492 graded FLIP windows PLAIN landed 39%, EARLY 34%",
+   "family": "FLIP",
+   "anchor_px": 53443.23,
+   "drift_usd": 41.48,
+   "fan_usd": [
+    -63.25,
+    5.06,
+    41.48,
+    74.25,
+    141.67
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3480 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
+   "result": "up",
+   "correct": true
+  },
   {
    "window": "2026-12-03T14:15:00Z",
    "window_et": "9:15 AM\u20139:20 AM ET",
@@ -1075,121 +1284,6 @@
    "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3476 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
    "result": "down",
    "correct": true
-  },
-  {
-   "window": "2026-12-03T14:05:00Z",
-   "window_et": "9:05 AM\u20139:10 AM ET",
-   "side": "up",
-   "chance": 0.8941,
-   "issued_at": "2026-12-03T14:04:00Z",
-   "issued_et": "9:04:00 AM ET",
-   "issued_during": "2026-12-03T14:00:00Z",
-   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $182 gap and few crossings) \u2014 in 1026 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
-   "family": "CLEAN",
-   "anchor_px": 52705.955,
-   "drift_usd": 34.67,
-   "fan_usd": [
-    -70.06,
-    -1.72,
-    34.67,
-    67.38,
-    134.51
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3474 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
-   "result": "up",
-   "correct": true
-  },
-  {
-   "window": "2026-12-03T14:00:00Z",
-   "window_et": "9:00 AM\u20139:05 AM ET",
-   "side": "up",
-   "chance": 0.5415,
-   "issued_at": "2026-12-03T13:59:51Z",
-   "issued_et": "8:59:51 AM ET",
-   "issued_during": "2026-12-03T13:55:00Z",
-   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a MIXED window (no single pattern owns this window yet) \u2014 in 989 graded MIXED windows PLAIN landed 77%, EARLY 78%",
-   "family": "MIXED",
-   "anchor_px": 52456.545,
-   "drift_usd": 3.65,
-   "fan_usd": [
-    -101.07,
-    -32.76,
-    3.65,
-    36.4,
-    103.5
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3473 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
-   "result": "up",
-   "correct": true
-  },
-  {
-   "window": "2026-12-03T13:45:00Z",
-   "window_et": "8:45 AM\u20138:50 AM ET",
-   "side": "up",
-   "chance": 0.99,
-   "issued_at": "2026-12-03T13:44:44Z",
-   "issued_et": "8:44:44 AM ET",
-   "issued_during": "2026-12-03T13:40:00Z",
-   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $358 gap and few crossings) \u2014 in 1024 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
-   "family": "CLEAN",
-   "anchor_px": 51887.485,
-   "drift_usd": 43.09,
-   "fan_usd": [
-    -61.58,
-    6.73,
-    43.09,
-    75.83,
-    142.44
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3470 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
-   "result": "up",
-   "correct": true
-  },
-  {
-   "window": "2026-12-03T13:40:00Z",
-   "window_et": "8:40 AM\u20138:45 AM ET",
-   "side": "down",
-   "chance": 0.6422,
-   "issued_at": "2026-12-03T13:39:43Z",
-   "issued_et": "8:39:43 AM ET",
-   "issued_during": "2026-12-03T13:35:00Z",
-   "basis": "EARLY sealed DOWN \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $137 gap and few crossings) \u2014 in 1023 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
-   "family": "CLEAN",
-   "anchor_px": 51647.1,
-   "drift_usd": 12.5,
-   "fan_usd": [
-    -92.17,
-    -23.86,
-    12.5,
-    45.24,
-    111.85
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3469 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
-   "result": "up",
-   "correct": false
-  },
-  {
-   "window": "2026-12-03T13:30:00Z",
-   "window_et": "8:30 AM\u20138:35 AM ET",
-   "side": "down",
-   "chance": 0.6236,
-   "issued_at": "2026-12-03T13:29:29Z",
-   "issued_et": "8:29:29 AM ET",
-   "issued_during": "2026-12-03T13:25:00Z",
-   "basis": "PLAIN sealed DOWN \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 488 graded FLIP windows PLAIN landed 39%, EARLY 34%",
-   "family": "FLIP",
-   "anchor_px": 51768.47,
-   "drift_usd": 10.86,
-   "fan_usd": [
-    -93.71,
-    -25.47,
-    10.86,
-    43.6,
-    110.21
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 3467 graded windows; centre tilted by (2 x chance - 1) x median |move| $44",
-   "result": "up",
-   "correct": false
   }
  ],
  "fade_hist": {
