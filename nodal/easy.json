@@ -1,116 +1,107 @@
 {
- "built_at": 1796279171,
- "window": "2026-12-03T06:25:00Z",
- "window_ends_in_s": 229,
+ "built_at": 1796281087,
+ "window": "2026-12-03T06:55:00Z",
+ "window_ends_in_s": 113,
  "daemon": {
   "state": "STALLED",
-  "updated": "2026-12-03T06:27:11Z",
-  "chain": 73002,
+  "updated": "2026-12-03T06:59:52Z",
+  "chain": 73045,
   "stall_components": [
+   "btc5",
+   "btc5_flow",
    "btc_arena",
    "deploy_cycle",
    "gamelog_refresh_cue",
-   "trail_blob"
+   "trail_blob",
+   "fast_tick"
   ],
   "note": "The live pipeline runs as one AI-free program (nodal/live_daemon.py). A stall shows here and in nodal/daemon_state.json \u2014 no agent run needed."
  },
  "wave": {
-  "state": "FLAT",
-  "plain": "going up and down in place \u2014 resting",
-  "drift": 0.0,
-  "range": 0.0,
+  "state": "FALLING",
+  "plain": "going down and staying down",
+  "drift": -78.8,
+  "range": 78.8,
   "flips": 0,
-  "open": 57002.08,
-  "last": 57002.08
+  "open": 56969.905,
+  "last": 56891.095
  },
  "chart": {
   "points": [
    [
-    1796277614,
-    56647.37
+    1796279473,
+    57122.51
    ],
    [
-    1796277779,
-    56821.55
+    1796279581,
+    57282.985
    ],
    [
-    1796277965,
-    56671.895000000004
+    1796279730,
+    57335.0
    ],
    [
-    1796278091,
-    56568.79
+    1796279821,
+    57422.555
    ],
    [
-    1796278222,
-    56276.625
+    1796280060,
+    57314.665
    ],
    [
-    1796278356,
-    56503.630000000005
+    1796280193,
+    57227.125
    ],
    [
-    1796278461,
-    56399.985
+    1796280362,
+    57216.905
    ],
    [
-    1796278564,
-    56312.205
+    1796280466,
+    57017.195
    ],
    [
-    1796278658,
-    56105.49
+    1796280655,
+    56929.32
    ],
    [
-    1796278741,
-    56186.59
+    1796280780,
+    56864.385
    ],
    [
-    1796278844,
-    56582.075
+    1796280947,
+    56969.905
    ],
    [
-    1796278910,
-    56961.39
-   ],
-   [
-    1796278994,
-    57022.38
-   ],
-   [
-    1796279068,
-    57097.43
-   ],
-   [
-    1796279171,
-    57002.08
+    1796281087,
+    56891.095
    ]
   ],
   "bounds": [
-   1796277600,
-   1796277900,
-   1796278200,
-   1796278500,
-   1796278800,
-   1796279100,
-   1796279400
+   1796279400,
+   1796279700,
+   1796280000,
+   1796280300,
+   1796280600,
+   1796280900,
+   1796281200
   ],
-  "open": 57002.08,
-  "wstart": 1796277600,
-  "wend": 1796279400
+  "open": 56969.905,
+  "wstart": 1796279400,
+  "wend": 1796281200
  },
  "models": [
   {
    "name": "PLAIN",
    "mode": "REAL",
-   "streak": 7,
+   "streak": 0,
    "best": 22,
    "bank": 656167809.67,
    "savings": 0.0,
-   "graded": 2605,
-   "wins": 2073,
-   "call": null,
-   "chance": null,
+   "graded": 2610,
+   "wins": 2077,
+   "call": "down",
+   "chance": 0.6716,
    "ask": null,
    "follow": null,
    "sell_text": "Sell when the bid hits 95\u00a2 \u2014 or it rides to the end of the window.",
@@ -120,12 +111,12 @@
   {
    "name": "EARLY",
    "mode": "REAL",
-   "streak": 0,
+   "streak": 1,
    "best": 35,
    "bank": 573762735.11,
    "savings": 536894180.52,
-   "graded": 1938,
-   "wins": 1527,
+   "graded": 1939,
+   "wins": 1528,
    "call": null,
    "chance": null,
    "ask": null,
@@ -145,9 +136,9 @@
    "best": 10,
    "bank": 5.0,
    "savings": 105307.32,
-   "graded": 547,
+   "graded": 548,
    "wins": 257,
-   "call": null,
+   "call": "down",
    "chance": null,
    "ask": null,
    "sell_text": "It gets out by itself: +5\u00a2 profit, the model dropping under 50%, or the window ending.",
@@ -155,43 +146,47 @@
    "payout": null,
    "in_play": false,
    "plays": 0,
-   "seeded": false
+   "seeded": true
   }
  ],
  "tells": [
   {
-   "text": "No live order-book read this window \u2014 the book feed only runs inside RIPTIDE's windows, and we don't guess.",
-   "src": "order book (no poll yet)"
+   "text": "The order book behind RIPTIDE's side is stacked hard \u2014 ladder imbalance 0.98 out of 1.00. One side is pushing much harder than the other.",
+   "src": "order book (RIPTIDE poll, this window)"
   },
   {
-   "text": "The price dropped $95 in the last two minutes \u2014 a real push, not a drift.",
-   "src": "price trail (last 2 minutes)"
+   "text": "All the models that have called are pointing the same way: DOWN.",
+   "src": "the sealed calls"
+  },
+  {
+   "text": "RIPTIDE has its seed and is watching for a dip of 4\u00a2 or more to jump in.",
+   "src": "RIPTIDE sealed seed"
   }
  ],
- "happening": "Bitcoin is FLAT \u2014 going up and down in place \u2014 resting (+0 dollars this window). No model has called yet this window; they usually speak 2\u20133 minutes in. 3 minutes 49 seconds left in the window.",
+ "happening": "Bitcoin is FALLING \u2014 going down and staying down (-79 dollars this window). PLAIN says BUY DOWN; RIPTIDE says BUY DOWN. 1 minutes 53 seconds left in the window.",
  "history": [
   {
-   "window": "2026-12-03T01:15:00Z",
+   "window": "2026-12-03T06:35:00Z",
    "result": "up",
+   "plain": true,
+   "early": true
+  },
+  {
+   "window": "2026-12-03T06:40:00Z",
+   "result": "down",
    "plain": true,
    "early": null
   },
   {
-   "window": "2026-12-03T01:25:00Z",
-   "result": "up",
+   "window": "2026-12-03T06:45:00Z",
+   "result": "down",
    "plain": true,
    "early": null
   },
   {
-   "window": "2026-12-03T01:30:00Z",
+   "window": "2026-12-03T06:50:00Z",
    "result": "up",
-   "plain": true,
-   "early": null
-  },
-  {
-   "window": "2026-12-03T01:35:00Z",
-   "result": "up",
-   "plain": true,
+   "plain": false,
    "early": null
   }
  ],
