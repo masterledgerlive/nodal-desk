@@ -1,123 +1,125 @@
 {
- "built_at": "2026-11-20T04:43:37Z",
+ "built_at": "2026-12-08T04:43:39Z",
  "families": {
   "ONE_TURNER": {
-   "n": 17,
-   "up_rate": 0.471,
+   "n": 767,
+   "up_rate": 0.488,
    "plain_hit": 1.0,
-   "early_hit": 1.0,
-   "crowd_hit": 0.812,
+   "early_hit": 0.762,
+   "crowd_hit": 0.958,
    "everyone_loses_rate": 0.0,
-   "median_break_s": 219
+   "median_break_s": 218
   },
   "FLIP": {
-   "n": 16,
-   "up_rate": 0.375,
-   "plain_hit": null,
-   "early_hit": 0.0,
-   "crowd_hit": 0.5,
-   "everyone_loses_rate": 0.0,
-   "median_break_s": 258
+   "n": 592,
+   "up_rate": 0.512,
+   "plain_hit": 0.389,
+   "early_hit": 0.34,
+   "crowd_hit": 0.735,
+   "everyone_loses_rate": 0.003,
+   "median_break_s": 257
   },
   "CHOP": {
-   "n": 9,
-   "up_rate": 0.444,
-   "plain_hit": null,
-   "early_hit": 1.0,
-   "crowd_hit": 1.0,
+   "n": 548,
+   "up_rate": 0.46,
+   "plain_hit": 0.81,
+   "early_hit": 0.757,
+   "crowd_hit": 0.981,
    "everyone_loses_rate": 0.0,
-   "median_break_s": 252
+   "median_break_s": 236.0
   },
   "CLEAN": {
-   "n": 48,
-   "up_rate": 0.521,
-   "plain_hit": 1.0,
-   "early_hit": 0.824,
-   "crowd_hit": 0.978,
+   "n": 1292,
+   "up_rate": 0.512,
+   "plain_hit": 0.917,
+   "early_hit": 0.842,
+   "crowd_hit": 0.988,
    "everyone_loses_rate": 0.0,
-   "median_break_s": 254
+   "median_break_s": 80.5
   },
   "MIXED": {
-   "n": 50,
-   "up_rate": 0.28,
-   "plain_hit": 0.714,
-   "early_hit": 0.727,
-   "crowd_hit": 0.955,
-   "everyone_loses_rate": 0.04,
-   "median_break_s": 225.0
+   "n": 1213,
+   "up_rate": 0.465,
+   "plain_hit": 0.769,
+   "early_hit": 0.785,
+   "crowd_hit": 0.985,
+   "everyone_loses_rate": 0.002,
+   "median_break_s": 222.0
   }
  },
  "findings": [
   {
    "title": "Coverage \u2014 read this first",
-   "text": "The path library holds 145 windows with recorded price paths (106 partial \u2014 RIPTIDE-seeded windows polled late, 2026-11-17\u219219; the rest full from the pathwatch start). Families below are counted from those paths only. The ledger scan covers every graded window the desk has sealed, path or no path. Selection warning: every partial-path window is one RIPTIDE seeded on \u2014 a parent had already called it \u2014 so family hit rates are conditional on that and read higher than an all-windows rate would. Full-coverage windows carry no such filter.",
+   "text": "The path library holds 4417 windows with recorded price paths (864 partial \u2014 RIPTIDE-seeded windows polled late, 2026-11-17\u219219; the rest full from the pathwatch start). Families below are counted from those paths only. The ledger scan covers every graded window the desk has sealed, path or no path. Selection warning: every partial-path window is one RIPTIDE seeded on \u2014 a parent had already called it \u2014 so family hit rates are conditional on that and read higher than an all-windows rate would. Full-coverage windows carry no such filter.",
    "numbers": {
-    "snapshots": 145,
-    "partial": 106,
+    "snapshots": 4417,
+    "partial": 864,
     "census": {
-     "ONE_TURNER": 17,
-     "CLEAN": 48,
-     "FLIP": 16,
-     "CHOP": 9,
-     "MIXED": 50,
+     "ONE_TURNER": 767,
+     "CLEAN": 1292,
+     "FLIP": 592,
+     "CHOP": 548,
+     "MIXED": 1213,
      "null": 5
     }
    }
   },
   {
    "title": "Everyone-loses windows (the prime family)",
-   "text": "Of 13 path windows where PLAIN, EARLY and the caller majority all took a side, 2 (15.4%) ended with ALL of them wrong. These windows are tagged in the library; their WHY labels are the first thing to study.",
+   "text": "Of 115 path windows where PLAIN, EARLY and the caller majority all took a side, 4 (3.5%) ended with ALL of them wrong. These windows are tagged in the library; their WHY labels are the first thing to study.",
    "numbers": {
-    "all_sided": 13,
-    "everyone_loses": 2,
+    "all_sided": 115,
+    "everyone_loses": 4,
     "windows": [
      "2026-11-18T09:15:00Z",
-     "2026-11-18T14:25:00Z"
+     "2026-11-18T14:25:00Z",
+     "2026-11-21T21:40:00Z",
+     "2026-11-23T10:10:00Z"
     ]
    }
   },
   {
    "title": "Flip anatomy",
-   "text": "16 windows flipped: a side led at a median 0.86 mid before the 240s mark and still lost. The final break (last 50c cross) came at a median 258s. 5 of 16 carried a late-fire label (winner's mid +0.20 or more in the final minute); 3 carried a BTC-lurch label (spot moved 0.15%+ inside the window).",
+   "text": "592 windows flipped: a side led at a median 0.795 mid before the 240s mark and still lost. The final break (last 50c cross) came at a median 257s. 157 of 592 carried a late-fire label (winner's mid +0.20 or more in the final minute); 136 carried a BTC-lurch label (spot moved 0.15%+ inside the window).",
    "numbers": {
-    "n": 16,
-    "late_fire": 5,
-    "btc_lurch": 3
+    "n": 592,
+    "late_fire": 157,
+    "btc_lurch": 136
    }
   },
   {
    "title": "One-turners",
-   "text": "17 one-turners: quiet first (median pre-move range 0.12), then one move of a median 0.45 mid points at a median 227s in, and no cross-back after. The seconds before the step are where the WHY hunt concentrates.",
+   "text": "767 one-turners: quiet first (median pre-move range 0.205), then one move of a median 0.43 mid points at a median 229s in, and no cross-back after. The seconds before the step are where the WHY hunt concentrates.",
    "numbers": {
-    "n": 17
+    "n": 767
    }
   },
   {
    "title": "Chop vs clean \u2014 is confusion itself the tell?",
-   "text": "CHOP windows: 9 (median 5 crosses of 50c). In chop, PLAIN hit no counted calls (n=0) and the crowd 100.0% (n=9). In CLEAN windows (48), PLAIN hit 100.0% (n=5) and the crowd 97.8% (n=45). If chop accuracy sits near coin-flip while clean accuracy holds, the confusion is the signal \u2014 the numbers above are the verdict, whichever way they land.",
+   "text": "CHOP windows: 548 (median 5.0 crosses of 50c). In chop, PLAIN hit 81.0% (n=42) and the crowd 98.1% (n=371). In CLEAN windows (1292), PLAIN hit 91.7% (n=60) and the crowd 98.8% (n=865). If chop accuracy sits near coin-flip while clean accuracy holds, the confusion is the signal \u2014 the numbers above are the verdict, whichever way they land.",
    "numbers": {
-    "chop_n": 9,
-    "clean_n": 48,
-    "chop_plain_hit": "no counted calls",
-    "clean_plain_hit": "100.0%",
-    "chop_crowd_hit": "100.0%",
-    "clean_crowd_hit": "97.8%"
+    "chop_n": 548,
+    "clean_n": 1292,
+    "chop_plain_hit": "81.0%",
+    "clean_plain_hit": "91.7%",
+    "chop_crowd_hit": "98.1%",
+    "clean_crowd_hit": "98.8%"
    }
   },
   {
    "title": "Everyone-loses, ledger-wide",
-   "text": "Across all sealed graded windows where PLAIN, EARLY and the caller majority all have grades (244 windows), all three were wrong together 7 times (2.9%). That is the base rate the flip family has to beat to mean anything.",
+   "text": "Across all sealed graded windows where PLAIN, EARLY and the caller majority all have grades (1179 windows), all three were wrong together 35 times (3.0%). That is the base rate the flip family has to beat to mean anything.",
    "numbers": {
-    "graded_trio_windows": 244,
-    "all_wrong": 7
+    "graded_trio_windows": 1179,
+    "all_wrong": 35
    }
   },
   {
    "title": "When windows actually break",
-   "text": "Of 72 path windows with a final 50c cross, the decision point (last cross) sat at a median 233.0s, and 34 (47.2%) broke in the final minute. Anything decided before that is path, not decision.",
+   "text": "Of 2892 path windows with a final 50c cross, the decision point (last cross) sat at a median 227.0s, and 1262 (43.6%) broke in the final minute. Anything decided before that is path, not decision.",
    "numbers": {
-    "n": 72,
-    "late_breaks": 34
+    "n": 2892,
+    "late_breaks": 1262
    }
   }
  ]
