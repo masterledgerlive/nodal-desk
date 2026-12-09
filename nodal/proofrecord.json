@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T07:03:12Z",
+ "built_at": "2026-12-09T08:09:05Z",
  "conventions": [
   "Every step under a call comes from the sealed ledger \u2014 nothing here is reconstructed from memory.",
   "EARLY and RIPTIDE WHY / EXIT lines are the engines' own sealed words, quoted.",
@@ -69,8 +69,8 @@
      }
     ],
     "priced": 339,
-    "unpriced": 2513,
-    "streak_now": 0,
+    "unpriced": 2514,
+    "streak_now": 1,
     "streak_best": 27,
     "savings": 0.0,
     "counterfactual": 656166727.72,
@@ -155,10 +155,51 @@
     "lent_out": 0,
     "defaults_suffered": 0,
     "defaults_caused": 0,
-    "calls_total": 2853,
+    "calls_total": 2854,
     "calls_listed": 150
    },
    "calls": [
+    {
+     "engine": "PLAIN",
+     "window": "2026-12-09T07:15:00Z",
+     "side": "down",
+     "chance": 0.6282,
+     "result": "down",
+     "correct": true,
+     "brier": 0.1382,
+     "seq": [
+      86612,
+      86631
+     ],
+     "steps": [
+      {
+       "kind": "STATE",
+       "at": "2026-12-09T07:15:00Z",
+       "text": "Window opened \u2014 index open 48,021.65."
+      },
+      {
+       "kind": "CHECK",
+       "at": "+174s",
+       "text": "Index verified from coinbase + kraken (stand-in median); live index 47,970.05 at the call; remaining sigma 0.0033."
+      },
+      {
+       "kind": "WHY",
+       "at": "+174s",
+       "text": "BTC fell $52 from the open with 125s left \u2014 the model put DOWN at 63% (call floor 60%). Called 174s in. [read off the sealed call fields]"
+      },
+      {
+       "kind": "EXIT",
+       "at": "\u2014",
+       "text": "No exit decision \u2014 PLAIN rides to settlement by rule. (The real-run overlay would sell at a 95\u00a2 bid; the sim lane holds.)"
+      },
+      {
+       "kind": "SETTLE",
+       "at": "2026-12-09T07:15:00Z",
+       "text": "Settled DOWN \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call RIGHT \u2713 \u00b7 Brier 0.1382."
+      }
+     ],
+     "priced": null
+    },
     {
      "engine": "PLAIN",
      "window": "2026-12-09T06:20:00Z",
@@ -6264,47 +6305,6 @@
        "kind": "SETTLE",
        "at": "2026-12-05T06:55:00Z",
        "text": "Settled DOWN \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call RIGHT \u2713 \u00b7 Brier 0.1364."
-      }
-     ],
-     "priced": null
-    },
-    {
-     "engine": "PLAIN",
-     "window": "2026-12-05T06:30:00Z",
-     "side": "down",
-     "chance": 0.8935,
-     "result": "down",
-     "correct": true,
-     "brier": 0.0113,
-     "seq": [
-      76470,
-      76482
-     ],
-     "steps": [
-      {
-       "kind": "STATE",
-       "at": "2026-12-05T06:30:00Z",
-       "text": "Window opened \u2014 index open 44,788.78."
-      },
-      {
-       "kind": "CHECK",
-       "at": "+186s",
-       "text": "Index verified from coinbase + kraken (stand-in median); live index 44,645.07 at the call; remaining sigma 0.0026."
-      },
-      {
-       "kind": "WHY",
-       "at": "+186s",
-       "text": "BTC fell $144 from the open with 113s left \u2014 the model put DOWN at 89% (call floor 60%). Called 186s in. [read off the sealed call fields]"
-      },
-      {
-       "kind": "EXIT",
-       "at": "\u2014",
-       "text": "No exit decision \u2014 PLAIN rides to settlement by rule. (The real-run overlay would sell at a 95\u00a2 bid; the sim lane holds.)"
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-12-05T06:30:00Z",
-       "text": "Settled DOWN \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call RIGHT \u2713 \u00b7 Brier 0.0113."
       }
      ],
      "priced": null
@@ -20112,10 +20112,41 @@
      "MAN": 0
     },
     "banking_note": "RIPTIDE stakes are sized by its own engine, so its line takes the savings skim + run segmentation only (no replay staking, no loans). The counterfactual is its actual sealed book.",
-    "calls_total": 3059,
+    "calls_total": 3060,
     "calls_listed": 150
    },
    "calls": [
+    {
+     "engine": "RIPTIDE",
+     "window": "2026-12-09T07:15:00Z",
+     "side": "down",
+     "chance": null,
+     "result": "down",
+     "correct": false,
+     "haul_law": 0,
+     "seq": [
+      86616,
+      86633
+     ],
+     "steps": [
+      {
+       "kind": "WHY",
+       "at": "2026-12-09T07:15:00Z",
+       "text": "Seeded DOWN \u2014 basis: only PLAIN called by seed time; followed PLAIN."
+      },
+      {
+       "kind": "STATE",
+       "at": "2026-12-09T07:15:00Z",
+       "text": "Seeded but no entry trigger fired \u2014 no play this window."
+      },
+      {
+       "kind": "SETTLE",
+       "at": "2026-12-09T07:15:00Z",
+       "text": "Window settled DOWN \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
+      }
+     ],
+     "priced": null
+    },
     {
      "engine": "RIPTIDE",
      "window": "2026-12-09T06:20:00Z",
@@ -24741,37 +24772,6 @@
        "kind": "SETTLE",
        "at": "2026-12-05T06:25:00Z",
        "text": "Window settled DOWN \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
-      }
-     ],
-     "priced": null
-    },
-    {
-     "engine": "RIPTIDE",
-     "window": "2026-12-05T06:20:00Z",
-     "side": "up",
-     "chance": null,
-     "result": "up",
-     "correct": false,
-     "haul_law": 0,
-     "seq": [
-      76454,
-      76469
-     ],
-     "steps": [
-      {
-       "kind": "WHY",
-       "at": "2026-12-05T06:20:00Z",
-       "text": "Seeded UP \u2014 basis: only PLAIN called by seed time; followed PLAIN."
-      },
-      {
-       "kind": "STATE",
-       "at": "2026-12-05T06:20:00Z",
-       "text": "Seeded but no entry trigger fired \u2014 no play this window."
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-12-05T06:20:00Z",
-       "text": "Window settled UP \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
       }
      ],
      "priced": null
