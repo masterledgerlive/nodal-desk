@@ -1,16 +1,16 @@
 {
- "built_at": "2026-12-18T22:03:49Z",
+ "built_at": "2026-12-18T22:11:04Z",
  "daemon": {
   "state": "STALLED",
-  "updated": "2026-12-18T22:03:41Z",
-  "chain": 101042,
+  "updated": "2026-12-18T22:09:44Z",
+  "chain": 101059,
   "stall_components": [
    "btc_arena",
    "deploy_cycle"
   ],
   "note": "The live pipeline runs as one AI-free program (nodal/live_daemon.py). A stall shows here and in nodal/daemon_state.json \u2014 no agent run needed."
  },
- "chain_records": 101042,
+ "chain_records": 101062,
  "step_mirror": {
   "about": "Every play as a step show: STEP 1 the call seals \u00b7 STEP 2 the BUY press at the card price \u00b7 STEP 3 the SELL at the recommended position, or the SWITCH when the engine flips \u00b7 STEP 4 the settle and the at-price score with its check mark. Watch a play unfold step by step, exactly as the person pressing would live it.",
   "cadence": "A step appears when its sealed record lands. The AI-free pipeline daemon refreshes this page the moment a call seals \u2014 the page is the screen now; chat relays are off.",
@@ -513,13 +513,19 @@
     "why": "Press it \u2014 ask 48c is inside the guard (EARLY's 88c value line)."
    },
    "press": {
-    "action": "BUY",
+    "action": "SWITCH",
     "side": "down",
     "buy": 0.48,
     "stake": 0.5,
     "sell": 0.88,
-    "sell_text": "SELL at the 88c TAKE VALUE line when the engine calls TAKE VALUE \u2014 the early read is banked there. No value call and no flip = hold to settlement.",
-    "switch": null,
+    "sell_text": "SWITCH \u2014 the engine flipped (SAVE_FLIP): sell the DOWN side and take UP for the final answer, ridden to settlement. The flip leg has no sealed ask (the watch seals one only while a real position is held), so the card scores the priced legs only.",
+    "switch": {
+     "from_side": "down",
+     "to_side": "up",
+     "kind_flip": "SAVE_FLIP",
+     "at_elapsed_s": 233,
+     "why": "No value banked and the early read is being run over: BTC crossed back through the open to $+31 and the model puts UP at 82% with 66s left. SAVE FLIP \u2014 take the other side for the final answer rather than ride a dead call."
+    },
     "note": null
    },
    "steps": [
@@ -542,12 +548,76 @@
      "n": 2
     },
     {
+     "kind": "SWITCH",
+     "state": "done",
+     "ts": "2026-12-18T22:04:06+0000",
+     "seq": 101043,
+     "source": "SEALED RECORD",
+     "text": "STEP 3 \u00b7 SWITCH \u2014 the engine flipped (SAVE_FLIP) at +233s: DOWN \u2192 UP, ridden to settlement as the final answer. No value banked and the early read is being run over: BTC crossed back through the open to $+31 and the model puts UP at 82% with 66s left. SAVE FLIP \u2014 take the other side for the final answer rather than ride a dead call.",
+     "n": 3
+    },
+    {
+     "kind": "SETTLE",
+     "state": "pending",
+     "ts": null,
+     "seq": null,
+     "source": "SEALED RECORD",
+     "text": "STEP 4 \u00b7 Settles at window end 2026-12-18T22:05:00Z \u2014 the score at the card prices lands here.",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "engine": "RIPTIDE",
+   "window": "2026-12-18T22:00:00Z",
+   "side": "down",
+   "chance": null,
+   "result": null,
+   "win": null,
+   "points": null,
+   "double": false,
+   "mode": "TEST",
+   "streak_after": 0,
+   "check": false,
+   "status": "LIVE",
+   "seq": 101047,
+   "window_ends": "2026-12-18T22:05:00Z",
+   "press": {
+    "action": "WATCH",
+    "side": "down",
+    "buy": null,
+    "stake": null,
+    "sell": null,
+    "sell_text": "Seeded \u2014 no entry trigger yet. RIPTIDE enters on its own dip rule and exits itself (+5c, model under 50%, or window end); its sealed exit prints here when it plays.",
+    "switch": null,
+    "note": "RIPTIDE's card prices are its own sealed book \u2014 entry and exit avgs from its PLAY records, fees already in its law P&L."
+   },
+   "steps": [
+    {
+     "kind": "CALL",
+     "state": "done",
+     "ts": "2026-12-18T22:05:10+0000",
+     "seq": 101047,
+     "source": "SEALED RECORD",
+     "text": "STEP 1 \u00b7 SEED sealed \u2014 DOWN for the 22:00Z window (followed: EARLY). The seed watches for its dip entry.",
+     "n": 1
+    },
+    {
+     "kind": "BUY",
+     "state": "due",
+     "ts": null,
+     "seq": null,
+     "source": "SEALED RECORD",
+     "text": "STEP 2 \u00b7 Waiting on its dip rule \u2014 RIPTIDE presses itself when the mid falls 4c+ with the model holding.",
+     "n": 2
+    },
+    {
      "kind": "SELL",
      "state": "pending",
      "ts": null,
      "seq": null,
      "source": "SEALED RECORD",
-     "text": "STEP 3 \u00b7 Watching \u2014 TAKE VALUE at the 88c line or one flip, if the engine calls it; otherwise the position rides to settlement. The step lands here the moment the engine calls it.",
+     "text": "STEP 3 \u00b7 Its exits print here the moment it plays \u2014 RIPTIDE sells itself (+5c, model under 50%, or window end).",
      "n": 3
     },
     {
@@ -1503,13 +1573,19 @@
     "why": "Press it \u2014 ask 48c is inside the guard (EARLY's 88c value line)."
    },
    "press": {
-    "action": "BUY",
+    "action": "SWITCH",
     "side": "down",
     "buy": 0.48,
     "stake": 0.5,
     "sell": 0.88,
-    "sell_text": "SELL at the 88c TAKE VALUE line when the engine calls TAKE VALUE \u2014 the early read is banked there. No value call and no flip = hold to settlement.",
-    "switch": null,
+    "sell_text": "SWITCH \u2014 the engine flipped (SAVE_FLIP): sell the DOWN side and take UP for the final answer, ridden to settlement. The flip leg has no sealed ask (the watch seals one only while a real position is held), so the card scores the priced legs only.",
+    "switch": {
+     "from_side": "down",
+     "to_side": "up",
+     "kind_flip": "SAVE_FLIP",
+     "at_elapsed_s": 233,
+     "why": "No value banked and the early read is being run over: BTC crossed back through the open to $+31 and the model puts UP at 82% with 66s left. SAVE FLIP \u2014 take the other side for the final answer rather than ride a dead call."
+    },
     "note": null
    },
    "steps": [
@@ -1532,12 +1608,76 @@
      "n": 2
     },
     {
+     "kind": "SWITCH",
+     "state": "done",
+     "ts": "2026-12-18T22:04:06+0000",
+     "seq": 101043,
+     "source": "SEALED RECORD",
+     "text": "STEP 3 \u00b7 SWITCH \u2014 the engine flipped (SAVE_FLIP) at +233s: DOWN \u2192 UP, ridden to settlement as the final answer. No value banked and the early read is being run over: BTC crossed back through the open to $+31 and the model puts UP at 82% with 66s left. SAVE FLIP \u2014 take the other side for the final answer rather than ride a dead call.",
+     "n": 3
+    },
+    {
+     "kind": "SETTLE",
+     "state": "pending",
+     "ts": null,
+     "seq": null,
+     "source": "SEALED RECORD",
+     "text": "STEP 4 \u00b7 Settles at window end 2026-12-18T22:05:00Z \u2014 the score at the card prices lands here.",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "engine": "RIPTIDE",
+   "window": "2026-12-18T22:00:00Z",
+   "side": "down",
+   "chance": null,
+   "result": null,
+   "win": null,
+   "points": null,
+   "double": false,
+   "mode": "TEST",
+   "streak_after": 0,
+   "check": false,
+   "status": "LIVE",
+   "seq": 101047,
+   "window_ends": "2026-12-18T22:05:00Z",
+   "press": {
+    "action": "WATCH",
+    "side": "down",
+    "buy": null,
+    "stake": null,
+    "sell": null,
+    "sell_text": "Seeded \u2014 no entry trigger yet. RIPTIDE enters on its own dip rule and exits itself (+5c, model under 50%, or window end); its sealed exit prints here when it plays.",
+    "switch": null,
+    "note": "RIPTIDE's card prices are its own sealed book \u2014 entry and exit avgs from its PLAY records, fees already in its law P&L."
+   },
+   "steps": [
+    {
+     "kind": "CALL",
+     "state": "done",
+     "ts": "2026-12-18T22:05:10+0000",
+     "seq": 101047,
+     "source": "SEALED RECORD",
+     "text": "STEP 1 \u00b7 SEED sealed \u2014 DOWN for the 22:00Z window (followed: EARLY). The seed watches for its dip entry.",
+     "n": 1
+    },
+    {
+     "kind": "BUY",
+     "state": "due",
+     "ts": null,
+     "seq": null,
+     "source": "SEALED RECORD",
+     "text": "STEP 2 \u00b7 Waiting on its dip rule \u2014 RIPTIDE presses itself when the mid falls 4c+ with the model holding.",
+     "n": 2
+    },
+    {
      "kind": "SELL",
      "state": "pending",
      "ts": null,
      "seq": null,
      "source": "SEALED RECORD",
-     "text": "STEP 3 \u00b7 Watching \u2014 TAKE VALUE at the 88c line or one flip, if the engine calls it; otherwise the position rides to settlement. The step lands here the moment the engine calls it.",
+     "text": "STEP 3 \u00b7 Its exits print here the moment it plays \u2014 RIPTIDE sells itself (+5c, model under 50%, or window end).",
      "n": 3
     },
     {
@@ -6828,71 +6968,6 @@
      "seq": 82760,
      "source": "SEALED RECORD",
      "text": "STEP 4 \u00b7 SETTLED \u2014 result DOWN. Direction right \u2014 the call landed. \u2714 EARNED \u2014 on a roll AND paid at the card prices.",
-     "n": 4
-    }
-   ]
-  },
-  {
-   "engine": "RIPTIDE",
-   "window": "2026-12-07T21:35:00Z",
-   "side": "down",
-   "chance": null,
-   "result": "down",
-   "win": null,
-   "points": 0,
-   "double": false,
-   "mode": "TEST",
-   "noplay": true,
-   "streak_after": 0,
-   "check": false,
-   "status": "SETTLED",
-   "seq": 82764,
-   "window_ends": "2026-12-07T21:40:00Z",
-   "press": {
-    "action": "WATCH",
-    "side": "down",
-    "buy": null,
-    "stake": null,
-    "sell": null,
-    "sell_text": "Seeded \u2014 no entry trigger yet. RIPTIDE enters on its own dip rule and exits itself (+5c, model under 50%, or window end); its sealed exit prints here when it plays.",
-    "switch": null,
-    "note": "RIPTIDE's card prices are its own sealed book \u2014 entry and exit avgs from its PLAY records, fees already in its law P&L."
-   },
-   "steps": [
-    {
-     "kind": "CALL",
-     "state": "done",
-     "ts": "2026-12-07T21:38:48+0000",
-     "seq": 82741,
-     "source": "SEALED RECORD",
-     "text": "STEP 1 \u00b7 SEED sealed \u2014 DOWN for the 21:35Z window (followed: EARLY). The seed watches for its dip entry.",
-     "n": 1
-    },
-    {
-     "kind": "BUY",
-     "state": "na",
-     "ts": null,
-     "seq": null,
-     "source": "SEALED RECORD",
-     "text": "STEP 2 \u00b7 No entry trigger fired \u2014 no buy. The seed watched and passed.",
-     "n": 2
-    },
-    {
-     "kind": "SELL",
-     "state": "na",
-     "ts": null,
-     "seq": null,
-     "source": "SEALED RECORD",
-     "text": "STEP 3 \u00b7 Nothing held \u2014 nothing to sell.",
-     "n": 3
-    },
-    {
-     "kind": "SETTLE",
-     "state": "done",
-     "ts": "2026-12-07T21:46:43+0000",
-     "seq": 82764,
-     "source": "SEALED RECORD",
-     "text": "STEP 4 \u00b7 SETTLED \u2014 result DOWN. Seed only, no play: no money moved, streaks untouched.",
      "n": 4
     }
    ]
