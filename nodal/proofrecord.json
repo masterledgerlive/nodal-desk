@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-19T04:37:54Z",
+ "built_at": "2026-12-19T05:07:22Z",
  "conventions": [
   "Every step under a call comes from the sealed ledger \u2014 nothing here is reconstructed from memory.",
   "EARLY and RIPTIDE WHY / EXIT lines are the engines' own sealed words, quoted.",
@@ -69,8 +69,8 @@
      }
     ],
     "priced": 339,
-    "unpriced": 2570,
-    "streak_now": 1,
+    "unpriced": 2571,
+    "streak_now": 2,
     "streak_best": 27,
     "savings": 0.0,
     "counterfactual": 656166727.72,
@@ -155,10 +155,51 @@
     "lent_out": 0,
     "defaults_suffered": 0,
     "defaults_caused": 0,
-    "calls_total": 2910,
+    "calls_total": 2911,
     "calls_listed": 150
    },
    "calls": [
+    {
+     "engine": "PLAIN",
+     "window": "2026-12-19T04:50:00Z",
+     "side": "down",
+     "chance": 0.7203,
+     "result": "down",
+     "correct": true,
+     "brier": 0.0782,
+     "seq": [
+      102005,
+      102026
+     ],
+     "steps": [
+      {
+       "kind": "STATE",
+       "at": "2026-12-19T04:50:00Z",
+       "text": "Window opened \u2014 index open 46,877.00."
+      },
+      {
+       "kind": "CHECK",
+       "at": "+168s",
+       "text": "Index verified from coinbase + kraken (stand-in median); live index 46,853.02 at the call; remaining sigma 0.0009."
+      },
+      {
+       "kind": "WHY",
+       "at": "+168s",
+       "text": "BTC fell $24 from the open with 131s left \u2014 the model put DOWN at 72% (call floor 60%). Called 168s in. [read off the sealed call fields]"
+      },
+      {
+       "kind": "EXIT",
+       "at": "\u2014",
+       "text": "No exit decision \u2014 PLAIN rides to settlement by rule. (The real-run overlay would sell at a 95\u00a2 bid; the sim lane holds.)"
+      },
+      {
+       "kind": "SETTLE",
+       "at": "2026-12-19T04:50:00Z",
+       "text": "Settled DOWN \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call RIGHT \u2713 \u00b7 Brier 0.0782."
+      }
+     ],
+     "priced": null
+    },
     {
      "engine": "PLAIN",
      "window": "2026-12-19T04:15:00Z",
@@ -6264,47 +6305,6 @@
        "kind": "SETTLE",
        "at": "2026-12-06T06:05:00Z",
        "text": "Settled UP \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call RIGHT \u2713 \u00b7 Brier 0.0516."
-      }
-     ],
-     "priced": null
-    },
-    {
-     "engine": "PLAIN",
-     "window": "2026-12-06T05:15:00Z",
-     "side": "up",
-     "chance": 0.6942,
-     "result": "down",
-     "correct": false,
-     "brier": 0.4819,
-     "seq": [
-      79151,
-      79161
-     ],
-     "steps": [
-      {
-       "kind": "STATE",
-       "at": "2026-12-06T05:15:00Z",
-       "text": "Window opened \u2014 index open 43,767.20."
-      },
-      {
-       "kind": "CHECK",
-       "at": "+187s",
-       "text": "Index verified from coinbase + kraken (stand-in median); live index 43,812.73 at the call; remaining sigma 0.0020."
-      },
-      {
-       "kind": "WHY",
-       "at": "+187s",
-       "text": "BTC rose $46 from the open with 112s left \u2014 the model put UP at 69% (call floor 60%). Called 187s in. [read off the sealed call fields]"
-      },
-      {
-       "kind": "EXIT",
-       "at": "\u2014",
-       "text": "No exit decision \u2014 PLAIN rides to settlement by rule. (The real-run overlay would sell at a 95\u00a2 bid; the sim lane holds.)"
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-12-06T05:15:00Z",
-       "text": "Settled DOWN \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call WRONG \u2717 \u00b7 Brier 0.4819."
       }
      ],
      "priced": null
@@ -20079,13 +20079,44 @@
     "borrows_today": {
      "PEER": 0,
      "SELF": 0,
-     "MAN": 1
+     "MAN": 0
     },
     "banking_note": "RIPTIDE stakes are sized by its own engine, so its line takes the savings skim + run segmentation only (no replay staking, no loans). The counterfactual is its actual sealed book.",
-    "calls_total": 3117,
+    "calls_total": 3118,
     "calls_listed": 150
    },
    "calls": [
+    {
+     "engine": "RIPTIDE",
+     "window": "2026-12-19T04:50:00Z",
+     "side": "down",
+     "chance": null,
+     "result": "down",
+     "correct": false,
+     "haul_law": 0,
+     "seq": [
+      102007,
+      102029
+     ],
+     "steps": [
+      {
+       "kind": "WHY",
+       "at": "2026-12-19T04:50:00Z",
+       "text": "Seeded DOWN \u2014 basis: only PLAIN called by seed time; followed PLAIN."
+      },
+      {
+       "kind": "STATE",
+       "at": "2026-12-19T04:50:00Z",
+       "text": "Seeded but no entry trigger fired \u2014 no play this window."
+      },
+      {
+       "kind": "SETTLE",
+       "at": "2026-12-19T04:50:00Z",
+       "text": "Window settled DOWN \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
+      }
+     ],
+     "priced": null
+    },
     {
      "engine": "RIPTIDE",
      "window": "2026-12-19T04:15:00Z",
@@ -24715,37 +24746,6 @@
       {
        "kind": "SETTLE",
        "at": "2026-12-06T04:55:00Z",
-       "text": "Window settled DOWN \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
-      }
-     ],
-     "priced": null
-    },
-    {
-     "engine": "RIPTIDE",
-     "window": "2026-12-06T04:30:00Z",
-     "side": "down",
-     "chance": null,
-     "result": "down",
-     "correct": false,
-     "haul_law": 0,
-     "seq": [
-      79047,
-      79069
-     ],
-     "steps": [
-      {
-       "kind": "WHY",
-       "at": "2026-12-06T04:30:00Z",
-       "text": "Seeded DOWN \u2014 basis: only PLAIN called by seed time; followed PLAIN."
-      },
-      {
-       "kind": "STATE",
-       "at": "2026-12-06T04:30:00Z",
-       "text": "Seeded but no entry trigger fired \u2014 no play this window."
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-12-06T04:30:00Z",
        "text": "Window settled DOWN \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
       }
      ],
