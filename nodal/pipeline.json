@@ -1,78 +1,127 @@
 {
- "built_at": "2026-12-19T09:37:07Z",
- "built_et": "4:37:07 AM ET",
+ "built_at": "2026-12-19T10:25:58Z",
+ "built_et": "5:25:58 AM ET",
  "grain_note": "Price paths: pathwatch polls (~1/min) + EARLY's window samples; this page adds its own 5s Coinbase+Kraken tick while open. Nothing is smoothed or interpolated.",
  "live": {
-  "window": "2026-12-19T09:35:00Z",
-  "window_et": "4:35 AM\u20134:40 AM ET",
-  "open_px": 46959.59,
-  "elapsed_now": 127,
+  "window": "2026-12-19T10:20:00Z",
+  "window_et": "5:20 AM\u20135:25 AM ET",
+  "open_px": 46960.22,
+  "elapsed_now": 358,
   "path": [
    {
-    "t": 1797672937,
-    "elapsed": 37,
-    "px": 46956.7
+    "t": 1797675618,
+    "elapsed": 18,
+    "px": 46957.05
    },
    {
-    "t": 1797672939,
-    "elapsed": 39,
-    "px": 46959.59
+    "t": 1797675627,
+    "elapsed": 27,
+    "px": 46960.22
    },
    {
-    "t": 1797672982,
-    "elapsed": 82,
-    "px": 46967.325
+    "t": 1797675674,
+    "elapsed": 74,
+    "px": 46925.17
+   },
+   {
+    "t": 1797675734,
+    "elapsed": 134,
+    "px": 46894.2
+   },
+   {
+    "t": 1797675759,
+    "elapsed": 159,
+    "px": 46868.229999999996
+   },
+   {
+    "t": 1797675768,
+    "elapsed": 168,
+    "px": 46868.229999999996
+   },
+   {
+    "t": 1797675829,
+    "elapsed": 229,
+    "px": 46890.28
+   },
+   {
+    "t": 1797675875,
+    "elapsed": 275,
+    "px": 46889.43
    }
   ],
   "tape": [
    {
+    "who": "PLAIN",
+    "kind": "seal",
+    "side": "up",
+    "pct": 69.6,
+    "t": 1797675144,
+    "px": null,
+    "label": "PLAIN seal",
+    "key": "P-seal",
+    "elapsed": -456,
+    "at_et": "5:12:24 AM ET"
+   },
+   {
     "who": "TERRY",
     "kind": "lean",
     "side": "uncertain",
-    "pct": 49.4,
-    "t": 1797672901,
-    "px": 46956.7,
+    "pct": 14.3,
+    "t": 1797675600,
+    "px": 46957.05,
     "label": "Terry LEAN",
-    "key": "T-lean-uncertain-1797672901",
-    "elapsed": 1,
-    "at_et": "4:35:01 AM ET"
+    "key": "T-lean-uncertain-1797675600",
+    "elapsed": 0,
+    "at_et": "5:20:00 AM ET"
+   },
+   {
+    "who": "EARLY",
+    "kind": "read",
+    "side": "down",
+    "pct": 99.0,
+    "t": 1797675759,
+    "px": 46868.229999999996,
+    "label": "EARLY read",
+    "key": "E-read-1797675759",
+    "elapsed": 159,
+    "at_et": "5:22:39 AM ET"
    }
   ],
   "power": {
    "early": {
-    "side": null,
-    "pct": null,
+    "side": "down",
+    "pct": 99.0,
     "label": "EARLY lean"
    },
    "plain": {
-    "side": null,
-    "pct": null,
-    "label": "PLAIN \u2014 no read yet"
+    "side": "down",
+    "pct": 99.0,
+    "label": "PLAIN seal"
    },
    "terry": {
     "side": "uncertain",
-    "pct": 40.0,
+    "pct": 74.5,
     "label": "Terry LEAN"
    },
    "micro": {
     "side": "uncertain",
-    "pct": 40.0,
+    "pct": 74.5,
     "label": "armed \u2014 rides Terry's first call when it fires"
    },
    "route": {
-    "family": "MIXED",
-    "why": "no single pattern owns this window yet",
-    "agree_side": "uncertain",
-    "agree_n": 1,
-    "agree_of": 1
+    "family": "CLEAN",
+    "why": "one side has dominated from early, with a $92 gap and few crossings",
+    "agree_side": "down",
+    "agree_n": 2,
+    "agree_of": 3
    }
   },
   "route": {
-   "family": "MIXED",
-   "why": "no single pattern owns this window yet",
-   "n": 1460,
-   "plain_hit": 0.769,
-   "early_hit": 0.78,
+   "family": "CLEAN",
+   "why": "one side has dominated from early, with a $92 gap and few crossings",
+   "n": 1684,
+   "plain_hit": 0.917,
+   "early_hit": 0.843,
    "archetype": [
     {
      "elapsed": 0,
@@ -112,11 +161,11 @@
     },
     {
      "elapsed": 270,
-     "rel": -0.01
+     "rel": 0.0
     },
     {
      "elapsed": 300,
-     "rel": 0.74
+     "rel": 0.14
     }
    ]
   },
@@ -124,239 +173,272 @@
   "fade": null
  },
  "next": {
-  "window": "2026-12-19T09:40:00Z",
-  "window_et": "4:40 AM\u20134:45 AM ET",
+  "window": "2026-12-19T10:25:00Z",
+  "window_et": "5:25 AM\u20135:30 AM ET",
   "prediction": null,
   "forming": {
-   "side": "up",
-   "chance": 0.55,
-   "source": "price drift only \u2014 no engine read yet",
-   "family": "MIXED",
-   "basis": "no single pattern owns this window yet",
+   "side": "down",
+   "chance": 0.99,
+   "source": "PLAIN sealed DOWN",
+   "family": "CLEAN",
+   "basis": "one side has dominated from early, with a $92 gap and few crossings",
    "stamps_at_s": 240,
-   "live_elapsed_s": 127
+   "live_elapsed_s": 358
   }
  },
  "last_graded": {
-  "window": "2026-12-19T09:25:00Z",
-  "window_et": "4:25 AM\u20134:30 AM ET",
+  "window": "2026-12-19T10:15:00Z",
+  "window_et": "5:15 AM\u20135:20 AM ET",
   "result": "up",
-  "family": "CLEAN",
+  "family": "ONE_TURNER",
   "families": [
-   "CLEAN"
+   "ONE_TURNER"
   ],
   "everyone_loses": false,
-  "open_px": 46940.675,
+  "open_px": 46974.085,
   "path": [
    {
-    "elapsed": 42,
-    "px": 46940.675
+    "elapsed": 23,
+    "px": 46974.085
    },
    {
-    "elapsed": 97,
-    "px": 46944.244999999995
+    "elapsed": 61,
+    "px": 46963.365000000005
    },
    {
-    "elapsed": 144,
-    "px": 46962.505000000005
+    "elapsed": 111,
+    "px": 46976.97
    },
    {
-    "elapsed": 196,
-    "px": 46995.95
+    "elapsed": 148,
+    "px": 46980.285
    },
    {
-    "elapsed": 260,
-    "px": 46978.77
+    "elapsed": 199,
+    "px": 46980.515
    },
    {
-    "elapsed": 313,
-    "px": 46970.645000000004
+    "elapsed": 263,
+    "px": 46998.925
    }
   ],
   "live_path": [
    {
-    "t": 1797672342,
-    "elapsed": 42,
-    "px": 46940.675
+    "t": 1797675323,
+    "elapsed": 23,
+    "px": 46974.085
    },
    {
-    "t": 1797672397,
-    "elapsed": 97,
-    "px": 46944.244999999995
+    "t": 1797675361,
+    "elapsed": 61,
+    "px": 46963.365000000005
    },
    {
-    "t": 1797672444,
-    "elapsed": 144,
-    "px": 46962.505000000005
+    "t": 1797675411,
+    "elapsed": 111,
+    "px": 46976.97
    },
    {
-    "t": 1797672496,
-    "elapsed": 196,
-    "px": 46995.95
+    "t": 1797675448,
+    "elapsed": 148,
+    "px": 46980.285
    },
    {
-    "t": 1797672560,
-    "elapsed": 260,
-    "px": 46978.77
+    "t": 1797675499,
+    "elapsed": 199,
+    "px": 46980.515
    },
    {
-    "t": 1797672613,
-    "elapsed": 313,
-    "px": 46970.645000000004
+    "t": 1797675563,
+    "elapsed": 263,
+    "px": 46998.925
    }
   ],
-  "prediction": {
-   "window": "2026-12-19T09:25:00Z",
-   "window_et": "4:25 AM\u20134:30 AM ET",
-   "side": "down",
-   "chance": 0.9565,
-   "issued_at": "2026-12-19T09:24:32Z",
-   "issued_et": "4:24:32 AM ET",
-   "issued_during": "2026-12-19T09:20:00Z",
-   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 713 graded FLIP windows PLAIN landed 39%, EARLY 34%",
-   "family": "FLIP",
-   "anchor_px": 46949.43,
-   "drift_usd": 42.45,
-   "fan_usd": [
-    -66.72,
-    6.71,
-    42.45,
-    78.03,
-    150.72
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $46"
-  },
-  "pred_correct": false,
-  "pred_path": [
-   {
-    "elapsed": 0,
-    "px": 46949.43
-   },
-   {
-    "elapsed": 300,
-    "px": 46991.88
-   }
-  ],
+  "prediction": null,
+  "pred_correct": null,
+  "pred_path": null,
   "tape": [
    {
-    "who": "TERRY",
-    "kind": "lean",
-    "side": "uncertain",
-    "pct": 67.3,
-    "t": 1797672301,
-    "px": 46940.675,
-    "label": "Terry LEAN",
-    "elapsed": 1,
-    "at_et": "4:25:01 AM ET"
+    "who": "PLAIN",
+    "kind": "seal",
+    "side": "up",
+    "pct": 69.6,
+    "t": 1797675144,
+    "px": null,
+    "label": "PLAIN seal",
+    "elapsed": -156,
+    "at_et": "5:12:24 AM ET",
+    "correct": true
    },
    {
     "who": "EARLY",
     "kind": "read",
     "side": "up",
     "pct": 50.0,
-    "t": 1797672393,
-    "px": 46944.375,
+    "t": 1797675402,
+    "px": 46976.97,
     "label": "EARLY read",
-    "elapsed": 93,
-    "at_et": "4:26:33 AM ET",
+    "elapsed": 102,
+    "at_et": "5:16:42 AM ET",
     "correct": true
    },
    {
     "who": "TERRY",
     "kind": "first_call",
     "side": "up",
-    "pct": 76.0,
-    "t": 1797672412,
-    "px": 46944.244999999995,
+    "pct": 75.0,
+    "t": 1797675412,
+    "px": 46976.97,
     "label": "Terry FIRST CALL",
     "elapsed": 112,
-    "at_et": "4:26:52 AM ET",
+    "at_et": "5:16:52 AM ET",
     "correct": true
    },
    {
     "who": "TERRY",
-    "kind": "lock",
+    "kind": "lean",
     "side": "up",
-    "pct": 94.5,
-    "t": 1797672475,
-    "px": 46995.95,
-    "label": "Terry LOCK",
-    "elapsed": 175,
-    "at_et": "4:27:55 AM ET",
-    "correct": true
-   },
-   {
-    "who": "PLAIN",
-    "kind": "seal",
-    "side": "up",
-    "pct": 92.3,
-    "t": 1797672490,
-    "px": 46995.95,
-    "label": "PLAIN seal \u00b7 190s in",
-    "elapsed": 190,
-    "at_et": "4:28:10 AM ET",
-    "correct": true
-   },
-   {
-    "who": "EARLY",
-    "kind": "read",
-    "side": "up",
-    "pct": 93.7,
-    "t": 1797672518,
-    "px": 46993.17,
-    "label": "EARLY read",
-    "elapsed": 218,
-    "at_et": "4:28:38 AM ET",
+    "pct": 81.4,
+    "t": 1797675412,
+    "px": 46976.97,
+    "label": "Terry LEAN",
+    "elapsed": 112,
+    "at_et": "5:16:52 AM ET",
     "correct": true
    },
    {
     "who": "TERRY",
     "kind": "lean_harden",
     "side": "up",
-    "pct": 98.3,
-    "t": 1797672534,
-    "px": 46993.17,
+    "pct": 81.4,
+    "t": 1797675418,
+    "px": 46976.97,
     "label": "Terry LEAN hardens past 75%",
-    "elapsed": 234,
-    "at_et": "4:28:54 AM ET",
+    "elapsed": 118,
+    "at_et": "5:16:58 AM ET",
+    "correct": true
+   },
+   {
+    "who": "EARLY",
+    "kind": "read",
+    "side": "up",
+    "pct": 66.2,
+    "t": 1797675506,
+    "px": 46986.005000000005,
+    "label": "EARLY read",
+    "elapsed": 206,
+    "at_et": "5:18:26 AM ET",
+    "correct": true
+   },
+   {
+    "who": "TERRY",
+    "kind": "lock",
+    "side": "up",
+    "pct": 97.5,
+    "t": 1797675511,
+    "px": 46980.515,
+    "label": "Terry LOCK",
+    "elapsed": 211,
+    "at_et": "5:18:31 AM ET",
     "correct": true
    }
   ],
-  "signs": [],
+  "signs": [
+   {
+    "why": "one_shot_move",
+    "word": "One-shot move",
+    "text": "one move of 0.30 mid points at 111s in (over 50s)",
+    "grade": "held",
+    "grade_note": "the side leading at 240s (up) held on to win"
+   },
+   {
+    "why": "quiet_then_break",
+    "word": "Quiet, then break",
+    "text": "quiet before it: pre-move range only 0.19",
+    "grade": "held",
+    "grade_note": "the side leading at 240s (up) held on to win"
+   }
+  ],
   "leader_before_240": "up",
-  "leader_mid_before_240": 0.985,
+  "leader_mid_before_240": 0.815,
   "fade": {
-   "window": "2026-12-19T09:25:00Z",
+   "window": "2026-12-19T10:15:00Z",
    "fc_side": "up",
-   "fc_pct": 76.0,
-   "fc_at_ep": 1797672412,
-   "min_chance": 98.3,
-   "last_chance": 98.3,
+   "fc_pct": 75.0,
+   "fc_at_ep": 1797675412,
+   "min_chance": 81.4,
+   "last_chance": 98.5,
    "lock_side": "up",
-   "lock_pct": 94.5,
+   "lock_pct": 97.5,
    "lock_agree": true,
    "state": "holding",
    "faded_ever": false,
-   "depth_pct": -22.3,
+   "depth_pct": -6.4,
    "won": true
   }
  },
  "ridge": {
   "live": {
-   "window": "2026-12-19T09:35:00Z",
-   "window_et": "4:35 AM\u20134:40 AM ET",
-   "fired": false,
+   "window": "2026-12-19T10:20:00Z",
+   "window_et": "5:20 AM\u20135:25 AM ET",
+   "fired": true,
    "lane_side": null,
-   "lane_status": null
+   "lane_status": null,
+   "side": "down",
+   "price": 0.9975,
+   "elapsed": 168,
+   "relation": "LANE-NO-PLAY",
+   "win": null,
+   "pnl_1": null
   },
   "last": {
-   "window": "2026-12-19T09:30:00Z",
-   "window_et": "4:30 AM\u20134:35 AM ET",
+   "window": "2026-12-19T10:15:00Z",
+   "window_et": "5:15 AM\u20135:20 AM ET",
    "fired": false,
    "lane_side": "up",
    "lane_status": "NO_FILL"
   },
   "recent": [
+   {
+    "window": "2026-12-19T10:20:00Z",
+    "window_et": "5:20 AM\u20135:25 AM ET",
+    "side": "down",
+    "price": 0.9975,
+    "elapsed": 168,
+    "win": null,
+    "pnl_1": null,
+    "relation": null
+   },
+   {
+    "window": "2026-12-19T10:10:00Z",
+    "window_et": "5:10 AM\u20135:15 AM ET",
+    "side": "up",
+    "price": 0.685,
+    "elapsed": 149,
+    "win": false,
+    "pnl_1": -1.0219,
+    "relation": "LANE-NO-PLAY"
+   },
+   {
+    "window": "2026-12-19T09:50:00Z",
+    "window_et": "4:50 AM\u20134:55 AM ET",
+    "side": "up",
+    "price": 0.9895,
+    "elapsed": 170,
+    "win": true,
+    "pnl_1": 0.0099,
+    "relation": "LANE-NO-PLAY"
+   },
+   {
+    "window": "2026-12-19T09:45:00Z",
+    "window_et": "4:45 AM\u20134:50 AM ET",
+    "side": "down",
+    "price": 0.705,
+    "elapsed": 142,
+    "win": null,
+    "pnl_1": null,
+    "relation": null
+   },
    {
     "window": "2026-12-19T09:25:00Z",
     "window_et": "4:25 AM\u20134:30 AM ET",
@@ -396,81 +478,9 @@
     "win": false,
     "pnl_1": -1.0156,
     "relation": "LANE-NO-PLAY"
-   },
-   {
-    "window": "2026-12-19T09:05:00Z",
-    "window_et": "4:05 AM\u20134:10 AM ET",
-    "side": "up",
-    "price": 0.915,
-    "elapsed": 154,
-    "win": true,
-    "pnl_1": 0.087,
-    "relation": "LANE-NO-PLAY"
-   },
-   {
-    "window": "2026-12-19T09:00:00Z",
-    "window_et": "4:00 AM\u20134:05 AM ET",
-    "side": "up",
-    "price": 0.855,
-    "elapsed": 140,
-    "win": false,
-    "pnl_1": -1.0101,
-    "relation": "LANE-NO-PLAY"
-   },
-   {
-    "window": "2026-12-19T08:55:00Z",
-    "window_et": "3:55 AM\u20134:00 AM ET",
-    "side": "up",
-    "price": 0.985,
-    "elapsed": 141,
-    "win": true,
-    "pnl_1": 0.0142,
-    "relation": "LANE-NO-PLAY"
-   },
-   {
-    "window": "2026-12-19T08:35:00Z",
-    "window_et": "3:35 AM\u20133:40 AM ET",
-    "side": "down",
-    "price": 0.845,
-    "elapsed": 145,
-    "win": true,
-    "pnl_1": 0.1727,
-    "relation": "LANE-NO-PLAY"
    }
   ],
   "by_window": {
-   "2026-12-19T01:55:00Z": {
-    "side": "up",
-    "price": 0.755,
-    "elapsed": 155,
-    "win": true,
-    "pnl_1": 0.3075,
-    "relation": "LANE-NO-PLAY"
-   },
-   "2026-12-19T02:00:00Z": {
-    "side": "down",
-    "price": 0.885,
-    "elapsed": 124,
-    "win": true,
-    "pnl_1": 0.122,
-    "relation": "LANE-NO-PLAY"
-   },
-   "2026-12-19T02:10:00Z": {
-    "side": "up",
-    "price": 0.835,
-    "elapsed": 132,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
-   },
-   "2026-12-19T02:15:00Z": {
-    "side": "down",
-    "price": 0.9785,
-    "elapsed": 159,
-    "win": null,
-    "pnl_1": null,
-    "relation": null
-   },
    "2026-12-19T02:25:00Z": {
     "side": "up",
     "price": 0.825,
@@ -918,14 +928,46 @@
     "win": true,
     "pnl_1": 0.0142,
     "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-19T09:45:00Z": {
+    "side": "down",
+    "price": 0.705,
+    "elapsed": 142,
+    "win": null,
+    "pnl_1": null,
+    "relation": null
+   },
+   "2026-12-19T09:50:00Z": {
+    "side": "up",
+    "price": 0.9895,
+    "elapsed": 170,
+    "win": true,
+    "pnl_1": 0.0099,
+    "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-19T10:10:00Z": {
+    "side": "up",
+    "price": 0.685,
+    "elapsed": 149,
+    "win": false,
+    "pnl_1": -1.0219,
+    "relation": "LANE-NO-PLAY"
+   },
+   "2026-12-19T10:20:00Z": {
+    "side": "down",
+    "price": 0.9975,
+    "elapsed": 168,
+    "win": null,
+    "pnl_1": null,
+    "relation": null
    }
   },
   "record": {
-   "pre_calls": 2868,
-   "graded": 1978,
-   "w": 1686,
-   "l": 292,
-   "pnl_1": 71.0928
+   "pre_calls": 2872,
+   "graded": 1980,
+   "w": 1687,
+   "l": 293,
+   "pnl_1": 70.0808
   },
   "trial": {
    "graded": 101,
@@ -936,23 +978,23 @@
   },
   "layer_status": "ARMED \u2014 RIDGE RIDER layer live in the micro lane (David override 2026-11-30 ~20:47 EST, gate RIDGE-ARMED): agree-only, profits-funded from the ladder working pool, cap min(original stake, $1.00), rides to settlement inside the growth run guard; overlap sim verdict was NOT CLEARLY GOOD (micro-math/ridge-overlap-sim-2026-11-30.md) \u2014 armed on David's word; pre-calls still logged for the record",
   "label": "RIDGE \u2014 mid-window pre-call (CLEAN leader, fires >=120s in; a read, not a sealed call)",
-  "updated_at": "2026-12-19T09:36:21Z"
+  "updated_at": "2026-12-19T10:23:19Z"
  },
  "cheat": {
   "families": [
    {
     "family": "ONE_TURNER",
-    "n": 1002,
-    "up_rate": 0.484,
+    "n": 1007,
+    "up_rate": 0.485,
     "plain_hit": 1.0,
     "early_hit": 0.762,
-    "crowd_hit": 0.956,
+    "crowd_hit": 0.957,
     "everyone_loses_rate": 0.0,
     "median_break_s": 226.0
    },
    {
     "family": "CLEAN",
-    "n": 1683,
+    "n": 1684,
     "up_rate": 0.509,
     "plain_hit": 0.917,
     "early_hit": 0.843,
@@ -962,11 +1004,11 @@
    },
    {
     "family": "FLIP",
-    "n": 713,
+    "n": 715,
     "up_rate": 0.519,
     "plain_hit": 0.389,
     "early_hit": 0.34,
-    "crowd_hit": 0.749,
+    "crowd_hit": 0.75,
     "everyone_loses_rate": 0.003,
     "median_break_s": 256.5
    },
@@ -982,7 +1024,7 @@
    },
    {
     "family": "MIXED",
-    "n": 1460,
+    "n": 1462,
     "up_rate": 0.481,
     "plain_hit": 0.769,
     "early_hit": 0.78,
@@ -995,23 +1037,23 @@
    {
     "why": "one_shot_move",
     "word": "One-shot move",
-    "n": 3835,
+    "n": 3845,
     "leader_held_pct": 84.7,
-    "leader_n": 3829
+    "leader_n": 3839
    },
    {
     "why": "btc_lurch",
     "word": "BTC lurch (spot jump inside the window)",
-    "n": 1589,
+    "n": 1591,
     "leader_held_pct": 85.0,
-    "leader_n": 1589
+    "leader_n": 1591
    },
    {
     "why": "quiet_then_break",
     "word": "Quiet, then break",
-    "n": 1270,
+    "n": 1275,
     "leader_held_pct": 81.7,
-    "leader_n": 1270
+    "leader_n": 1275
    },
    {
     "why": "two_way_chop",
@@ -1023,9 +1065,9 @@
    {
     "why": "late_fire",
     "word": "Late fire \u2014 final-minute surge",
-    "n": 475,
-    "leader_held_pct": 38.5,
-    "leader_n": 475
+    "n": 476,
+    "leader_held_pct": 38.4,
+    "leader_n": 476
    },
    {
     "why": "crowd_wrong_side",
@@ -1064,8 +1106,8 @@
    "name": "PLAIN",
    "final_label": "sealed call (its only word)",
    "final": {
-    "w": 2344,
-    "l": 594,
+    "w": 2347,
+    "l": 595,
     "pct": 79.8
    },
    "pre_label": "no pre-call published",
@@ -1092,9 +1134,9 @@
    "final": null,
    "pre_label": "stamped prediction (Card 1)",
    "pre": {
-    "w": 379,
-    "l": 409,
-    "pct": 48.1
+    "w": 380,
+    "l": 411,
+    "pct": 48.0
    },
    "note": "stamps only since this pipeline began \u2014 aging from zero, never back-filled"
   },
@@ -1111,10 +1153,79 @@
   }
  ],
  "pred_record": {
-  "w": 379,
-  "l": 409
+  "w": 380,
+  "l": 411
  },
  "predictions_recent": [
+  {
+   "window": "2026-12-19T10:10:00Z",
+   "window_et": "5:10 AM\u20135:15 AM ET",
+   "side": "up",
+   "chance": 0.5053,
+   "issued_at": "2026-12-19T10:09:09Z",
+   "issued_et": "5:09:09 AM ET",
+   "issued_during": "2026-12-19T10:05:00Z",
+   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a CHOP window (the telegraph has already changed sides 2 times this window) \u2014 in 548 graded CHOP windows PLAIN landed 81%, EARLY 76%",
+   "family": "CHOP",
+   "anchor_px": 46981.905,
+   "drift_usd": 0.49,
+   "fan_usd": [
+    -108.51,
+    -35.12,
+    0.49,
+    36.13,
+    108.61
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $46",
+   "result": "down",
+   "correct": false
+  },
+  {
+   "window": "2026-12-19T10:05:00Z",
+   "window_et": "5:05 AM\u20135:10 AM ET",
+   "side": "up",
+   "chance": 0.5862,
+   "issued_at": "2026-12-19T10:04:34Z",
+   "issued_et": "5:04:34 AM ET",
+   "issued_during": "2026-12-19T10:00:00Z",
+   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a MIXED window (no single pattern owns this window yet) \u2014 in 1462 graded MIXED windows PLAIN landed 77%, EARLY 78%",
+   "family": "MIXED",
+   "anchor_px": 46984.244999999995,
+   "drift_usd": 8.01,
+   "fan_usd": [
+    -101.14,
+    -27.75,
+    8.01,
+    43.55,
+    116.02
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $46",
+   "result": "up",
+   "correct": true
+  },
+  {
+   "window": "2026-12-19T09:40:00Z",
+   "window_et": "4:40 AM\u20134:45 AM ET",
+   "side": "up",
+   "chance": 0.99,
+   "issued_at": "2026-12-19T09:39:45Z",
+   "issued_et": "4:39:45 AM ET",
+   "issued_during": "2026-12-19T09:35:00Z",
+   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a CLEAN window (one side has dominated from early, with a $71 gap and few crossings) \u2014 in 1683 graded CLEAN windows PLAIN landed 92%, EARLY 84%",
+   "family": "CLEAN",
+   "anchor_px": 47030.44,
+   "drift_usd": 45.55,
+   "fan_usd": [
+    -63.51,
+    9.88,
+    45.55,
+    81.18,
+    153.65
+   ],
+   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $46",
+   "result": "down",
+   "correct": false
+  },
   {
    "window": "2026-12-19T09:25:00Z",
    "window_et": "4:25 AM\u20134:30 AM ET",
@@ -1183,232 +1294,163 @@
    "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $46",
    "result": "down",
    "correct": false
-  },
-  {
-   "window": "2026-12-19T08:50:00Z",
-   "window_et": "3:50 AM\u20133:55 AM ET",
-   "side": "down",
-   "chance": 0.8058,
-   "issued_at": "2026-12-19T08:49:10Z",
-   "issued_et": "3:49:10 AM ET",
-   "issued_during": "2026-12-19T08:45:00Z",
-   "basis": "PLAIN sealed DOWN \u00b7 shaping as a MIXED window (no single pattern owns this window yet) \u2014 in 1459 graded MIXED windows PLAIN landed 77%, EARLY 78%",
-   "family": "MIXED",
-   "anchor_px": 47104.86,
-   "drift_usd": 28.43,
-   "fan_usd": [
-    -80.96,
-    -7.31,
-    28.43,
-    64.01,
-    136.7
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $46",
-   "result": "down",
-   "correct": true
-  },
-  {
-   "window": "2026-12-19T08:30:00Z",
-   "window_et": "3:30 AM\u20133:35 AM ET",
-   "side": "down",
-   "chance": 0.941,
-   "issued_at": "2026-12-19T08:29:54Z",
-   "issued_et": "3:29:54 AM ET",
-   "issued_during": "2026-12-19T08:25:00Z",
-   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 711 graded FLIP windows PLAIN landed 39%, EARLY 34%",
-   "family": "FLIP",
-   "anchor_px": 47220.53,
-   "drift_usd": 41.02,
-   "fan_usd": [
-    -68.55,
-    5.12,
-    41.02,
-    76.56,
-    149.34
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $47",
-   "result": "down",
-   "correct": true
-  },
-  {
-   "window": "2026-12-19T08:25:00Z",
-   "window_et": "3:25 AM\u20133:30 AM ET",
-   "side": "down",
-   "chance": 0.5658,
-   "issued_at": "2026-12-19T08:24:39Z",
-   "issued_et": "3:24:39 AM ET",
-   "issued_during": "2026-12-19T08:20:00Z",
-   "basis": "EARLY lean (no seal yet) \u00b7 shaping as a FLIP window (the lead has flipped once already this window) \u2014 in 711 graded FLIP windows PLAIN landed 39%, EARLY 34%",
-   "family": "FLIP",
-   "anchor_px": 47251.145000000004,
-   "drift_usd": 6.12,
-   "fan_usd": [
-    -103.45,
-    -29.78,
-    6.12,
-    41.66,
-    114.44
-   ],
-   "fan_basis": "spread = signed BTC window-move percentiles (10/30/50/70/90) of 4000 graded windows; centre tilted by (2 x chance - 1) x median |move| $47",
-   "result": "down",
-   "correct": true
   }
  ],
  "fade_hist": {
-  "matched": 4149,
-  "faded_n": 2114,
-  "faded_won": 1369,
+  "matched": 4158,
+  "faded_n": 2118,
+  "faded_won": 1370,
   "deep_n": 284,
   "deep_won": 9
  },
  "fade_recent": [
   {
-   "window": "2026-12-19T09:30:00Z",
+   "window": "2026-12-19T10:15:00Z",
    "fc_side": "up",
-   "fc_pct": 84.5,
-   "fc_at_ep": 1797672689,
-   "min_chance": 55.2,
-   "last_chance": 55.2,
-   "lock_side": null,
-   "lock_pct": null,
-   "lock_agree": null,
-   "state": "holding",
-   "faded_ever": false,
-   "depth_pct": 29.3,
-   "window_et": "4:30 AM\u20134:35 AM ET",
-   "result": null,
-   "won": null,
-   "micro_status": "NO_FILL",
-   "micro_profit": null
-  },
-  {
-   "window": "2026-12-19T09:25:00Z",
-   "fc_side": "up",
-   "fc_pct": 76.0,
-   "fc_at_ep": 1797672412,
-   "min_chance": 98.3,
-   "last_chance": 98.3,
+   "fc_pct": 75.0,
+   "fc_at_ep": 1797675412,
+   "min_chance": 81.4,
+   "last_chance": 98.5,
    "lock_side": "up",
-   "lock_pct": 94.5,
+   "lock_pct": 97.5,
    "lock_agree": true,
    "state": "holding",
    "faded_ever": false,
-   "depth_pct": -22.3,
-   "window_et": "4:25 AM\u20134:30 AM ET",
+   "depth_pct": -6.4,
+   "window_et": "5:15 AM\u20135:20 AM ET",
    "result": "up",
    "won": true,
    "micro_status": "NO_FILL",
    "micro_profit": null
   },
   {
-   "window": "2026-12-19T09:20:00Z",
+   "window": "2026-12-19T10:10:00Z",
    "fc_side": "up",
-   "fc_pct": 86.2,
-   "fc_at_ep": 1797672089,
-   "min_chance": 83.0,
-   "last_chance": 99.0,
-   "lock_side": "up",
-   "lock_pct": 93.5,
-   "lock_agree": true,
+   "fc_pct": 83.6,
+   "fc_at_ep": 1797675105,
+   "min_chance": 54.6,
+   "last_chance": 54.6,
+   "lock_side": null,
+   "lock_pct": null,
+   "lock_agree": null,
    "state": "holding",
    "faded_ever": false,
-   "depth_pct": 3.2,
-   "window_et": "4:20 AM\u20134:25 AM ET",
+   "depth_pct": 29.0,
+   "window_et": "5:10 AM\u20135:15 AM ET",
    "result": "down",
    "won": false,
    "micro_status": "NO_FILL",
    "micro_profit": null
   },
   {
-   "window": "2026-12-19T09:15:00Z",
-   "fc_side": "up",
-   "fc_pct": 88.7,
-   "fc_at_ep": 1797671791,
-   "min_chance": 88.0,
-   "last_chance": 99.1,
-   "lock_side": "up",
-   "lock_pct": 95.5,
-   "lock_agree": true,
-   "state": "holding",
-   "faded_ever": false,
-   "depth_pct": 0.7,
-   "window_et": "4:15 AM\u20134:20 AM ET",
-   "result": "up",
-   "won": true,
-   "micro_status": "NO_FILL",
-   "micro_profit": null
-  },
-  {
-   "window": "2026-12-19T09:10:00Z",
-   "fc_side": "up",
-   "fc_pct": 79.3,
-   "fc_at_ep": 1797671489,
-   "min_chance": 34.8,
-   "last_chance": 34.8,
+   "window": "2026-12-19T10:05:00Z",
+   "fc_side": "down",
+   "fc_pct": 79.1,
+   "fc_at_ep": 1797674807,
+   "min_chance": 12.0,
+   "last_chance": 29.8,
    "lock_side": null,
    "lock_pct": null,
    "lock_agree": null,
    "state": "fading",
    "faded_ever": true,
-   "depth_pct": 44.5,
-   "window_et": "4:10 AM\u20134:15 AM ET",
-   "result": "down",
+   "depth_pct": 67.1,
+   "window_et": "5:05 AM\u20135:10 AM ET",
+   "result": "up",
    "won": false,
    "micro_status": "NO_FILL",
    "micro_profit": null
   },
   {
-   "window": "2026-12-19T09:05:00Z",
-   "fc_side": "up",
-   "fc_pct": 91.8,
-   "fc_at_ep": 1797671259,
-   "min_chance": 95.7,
-   "last_chance": 95.7,
-   "lock_side": "up",
-   "lock_pct": 94.5,
+   "window": "2026-12-19T10:00:00Z",
+   "fc_side": "down",
+   "fc_pct": 94.7,
+   "fc_at_ep": 1797674509,
+   "min_chance": 1.0,
+   "last_chance": 1.0,
+   "lock_side": "down",
+   "lock_pct": 96.5,
    "lock_agree": true,
-   "state": "holding",
-   "faded_ever": false,
-   "depth_pct": -3.9,
-   "window_et": "4:05 AM\u20134:10 AM ET",
-   "result": "up",
+   "state": "deep",
+   "faded_ever": true,
+   "depth_pct": 93.7,
+   "window_et": "5:00 AM\u20135:05 AM ET",
+   "result": "down",
    "won": true,
    "micro_status": "NO_FILL",
    "micro_profit": null
   },
   {
-   "window": "2026-12-19T09:00:00Z",
+   "window": "2026-12-19T09:55:00Z",
    "fc_side": "up",
-   "fc_pct": 81.2,
-   "fc_at_ep": 1797670890,
-   "min_chance": 79.6,
-   "last_chance": 84.9,
+   "fc_pct": 75.9,
+   "fc_at_ep": 1797674224,
+   "min_chance": 90.5,
+   "last_chance": 90.5,
    "lock_side": null,
    "lock_pct": null,
    "lock_agree": null,
    "state": "holding",
    "faded_ever": false,
-   "depth_pct": 1.6,
-   "window_et": "4:00 AM\u20134:05 AM ET",
+   "depth_pct": -14.6,
+   "window_et": "4:55 AM\u20135:00 AM ET",
    "result": null,
    "won": null,
    "micro_status": "NO_FILL",
    "micro_profit": null
   },
   {
-   "window": "2026-12-19T08:50:00Z",
+   "window": "2026-12-19T09:45:00Z",
    "fc_side": "down",
-   "fc_pct": 94.1,
-   "fc_at_ep": 1797670289,
-   "min_chance": 0.2,
-   "last_chance": 0.2,
+   "fc_pct": 83.0,
+   "fc_at_ep": 1797673589,
+   "min_chance": 9.3,
+   "last_chance": 9.3,
+   "lock_side": null,
+   "lock_pct": null,
+   "lock_agree": null,
+   "state": "deep",
+   "faded_ever": true,
+   "depth_pct": 73.7,
+   "window_et": "4:45 AM\u20134:50 AM ET",
+   "result": null,
+   "won": null,
+   "micro_status": "NO_FILL",
+   "micro_profit": null
+  },
+  {
+   "window": "2026-12-19T09:40:00Z",
+   "fc_side": "down",
+   "fc_pct": 76.7,
+   "fc_at_ep": 1797673328,
+   "min_chance": 2.1,
+   "last_chance": 2.1,
    "lock_side": "down",
-   "lock_pct": 98.5,
+   "lock_pct": 93.5,
    "lock_agree": true,
    "state": "deep",
    "faded_ever": true,
-   "depth_pct": 93.9,
-   "window_et": "3:50 AM\u20133:55 AM ET",
+   "depth_pct": 74.6,
+   "window_et": "4:40 AM\u20134:45 AM ET",
+   "result": null,
+   "won": null,
+   "micro_status": "NO_FILL",
+   "micro_profit": null
+  },
+  {
+   "window": "2026-12-19T09:35:00Z",
+   "fc_side": "up",
+   "fc_pct": 75.0,
+   "fc_at_ep": 1797673036,
+   "min_chance": 98.8,
+   "last_chance": 99.7,
+   "lock_side": "up",
+   "lock_pct": 96.5,
+   "lock_agree": true,
+   "state": "holding",
+   "faded_ever": false,
+   "depth_pct": -23.8,
+   "window_et": "4:35 AM\u20134:40 AM ET",
    "result": null,
    "won": null,
    "micro_status": "NO_FILL",
