@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-20T07:23:17Z",
+ "built_at": "2026-12-20T09:07:52Z",
  "conventions": [
   "Every step under a call comes from the sealed ledger \u2014 nothing here is reconstructed from memory.",
   "EARLY and RIPTIDE WHY / EXIT lines are the engines' own sealed words, quoted.",
@@ -69,7 +69,7 @@
      }
     ],
     "priced": 339,
-    "unpriced": 2683,
+    "unpriced": 2684,
     "streak_now": 0,
     "streak_best": 27,
     "savings": 0.0,
@@ -155,10 +155,51 @@
     "lent_out": 0,
     "defaults_suffered": 0,
     "defaults_caused": 0,
-    "calls_total": 3023,
+    "calls_total": 3024,
     "calls_listed": 150
    },
    "calls": [
+    {
+     "engine": "PLAIN",
+     "window": "2026-12-20T08:50:00Z",
+     "side": "down",
+     "chance": 0.7953,
+     "result": "up",
+     "correct": false,
+     "brier": 0.6325,
+     "seq": [
+      106128,
+      106145
+     ],
+     "steps": [
+      {
+       "kind": "STATE",
+       "at": "2026-12-20T08:50:00Z",
+       "text": "Window opened \u2014 index open 46,529.07."
+      },
+      {
+       "kind": "CHECK",
+       "at": "+146s",
+       "text": "Index verified from coinbase + kraken (stand-in median); live index 46,507.70 at the call; remaining sigma 0.0006."
+      },
+      {
+       "kind": "WHY",
+       "at": "+146s",
+       "text": "BTC fell $21 from the open with 153s left \u2014 the model put DOWN at 80% (call floor 60%). Called 146s in. [read off the sealed call fields]"
+      },
+      {
+       "kind": "EXIT",
+       "at": "\u2014",
+       "text": "No exit decision \u2014 PLAIN rides to settlement by rule. (The real-run overlay would sell at a 95\u00a2 bid; the sim lane holds.)"
+      },
+      {
+       "kind": "SETTLE",
+       "at": "2026-12-20T08:50:00Z",
+       "text": "Settled UP \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call WRONG \u2717 \u00b7 Brier 0.6325."
+      }
+     ],
+     "priced": null
+    },
     {
      "engine": "PLAIN",
      "window": "2026-12-20T06:05:00Z",
@@ -6267,47 +6308,6 @@
       }
      ],
      "priced": null
-    },
-    {
-     "engine": "PLAIN",
-     "window": "2026-12-18T21:20:00Z",
-     "side": "up",
-     "chance": 0.8269,
-     "result": "up",
-     "correct": true,
-     "brier": 0.03,
-     "seq": [
-      100946,
-      100960
-     ],
-     "steps": [
-      {
-       "kind": "STATE",
-       "at": "2026-12-18T21:20:00Z",
-       "text": "Window opened \u2014 index open 45,538.39."
-      },
-      {
-       "kind": "CHECK",
-       "at": "+183s",
-       "text": "Index verified from coinbase + kraken (stand-in median); live index 45,569.42 at the call; remaining sigma 0.0007."
-      },
-      {
-       "kind": "WHY",
-       "at": "+183s",
-       "text": "BTC rose $31 from the open with 116s left \u2014 the model put UP at 83% (call floor 60%). Called 183s in. [read off the sealed call fields]"
-      },
-      {
-       "kind": "EXIT",
-       "at": "\u2014",
-       "text": "No exit decision \u2014 PLAIN rides to settlement by rule. (The real-run overlay would sell at a 95\u00a2 bid; the sim lane holds.)"
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-12-18T21:20:00Z",
-       "text": "Settled UP \u2014 per Polymarket Gamma closed outcomePrices (no index settle price on this record) \u2014 call RIGHT \u2713 \u00b7 Brier 0.0300."
-      }
-     ],
-     "priced": null
     }
    ]
   },
@@ -6513,10 +6513,47 @@
     "lent_out": 0,
     "defaults_suffered": 0,
     "defaults_caused": 0,
-    "calls_total": 1997,
+    "calls_total": 1998,
     "calls_listed": 150
    },
    "calls": [
+    {
+     "engine": "EARLY",
+     "window": "2026-12-20T09:00:00Z",
+     "side": "up",
+     "chance": 0.7631,
+     "result": null,
+     "correct": null,
+     "points": null,
+     "brier": null,
+     "seq": [
+      106156,
+      null
+     ],
+     "steps": [
+      {
+       "kind": "STATE",
+       "at": "2026-12-20T09:00:00Z",
+       "text": "Window opened \u2014 index open 46,569.61."
+      },
+      {
+       "kind": "CHECK",
+       "at": "+130s",
+       "text": "Telegraph read: model put UP at 76% 130s in \u2014 before the plain desk's span opens."
+      },
+      {
+       "kind": "WHY",
+       "at": "+130s",
+       "text": "BTC rose $18 from the window open with 169s left \u2014 the model put UP at 76%. Early read at 130s in, 30s before the plain desk's span opens."
+      },
+      {
+       "kind": "EXIT",
+       "at": "\u2014",
+       "text": "No exit decision \u2014 no value line was hit and no flip triggered; the call rode to settlement."
+      }
+     ],
+     "priced": null
+    },
     {
      "engine": "EARLY",
      "window": "2026-12-20T04:45:00Z",
@@ -16131,85 +16168,6 @@
       "borrow_from": null,
       "how": "settlement"
      }
-    },
-    {
-     "engine": "EARLY",
-     "window": "2026-11-28T14:55:00Z",
-     "side": "down",
-     "chance": 0.6651,
-     "result": "up",
-     "correct": false,
-     "points": 0,
-     "brier": 0.4424,
-     "seq": [
-      58953,
-      58989
-     ],
-     "steps": [
-      {
-       "kind": "STATE",
-       "at": "2026-11-28T14:55:00Z",
-       "text": "Window opened \u2014 index open 59,228.20."
-      },
-      {
-       "kind": "CHECK",
-       "at": "+77s",
-       "text": "Telegraph read: model put DOWN at 56% 77s in \u2014 before the plain desk's span opens."
-      },
-      {
-       "kind": "CHECK",
-       "at": "+109s",
-       "text": "Telegraph read: model put DOWN at 67% 109s in \u2014 before the plain desk's span opens."
-      },
-      {
-       "kind": "WHY",
-       "at": "+109s",
-       "text": "BTC fell $24 from the window open with 190s left \u2014 the model put DOWN at 67%. Early read at 109s in, 30s before the plain desk's span opens."
-      },
-      {
-       "kind": "STATE",
-       "at": "+16s",
-       "text": "Index 59,228.20 (drift +0 from open) \u2014 model UP 50%."
-      },
-      {
-       "kind": "STATE",
-       "at": "+77s",
-       "text": "Index 59,219.50 (drift -9 from open) \u2014 model UP 44%."
-      },
-      {
-       "kind": "STATE",
-       "at": "+109s",
-       "text": "Index 59,204.30 (drift -24 from open) \u2014 model UP 33%."
-      },
-      {
-       "kind": "STATE",
-       "at": "+164s",
-       "text": "Index 59,253.01 (drift +25 from open) \u2014 model UP 70%."
-      },
-      {
-       "kind": "EXIT",
-       "at": "\u2014",
-       "text": "No exit decision \u2014 no value line was hit and no flip triggered; the call rode to settlement."
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-11-28T14:55:00Z",
-       "text": "Settled UP at 59,283.12 \u2014 LOSS \u00b7 0 pts \u00b7 Brier 0.4424."
-      }
-     ],
-     "priced": {
-      "ask": 0.76,
-      "stake": 12226169.0,
-      "pnl": -12430101.5,
-      "bank_after": 109831588.62,
-      "run": 1,
-      "borrowed": false,
-      "self_borrowed": false,
-      "borrow_source": null,
-      "borrow_count": null,
-      "borrow_from": null,
-      "how": "settlement"
-     }
     }
    ]
   },
@@ -16241,13 +16199,13 @@
       "level": 1000
      }
     ],
-    "priced": 838,
+    "priced": 840,
     "unpriced": 0,
     "streak_now": 0,
     "streak_best": 8,
     "savings": 145224.06,
-    "counterfactual": 74107.51,
-    "run_no": 280,
+    "counterfactual": 64177.09,
+    "run_no": 282,
     "runs": [
      {
       "no": 1,
@@ -19046,45 +19004,35 @@
       "peak": 5.0,
       "end_bank": -5171.92,
       "digits": []
+     },
+     {
+      "no": 280,
+      "fate": "BUST",
+      "start_window": "2026-12-20T02:35:00Z",
+      "end_window": "2026-12-20T08:50:00Z",
+      "plays": 2,
+      "peak": 5.0,
+      "end_bank": -5389.74,
+      "digits": []
+     },
+     {
+      "no": 281,
+      "fate": "BUST",
+      "start_window": "2026-12-20T08:50:00Z",
+      "end_window": "2026-12-20T09:00:00Z",
+      "plays": 1,
+      "peak": 5.0,
+      "end_bank": -4530.68,
+      "digits": []
      }
     ],
     "current_run": {
-     "plays": 1,
+     "plays": 0,
      "peak": 5.0,
      "digits": []
     },
     "debt": 0.0,
     "events": [
-     {
-      "kind": "RESTART",
-      "window": "2026-12-19T19:25:00Z",
-      "text": "\u21bb RESTART \u2014 display run 275 begins fresh at $5.00. Savings ($130,365.47) is untouched."
-     },
-     {
-      "kind": "BORROW",
-      "window": "2026-12-19T19:25:00Z",
-      "text": "\ud83c\udfdb BORROW FROM THE MAN #274 \u2014 the house treasury (David) stakes display run 275 fresh at $5.00. Counted: peers 0 \u00b7 own bank 0 \u00b7 The Man 274. FULL FAIL \u2014 David's ruling (2026-11-15): a borrow from THE MAN (the main bank) is a full fail; the run restarts."
-     },
-     {
-      "kind": "CASHIN",
-      "window": "2026-12-19T20:10:00Z",
-      "text": "\ud83c\udfe6 CASH-IN \u2192 SAVINGS \u2014 early exit locked $3,845.19 of profit; savings now $134,210.66, never to be spent. Principal stayed in the engine's book."
-     },
-     {
-      "kind": "BUST",
-      "window": "2026-12-19T20:25:00Z",
-      "text": "\ud83d\udc80 RUN 275 FAILED \u2014 display bank $-556.86 at the lock. Run closed on the record; the engine's own book (the counterfactual line) keeps its real number."
-     },
-     {
-      "kind": "RESTART",
-      "window": "2026-12-19T20:25:00Z",
-      "text": "\u21bb RESTART \u2014 display run 276 begins fresh at $5.00. Savings ($134,210.66) is untouched."
-     },
-     {
-      "kind": "BORROW",
-      "window": "2026-12-19T20:25:00Z",
-      "text": "\ud83c\udfdb BORROW FROM THE MAN #275 \u2014 the house treasury (David) stakes display run 276 fresh at $5.00. Counted: peers 0 \u00b7 own bank 0 \u00b7 The Man 275. FULL FAIL \u2014 David's ruling (2026-11-15): a borrow from THE MAN (the main bank) is a full fail; the run restarts."
-     },
      {
       "kind": "BUST",
       "window": "2026-12-19T22:05:00Z",
@@ -19154,14 +19102,44 @@
       "kind": "CASHIN",
       "window": "2026-12-20T05:00:00Z",
       "text": "\ud83c\udfe6 CASH-IN \u2192 SAVINGS \u2014 early exit locked $6,049.72 of profit; savings now $145,224.06, never to be spent. Principal stayed in the engine's book."
+     },
+     {
+      "kind": "BUST",
+      "window": "2026-12-20T08:50:00Z",
+      "text": "\ud83d\udc80 RUN 280 FAILED \u2014 display bank $-5,389.74 at the lock. Run closed on the record; the engine's own book (the counterfactual line) keeps its real number."
+     },
+     {
+      "kind": "RESTART",
+      "window": "2026-12-20T08:50:00Z",
+      "text": "\u21bb RESTART \u2014 display run 281 begins fresh at $5.00. Savings ($145,224.06) is untouched."
+     },
+     {
+      "kind": "BORROW",
+      "window": "2026-12-20T08:50:00Z",
+      "text": "\ud83c\udfdb BORROW FROM THE MAN #280 \u2014 the house treasury (David) stakes display run 281 fresh at $5.00. Counted: peers 0 \u00b7 own bank 0 \u00b7 The Man 280. FULL FAIL \u2014 David's ruling (2026-11-15): a borrow from THE MAN (the main bank) is a full fail; the run restarts."
+     },
+     {
+      "kind": "BUST",
+      "window": "2026-12-20T09:00:00Z",
+      "text": "\ud83d\udc80 RUN 281 FAILED \u2014 display bank $-4,530.68 at the lock. Run closed on the record; the engine's own book (the counterfactual line) keeps its real number."
+     },
+     {
+      "kind": "RESTART",
+      "window": "2026-12-20T09:00:00Z",
+      "text": "\u21bb RESTART \u2014 display run 282 begins fresh at $5.00. Savings ($145,224.06) is untouched."
+     },
+     {
+      "kind": "BORROW",
+      "window": "2026-12-20T09:00:00Z",
+      "text": "\ud83c\udfdb BORROW FROM THE MAN #281 \u2014 the house treasury (David) stakes display run 282 fresh at $5.00. Counted: peers 0 \u00b7 own bank 0 \u00b7 The Man 281. FULL FAIL \u2014 David's ruling (2026-11-15): a borrow from THE MAN (the main bank) is a full fail; the run restarts."
      }
     ],
     "borrows": {
      "PEER": 0,
      "SELF": 0,
-     "MAN": 279
+     "MAN": 281
     },
-    "borrows_total": 279,
+    "borrows_total": 281,
     "proven": true,
     "proven_at": "2026-11-15T22:35:00Z",
     "makes_5": "5 straight wins (PROVISIONAL \u2014 main's reading, 2026-11-14)",
@@ -19169,10 +19147,10 @@
     "winners_proof": {
      "savings": 145224.06,
      "self_borrows": 0,
-     "man_borrows": 279,
+     "man_borrows": 281,
      "grade": "FULL FAIL",
      "holds": false,
-     "tell": "279 borrow(s) from THE MAN \u2014 FULL FAIL \u2014 David's ruling (2026-11-15): a borrow from THE MAN (the main bank) is a full fail; the run restarts."
+     "tell": "281 borrow(s) from THE MAN \u2014 FULL FAIL \u2014 David's ruling (2026-11-15): a borrow from THE MAN (the main bank) is a full fail; the run restarts."
     },
     "borrow_log": [
      {
@@ -20290,18 +20268,93 @@
      {
       "window": "2026-12-20T02:35:00Z",
       "source": "MAN"
+     },
+     {
+      "window": "2026-12-20T08:50:00Z",
+      "source": "MAN"
+     },
+     {
+      "window": "2026-12-20T09:00:00Z",
+      "source": "MAN"
      }
     ],
     "borrows_today": {
      "PEER": 0,
      "SELF": 0,
-     "MAN": 0
+     "MAN": 2
     },
     "banking_note": "RIPTIDE stakes are sized by its own engine, so its line takes the savings skim + run segmentation only (no replay staking, no loans). The counterfactual is its actual sealed book.",
-    "calls_total": 3231,
+    "calls_total": 3233,
     "calls_listed": 150
    },
    "calls": [
+    {
+     "engine": "RIPTIDE",
+     "window": "2026-12-20T09:00:00Z",
+     "side": "up",
+     "chance": null,
+     "result": null,
+     "correct": null,
+     "haul_law": null,
+     "seq": [
+      106158,
+      null
+     ],
+     "steps": [
+      {
+       "kind": "WHY",
+       "at": "2026-12-20T09:00:00Z",
+       "text": "Seeded UP \u2014 basis: only EARLY called by seed time; followed EARLY."
+      },
+      {
+       "kind": "STATE",
+       "at": "2026-12-20T09:00:00Z",
+       "text": "ENTRY UP at avg 51\u00a2 \u2014 wrong-way dip 61.6c in <=32s (mid 0.927 -> 0.311) while model held up at 0.04; ladder imbalance 5.817"
+      },
+      {
+       "kind": "EXIT",
+       "at": "2026-12-20T09:00:00Z",
+       "text": "EXIT at avg 10\u00a2 \u2014 parents' read died \u2014 model chance for up fell to 0.01 \u00b7 law P&L -4535.68 (fees 251.76) \u00b7 hypo -5031.55."
+      }
+     ],
+     "priced": null
+    },
+    {
+     "engine": "RIPTIDE",
+     "window": "2026-12-20T08:50:00Z",
+     "side": "down",
+     "chance": null,
+     "result": "up",
+     "correct": false,
+     "haul_law": -5394.74,
+     "seq": [
+      106131,
+      106149
+     ],
+     "steps": [
+      {
+       "kind": "WHY",
+       "at": "2026-12-20T08:50:00Z",
+       "text": "Seeded DOWN \u2014 basis: only PLAIN called by seed time; followed PLAIN."
+      },
+      {
+       "kind": "STATE",
+       "at": "2026-12-20T08:50:00Z",
+       "text": "ENTRY DOWN at avg 75\u00a2 \u2014 wrong-way dip 21.0c in <=32s (mid 0.915 -> 0.705) while model held down at 0.33; ladder imbalance 0.292"
+      },
+      {
+       "kind": "EXIT",
+       "at": "2026-12-20T08:50:00Z",
+       "text": "EXIT at avg 2\u00a2 \u2014 parents' read died \u2014 model chance for down fell to 0.10 \u00b7 law P&L -5394.74 (fees 99.05) \u00b7 hypo -5891.65."
+      },
+      {
+       "kind": "SETTLE",
+       "at": "2026-12-20T08:50:00Z",
+       "text": "Window settled UP \u2014 seed missed \u00b7 window haul law -5394.74 (grade) / -5394.74 (plays) \u00b7 hypo -5891.65 \u00b7 1 play(s)."
+      }
+     ],
+     "priced": null
+    },
     {
      "engine": "RIPTIDE",
      "window": "2026-12-20T06:05:00Z",
@@ -25006,68 +25059,6 @@
        "kind": "SETTLE",
        "at": "2026-12-18T23:20:00Z",
        "text": "Window settled DOWN \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
-      }
-     ],
-     "priced": null
-    },
-    {
-     "engine": "RIPTIDE",
-     "window": "2026-12-18T22:50:00Z",
-     "side": "down",
-     "chance": null,
-     "result": "down",
-     "correct": false,
-     "haul_law": 0,
-     "seq": [
-      101173,
-      101188
-     ],
-     "steps": [
-      {
-       "kind": "WHY",
-       "at": "2026-12-18T22:50:00Z",
-       "text": "Seeded DOWN \u2014 basis: only PLAIN called by seed time; followed PLAIN."
-      },
-      {
-       "kind": "STATE",
-       "at": "2026-12-18T22:50:00Z",
-       "text": "Seeded but no entry trigger fired \u2014 no play this window."
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-12-18T22:50:00Z",
-       "text": "Window settled DOWN \u2014 seed HIT \u2713 \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
-      }
-     ],
-     "priced": null
-    },
-    {
-     "engine": "RIPTIDE",
-     "window": "2026-12-18T22:25:00Z",
-     "side": "up",
-     "chance": null,
-     "result": "down",
-     "correct": false,
-     "haul_law": 0,
-     "seq": [
-      101115,
-      101134
-     ],
-     "steps": [
-      {
-       "kind": "WHY",
-       "at": "2026-12-18T22:25:00Z",
-       "text": "Seeded UP \u2014 basis: only PLAIN called by seed time; followed PLAIN."
-      },
-      {
-       "kind": "STATE",
-       "at": "2026-12-18T22:25:00Z",
-       "text": "Seeded but no entry trigger fired \u2014 no play this window."
-      },
-      {
-       "kind": "SETTLE",
-       "at": "2026-12-18T22:25:00Z",
-       "text": "Window settled DOWN \u2014 seed missed \u00b7 window haul law +0.00 (grade) / +0.00 (plays) \u00b7 hypo +0.00 \u00b7 0 play(s)."
       }
      ],
      "priced": null
